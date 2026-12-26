@@ -99,7 +99,7 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 <div class="gantt" id="gantt"></div>
 <div class="strip" id="strip" tabindex="0" role="region" aria-label="CV entries"></div>
 <div class="merits"><h3>Merits</h3><div class="two">
-<div><b>Silver, Swedish Junior Championships</b><p>Olympic weightlifting, 2020. 191 kg total, and qualified for the Swedish national team.</p></div>
+<div><b>Silver, Swedish Junior Championships</b><p>Olympic weightlifting, 2020. 191 kg total at 61 kg bodyweight, and qualified for the Swedish national team.</p></div>
 <div><b>Best First Year Student</b><p>Mechanical Engineering, Lund University, 2023. Awarded for both academic and social commitment.</p></div>
 </div></div>
 <div class="ask"><a class="btn" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><p>Opens an email to benny.a.jiang@gmail.com</p></div>
@@ -117,8 +117,8 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 .podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:#111214;color:#fff;padding:20px 24px;border-radius:4px;margin-top:clamp(28px,4vw,48px)}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
 </style>
 <section class="band" id="training"><div class="in">
-<h2>Lift heavy</h2>
-<p>Olympic weightlifting. Pick a personal best to load it, or set the weight yourself.</p>
+<h2>Lifting things.</h2>
+<p>Pick a personal best to load it, or set the weight yourself.</p>
 <div class="two">
 <div><div class="num"><output id="kg"></output> kg</div>
 <svg id="bar" viewBox="0 0 560 322" role="img" aria-labelledby="plates"></svg>
@@ -192,7 +192,7 @@ const CV=[
 ['Work',2025.67,2027,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions independently','Instructed laboratory exercises','Supported grading of hand-ins'],1],
 ['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
-['Education',2026.65,2027,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
+['Education',2026.59,2027,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik','Sandvik','TA','Scania','Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=2026.98,pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -205,6 +205,7 @@ let now=T1,pick0=-1,all=false,playing=0;
 const live=(c,t)=>c[1]===c[2]?Math.abs(t-c[1])<.17:t>=c[1]&&t<=c[2];
 /* ---------- EDIT HERE: the line next to the date ---------- */
 const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg=k('Education')>1,job=k('Work')>1,m=Math.floor(t*12+.02),at=(y,mo)=>y*12+mo-1;
+ if(CV.some(c=>c[7]===2&&live(c,t)))return'Enjoying Erasmus exchange and learning';
  if(deg&&job)return'Double degree AND double internship!';
  if(deg)return'Double degree';
  if(job)return'Double internship';
