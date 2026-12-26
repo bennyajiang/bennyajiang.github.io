@@ -179,32 +179,42 @@ $('load').oninput=load;for(const b of $('pb').children)b.onclick=()=>{$('load').
 /* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points] ---------- */
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan, Sandvik Utbildnings AB',['Four years of coursework in three','15 weeks of workplace training at Alleima, Sandvik and Cibes Lift','Upper secondary vocational diploma in automation technology']],
+['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['4 different rotations at different departments to gain industrial experience']],
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks with 40+ workers','Wrote and rolled out a department-wide quality control procedure','Production planning in Monitor ERP']],
-['Leadership',2021.5,2022.5,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Responsible for 8 soldiers','At times acting platoon commander for up to 40','Endurance and survival training in sub-arctic climate']],
+['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Responsible for 8 soldiers','At times acting platoon commander for up to 40','Endurance and survival training in sub-arctic climate']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','Constitutive modelling, continuum mechanics, finite element method','Class representative for three years']],
 ['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Introduction committee, Mechanical Engineering Guild',['Four-week introduction for about 200 new students and 100 mentors','Contributed to project revenue of more than 2.0 MSEK','Budget, finances and new partnerships']],
-['Education',2023.65,2027.45,'Jan 2023 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Taken in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation']],
+['Education',2023,2027.45,'Jan 2023 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Taken in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
 ['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild',['Led a council of 30+ members','Supported inclusion of international students and women, including the HerTechFuture project']],
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Took part in decisions on courses and curriculum'],1],
+['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Worked with the PR committee on the visibility of Lunds Nation'],4],
 ['Work',2024.42,2025.66,'June 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Redesigned a production flow and cut delivery lead time by 5 working days','Implemented an ABC and AHP based inventory model','Built an EOQ decision tool in Excel','Order coordination, planning and purchasing in SAP and Infor M3']],
 ['Work',2025.67,2027,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions independently','Instructed laboratory exercises','Supported grading of hand-ins'],1],
 ['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
 ['Education',2026.65,2027,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
 /* short names on the bars, same order as CV */
-const SH=['Industrial Technology','Cibes Lift','Arctic Ranger','M.Sc. Lund','Introduction','B.Sc. Gävle','President','Student representative','Sandvik','Sandvik','TA','Scania','Delft'];
+const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik','Sandvik','TA','Scania','Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=2026.98,pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${l==='Work'?'t':'d'}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${c[7]===3?57:c[7]===1||i===5?30:3}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${l==='Education'?'d':'t'}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${c[7]>=3?57:c[7]===1?30:3}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
-const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],NUM=['Nothing','One thing','Two things','Three things','Four things','Five things','Six things'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let now=T1,pick0=-1,all=false,playing=0;
 const live=(c,t)=>c[1]===c[2]?Math.abs(t-c[1])<.17:t>=c[1]&&t<=c[2];
+/* ---------- EDIT HERE: the line next to the date ---------- */
+const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg=k('Education')>1,job=k('Work')>1,m=Math.floor(t*12+.02),at=(y,mo)=>y*12+mo-1;
+ if(deg&&job)return'Double degree AND double internship!';
+ if(deg)return'Double degree';
+ if(job)return'Double internship';
+ if(m<at(2021,6))return'Learning, working, training';
+ if(m<=at(2022,5))return'Suffering, freezing and defending my country';
+ return'Working hard, dreaming big'};
 function setT(t,sel=-1){
- now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>live(c,now)||i===sel),n=on.filter(Boolean).length;
+ now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>live(c,now)||i===sel);
  const y=Math.floor(now);$('when').textContent=`${MON[Math.min(11,Math.floor((now-y)*12+.02))]} ${y}`;
- $('busy').textContent=all?`All ${CV.length} entries, oldest first`:`${NUM[n]||n} at once`;
+ $('busy').textContent=all?`All ${CV.length} entries, oldest first`:mood(now);
  if(all)$('when').textContent='2018 – 2027';
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
