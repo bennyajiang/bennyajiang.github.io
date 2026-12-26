@@ -71,8 +71,8 @@ h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:tran
 .head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
 .when{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-top:28px}.when p{margin:0;font-size:18px}
 #when{font-size:clamp(36px,5.4vw,60px)}
-.gantt{position:relative;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px 12px;margin-top:20px;font-size:15px;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.lane{position:relative;height:32px;border-bottom:1px solid #ffffff55;cursor:ew-resize}.lane.d{height:58px}.lane.t{height:85px}
+.gantt{position:relative;display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:8px 12px;margin-top:20px;font-size:15px;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lane{position:relative;height:32px;border-bottom:1px solid #ffffff55;cursor:ew-resize}.lane.d{height:58px}.lane.t{height:85px}.lane.v{height:139px}
 .lane i{position:absolute;height:24px;border-radius:3px;overflow:hidden;white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;line-height:24px;padding-left:7px;cursor:pointer;color:#fff;
 background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 .lane i.out{overflow:visible}.lane i.out span{position:absolute;right:100%;padding-right:7px;font-size:13px;color:#fff}
@@ -96,7 +96,7 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 @media(max-width:600px){.press{flex-direction:column}.press img{flex:none;width:100%;aspect-ratio:3/2}}
 .ask{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:clamp(28px,4vw,48px)}.ask .btn{background:#fff;color:var(--blue);border-color:#fff}.ask .btn:focus-visible{outline-color:#fff}.ask p{margin:0;font-size:16px}
 .flip{display:none;margin:8px 0 0;font-weight:700}@media(max-width:600px) and (orientation:portrait){.flip{display:block}}
-@media(max-width:900px){.lane i{font-size:11px;padding-left:5px}}@media(max-width:600px){.lane i{font-size:0}}@media(max-width:760px){.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
+@media(max-width:900px){.lane i{font-size:11px;padding-left:5px}}@media(max-width:600px){.lane i{font-size:0}.lane i.small span{display:none}.gantt{font-size:14px}}@media(max-width:760px){.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="in">
 <div class="head"><div><h2>Check out my CV </h2><p style="margin:0">Selected roles and degrees since 2018. Drag across the timeline to move through the years.</p><p class="flip">On the phone? Flip it!</p></div>
@@ -196,20 +196,24 @@ const CV=[
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks with 40+ workers','Wrote and rolled out a department-wide quality control procedure','Production planning in Monitor ERP']],
 ['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Responsible for 8 soldiers','At times acting platoon commander for up to 40','Endurance and survival training in sub-arctic climate']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','Constitutive modelling, continuum mechanics, finite element method','Class representative for three years']],
+['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering, Lund University',['Participated in course development and evaluation'],5],
 ['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Introduction committee, Mechanical Engineering Guild',['Four-week introduction for about 200 new students and 100 mentors','Contributed to project revenue of more than 2.0 MSEK','Budget, finances and new partnerships']],
 ['Education',2023,2027.45,'Jan 2023 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Taken in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
 ['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild',['Led a council of 30+ members','Supported inclusion of international students and women, including the HerTechFuture project']],
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Took part in decisions on courses and curriculum'],1],
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Worked with the PR committee on the visibility of Lunds Nation'],4],
 ['Work',2024.42,2025.66,'June 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Redesigned a production flow and cut delivery lead time by 5 working days','Implemented an ABC and AHP based inventory model','Built an EOQ decision tool in Excel','Order coordination, planning and purchasing in SAP and Infor M3']],
+['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ students to the Mechanical Engineering program'],6],
+['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Elected to represent 1,000+ students','Organised the election to the Representative Council, the student union\'s highest decision-making body']],
 ['Work',2025.67,TODAY,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions independently','Instructed laboratory exercises','Supported grading of hand-ins'],1],
+['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnevalist','Lundakarnevalen',['Helper in the music department'],6],
 ['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
 /* short names on the bars, same order as CV */
-const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Sandvik Engineering','TA','Scania','Delft'];
+const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Carnevalist','Scania','Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${l==='Education'?'d':'t'}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${c[7]>=3?57:c[7]===1?30:3}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l==='Leadership'?'Leadership and extra&shy;curriculars':l}</span><div class="lane ${{Education:'d',Work:'t',Leadership:'v'}[l]}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${[3,30,3,57,57,84,111][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3||c[7]===6?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
@@ -232,7 +236,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===3?' out':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===3?' out':CV[i][7]===6?' out small':'')});
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
 const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='Play from 2018'};
@@ -364,7 +368,7 @@ const gait=p=>{p-=Math.floor(p);const n=KF.length;let i=n-1;for(let k=0;k<n;k++)
 const GY=330,X0=600,rad=Math.PI/180,pt=(p,a,l)=>[p[0]+Math.sin(a*rad)*l,p[1]+Math.cos(a*rad)*l],ln=(...p)=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 let ph=.62,sp=.12,road=0,sel=-1,sweep=!still,sT=0,want=.12;
 const tr=$('track');tr.innerHTML=`<g id="far"></g><rect x="-1800" y="${GY}" width="4800" height="50" fill="#111214"/><path id="dash" stroke="#ffcf24" stroke-width="5" stroke-dasharray="70 50" d="M-1800 ${GY+28}H3000"/><path id="wind" stroke="#111214" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse id="rsh" cy="${GY+4}" fill="#000" opacity=".35" ry="5"/><g id="man" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>`;
-/* ---------- Scenery behind the runner: China, Netherlands, Sweden, 1200 units each, looping ---------- */
+/* ---------- Scenery behind the runner: China, Netherlands (1200 units each), Sweden with Lund (1800), looping ---------- */
 const scenery=()=>{
  const A='#f2b400',B='#dd9c00',Y='#ffcf24',K='#111214',f1=v=>v.toFixed(1),R=(x,y,w,h,c)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"/>`,P=(d,c)=>`<path d="${d}" fill="${c}"/>`,S=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
  const sign=(x,t)=>{const w=t.length*12.5+30;return R(x-3,240,6,92,K)+`<rect x="${x-w/2}" y="222" width="${w}" height="38" rx="5" fill="${K}"/><text x="${x}" y="248" font-size="22" font-weight="700" fill="${Y}" text-anchor="middle">${t}</text>`};
@@ -388,11 +392,23 @@ const scenery=()=>{
  /* Sweden: bridge, pines, cottages */
  const pine=(x,h)=>R(x-4,330-h*.3,8,h*.3,B)+[0,1,2].map(i=>P(`M${x} ${f1(330-h+i*h*.2)}l${f1(h*(.15+i*.05))} ${f1(h*.34)}h${f1(-h*(.3+i*.1))}z`,B)).join('');
  const cot=(x,w)=>P(`M${x-9} 272 ${x+w/2} 226 ${x+w+9} 272z`,K)+R(x+w*.7,228,12,28,K)+R(x,271,w,59,'#c43a1e')+R(x,271,5,59,'#fff')+R(x+w-5,271,5,59,'#fff')+R(x+w/2-9,292,18,38,'#fff')+[.14,.7].map(d=>R(x+w*d,286,17,20,'#fff')+S(`M${x+w*d+8.5} 286v20M${x+w*d} 296h17`,'#c43a1e',2)).join('');
+ /* Lund: cathedral and university library */
+ const arch=(x,y,w,h,c)=>P(`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}z`,c);
+ const dom=x=>{const tw=d=>R(x+d,168,46,162,B)+P(`M${x+d-5} 169L${x+d+23} 112 ${x+d+51} 169z`,B)+[186,222].map(y=>arch(x+d+9,y,11,22,Y)+arch(x+d+26,y,11,22,Y)).join('');
+  return tw(0)+tw(104)+R(x+46,222,58,108,B)+P(`M${x+42} 223L${x+75} 186 ${x+108} 223z`,B)+`<circle cx="${x+75}" cy="240" r="10" fill="${Y}"/>`+arch(x+62,284,26,46,Y)};
+ const lib=x=>{const br='#b8452a',dk='#8e2f1b',iv='#5f7d2c',step=(m,y,w,n,h)=>{let o='';for(let i=0;i<n;i++){const q=w-i*(w/n);o+=R(m-q/2,y-(i+1)*h,q,h+.5,br)}return o};
+  let o=P(`M${x} 226L${x+16} 196H${x+294}L${x+310} 226z`,dk)+R(x,225,310,105,br)+R(x+103,176,104,154,br)+step(x+155,176,104,5,13)+step(x+42,226,54,4,9)+step(x+268,226,54,4,9);
+  for(const d of[14,36,58,80,218,240,262,284])o+=arch(x+d,238,13,34,Y)+arch(x+d,286,13,28,Y);
+  for(const d of[117,137,160,180])o+=arch(x+d,188,13,60,Y);
+  o+=`<circle cx="${x+155}" cy="150" r="8" fill="${Y}"/>`+R(x+103,256,104,4,dk)+R(x,276,103,3,dk)+R(x+207,276,103,3,dk)+arch(x+142,280,26,50,K)+arch(x+115,276,13,30,Y)+arch(x+182,276,13,30,Y);
+  const ivy=(a,w,h)=>P(`M${x+a} 330V${330-h}q${w*.2} -13 ${w*.4} 3t${w*.35} 15q${w*.3} 8 ${w*.22} ${h*.35}q-9 ${h*.25} -5 ${h*.5}V330z`,iv);
+  return o+ivy(0,30,88)+ivy(92,24,128)+`<g transform="translate(${2*x+310} 0) scale(-1 1)">${ivy(0,34,74)}${ivy(94,22,104)}</g>`};
+ const lund=dom(1235)+lib(1455);
  const se=P('M0 330V292H600V330zM196 292V96h14V292zM390 292V96h14V292z',A)+S('M203 104 30 292M203 134 80 292M203 164 130 292M203 104 300 200M203 134 300 240M397 104 570 292M397 134 520 292M397 164 470 292M397 104 300 200M397 134 300 240',A,4)
   +[[640,130],[690,176],[742,142],[900,150],[948,190],[1000,150],[1130,170],[1175,128]].map(p=>pine(...p)).join('')+cot(785,92)+cot(1035,78)
-  +R(886,150,4,180,'#fff')+R(890,152,50,30,'#1d3fd8')+R(904,152,7,30,Y)+R(890,163.5,50,7,Y)+sign(300,'Sweden');
- return R(0,308,3600,22,A)+`<g>${cn}</g><g transform="translate(1200 0)">${nlx}</g><g transform="translate(2400 0)">${se}</g>`};
-$('far').innerHTML=`<g id="land">${scenery()}</g><use href="#land" x="3600"/><use href="#land" x="7200"/>`;
+  +R(886,150,4,180,'#fff')+R(890,152,50,30,'#1d3fd8')+R(904,152,7,30,Y)+R(890,163.5,50,7,Y)+sign(300,'Sweden')+lund;
+ return R(0,308,4200,22,A)+`<g>${cn}</g><g transform="translate(1200 0)">${nlx}</g><g transform="translate(2400 0)">${se}</g>`};
+$('far').innerHTML=`<g id="land">${scenery()}</g><use href="#land" x="4200"/><use href="#land" x="8400"/>`;
 function runner(){
  const k=.82+.32*sp,lean=5+9*sp,leg=p=>{const[a,b,c]=gait(p);return[a*k,b*(.85+.2*sp),c]};
  const TH=74,SH=72,build=(hip,[a,b,c])=>{const kn=pt(hip,a,TH),an=pt(kn,a-b,SH),to=pt(an,a-b+88-c,27);return[kn,an,to]};
@@ -403,7 +419,7 @@ function runner(){
  const L1=(q,s,c)=>`<path d="${ln(hip,q[0],q[1])}" stroke="${s}" stroke-width="21"/><path d="${ln(q[1],q[2])}" stroke="${c}" stroke-width="17"/>`;
  $('man').innerHTML=`<path d="${arm(sw)}" stroke="${sk2}" stroke-width="15"/>${L1(f,sk2,'#a3260f')}${short(f,'#0b0b0c')}<path d="${ln(sh,hd)}" stroke="${sk}" stroke-width="17"/><path d="${ln(hip,sh)}" stroke="#1d3fd8" stroke-width="42"/>${L1(n,sk,'#ff5533')}${short(n,'#111214')}<circle cx="${hd[0]}" cy="${hd[1]}" r="22" fill="${sk}"/><path d="M${hd[0]-22} ${hd[1]+5}A23 23 0 0 1 ${hd[0]+19} ${hd[1]-13}Q${hd[0]+6} ${hd[1]-8} ${hd[0]-4} ${hd[1]-7}Q${hd[0]-8} ${hd[1]+8} ${hd[0]-22} ${hd[1]+5}z" fill="#111214" stroke="#111214" stroke-width="3"/><path d="${arm(-sw)}" stroke="${sk}" stroke-width="15"/>`;
  $('rsh').setAttribute('cx',X0);$('rsh').setAttribute('rx',46-Math.max(0,GY-9-low-hy)*.8);
- $('far').setAttribute('transform',`translate(${-3600-(road*.4)%3600} 0)`);$('dash').setAttribute('stroke-dashoffset',road%120);
+ $('far').setAttribute('transform',`translate(${-4200-(road*.4)%4200} 0)`);$('dash').setAttribute('stroke-dashoffset',road%120);
  const ws=Math.max(0,sp-.45)*2;$('wind').setAttribute('opacity',Math.min(1,ws));$('wind').setAttribute('d',[[165,0],[215,40],[262,14],[120,30]].map(([y,o])=>`M${X0-95-o-(road*.5+y*3)%46} ${y}h${-90*ws-10}`).join(''));
 }
 $('pick').innerHTML=RUN.map(r=>`<button><b>${r[2]}</b>${r[0]}</button>`).join('');
