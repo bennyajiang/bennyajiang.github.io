@@ -38,7 +38,8 @@ header a{text-decoration:none;padding:12px 0}header a:hover{text-decoration:unde
 
 <style>
 #top{position:relative;height:clamp(400px,60vh,560px);overflow:hidden;background:var(--yel);color:#111214;cursor:pointer}
-#floor{position:absolute;inset:auto 0 0;height:56px;background:#111214}#floor::before{content:"";position:absolute;inset:0 22%;background:#c98b4b}
+#floor{position:absolute;inset:auto 0 0;height:56px;background:#111214}
+#arena{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #rig{position:absolute;inset:0;width:100%;height:100%}
 h1{position:absolute;inset:0;margin:0;font-weight:700;line-height:1;pointer-events:none;user-select:none}
 h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:transform;white-space:pre}
@@ -53,9 +54,10 @@ h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:tran
 .fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <main>
-<section id="top" aria-label="Intro"><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><h1 id="name" aria-label="Benny Jiang"></h1><div id="grab"></div></section>
+<section id="top" aria-label="Intro"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><h1 id="name" aria-label="Benny Jiang"></h1><div id="grab"></div></section>
 <section class="band intro"><div class="in two">
 <div><p class="lead">Process engineer at Sandvik in Svedala. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p>
+<p style="color:var(--mute);margin-top:14px">Hard-working engineer who sets high goals. I combine computational mechanics with a parallel degree in business administration, so I look at both how things work and what they cost.</p>
 <div class="acts"><a class="btn fill" href="#work">See my CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">LinkedIn</a></div></div>
 <div><p class="lead">There is 115 kg on that bar, my best clean and jerk so far.</p>
 <div class="acts" style="margin:0 0 20px"><button id="lift">Lift the bar</button></div>
@@ -131,6 +133,7 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 
 <style>
 #running{--acc:#111214;background:var(--yel);color:#111214;overflow:hidden}
+.sail{transform-box:fill-box;transform-origin:center;animation:sail 9s linear infinite}@keyframes sail{to{transform:rotate(360deg)}}
 #track{display:block;overflow:visible;width:100%;height:clamp(250px,34vw,400px)}
 .runhead{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end}
 .now2{text-align:right}.now2 .num{font-size:clamp(52px,8vw,104px)}.now2 p{margin:6px 0 0;font-size:18px}
@@ -249,7 +252,7 @@ function lay(drop){
  const rows=twoRow?['Benny','Jiang']:['Benny Jiang'],wide=Math.max(...rows.map(t=>[...t].reduce((a,c)=>a+ctx.measureText(c).width,0)));
  fs=Math.min(inner*.92/wide*100,(H-FL-R)*(twoRow?.36:.62));
  const m=ctx.measureText('B'),asc=((100-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent)/100*fs;
- maxY=Math.max(50,Math.min(H-FL-2*R-12,H-FL-R-fs*(twoRow?1.75:.78)-50));
+ maxY=Math.max(50,Math.min(H-FL-2*R-28,H-FL-R-fs*(twoRow?1.75:.78)-50));
  nm.style.fontSize=fs+'px';nm.style.fontKerning='none';nm.innerHTML='';L=[];
  rows.forEach((t,r)=>{const lw=[...t].reduce((a,c)=>a+ctx.measureText(c).width,0)*fs/100;let x=W/2-lw/2;[...t].forEach((c,i)=>{const cw=ctx.measureText(c).width*fs/100;
   if(c!==' '){const e=document.createElement('span');e.textContent=c;e.setAttribute('aria-hidden','true');nm.append(e);
@@ -289,9 +292,9 @@ function read(t){if(t-rd<60)return;rd=t;const h=Math.max(0,Y/PX),v=Math.abs(V)/P
  $('ep').style.width=Math.min(100,ep/mx*100)+'%';$('ek').style.width=Math.min(100,ek/mx*100)+'%';$('jp').textContent=Math.round(ep)+' J';$('jk').textContent=Math.round(ek)+' J'}
 function phys(dt){
  let a=-G,hand=0,floor=0;
- if(held!==null){hand=Math.max(0,Math.min(1.7*G,G+60*(held-Y)-14*V));a+=hand;if(auto&&held-Y<maxY*.04){hold+=dt;if(hold>.3){held=null;auto=false}}peak=0}
+ if(held!==null){if(Y<maxY*.3)good=0;else if(!good&&Y>maxY*.93)goodLift();hand=Math.max(0,Math.min(1.7*G,G+60*(held-Y)-14*V));a+=hand;if(auto&&held-Y<maxY*.04){hold+=dt;if(hold>.3){held=null;auto=false}}peak=0}
  if(Y<0){floor=Math.max(0,-OMG*OMG*Y-2*ZETA*OMG*V);a+=floor}
- if(Y>6)air=true;else if(air&&Y<0){air=false;landing=true}
+ if(Y>6)air=true;else if(air&&Y<0){air=false;landing=true;if(V<-PX*.8)boom=Math.min(1,-V/PX/3)}
  V+=a*dt;Y+=V*dt;Fh=MASS*hand/PX;const N=MASS*floor/PX;Ff=N>Ff?N:Ff+(N-Ff)*Math.min(1,dt*30);
  if(landing){peak=Math.max(peak,N);if(V>0)landing=false}
  wv+=(-560*w-7*wv+.3*(hand-floor))*dt;w+=wv*dt;const lim=70*mm+8;if(Math.abs(w)>lim){w=Math.sign(w)*lim;wv*=-.2}
@@ -300,6 +303,44 @@ function phys(dt){
   if(l.h<=s){const rel=sv-l.v;l.h=s;if(rel>0){l.v=Math.min(Math.sqrt(2*G*fs*.42),sv+(rel>120?rel*.16:0));if(rel>260)l.o+=(Math.random()-.5)*rel*.2}l.o+=(-260*l.a-22*l.o)*dt}else l.o+=(-30*l.a-1*l.o)*dt;
   l.a+=l.o*dt;if(Math.abs(l.a)>24){l.a=Math.sign(l.a)*24;l.o*=-.3}}
 }
+/* ---------- Arena behind the bar: spotlights, crowd with flags, confetti ---------- */
+const ar0=$('arena'),ac=ar0.getContext('2d');let crowd=[],bits=[],dust=[],ex=.1,good=0,boom=0,cheer=0,flash=[],aw=0,ah=0;
+/* flags drawn once, then waved in slices: 15 in total, every third is Chinese */
+const FLAGS=15,cloth=[[96,60,(c)=>{c.fillStyle='#006aa7';c.fillRect(0,0,96,60);c.fillStyle='#fecc02';c.fillRect(30,0,12,60);c.fillRect(0,24,96,12)}],
+ [90,60,(c)=>{c.fillStyle='#de2910';c.fillRect(0,0,90,60);c.fillStyle='#ffde00';const st=(x,y,q,a)=>{c.beginPath();for(let i=0;i<10;i++){const v=i%2?q*.382:q,b=a+i*Math.PI/5;c.lineTo(x+Math.cos(b)*v,y+Math.sin(b)*v)}c.fill()};
+  st(15,15,9,-Math.PI/2);for(const [x,y] of[[30,6],[36,12],[36,21],[30,27]])st(x,y,3,Math.atan2(15-y,15-x))}]].map(([w,h,f])=>{const e=document.createElement('canvas');e.width=w;e.height=h;f(e.getContext('2d'));return e});
+function wave(c,img,x,y,fh,t){const n=12,fw=fh*img.width/img.height,sw=img.width/n;for(let i=0;i<n;i++){const k=i/n;c.drawImage(img,i*sw,0,sw,img.height,x+k*fw,y+Math.sin(t*6-k*5)*fh*.13*k,fw/n+.6,fh)}}
+function seat(){
+ const d=Math.min(2,devicePixelRatio||1);aw=W;ah=H;ar0.width=W*d;ar0.height=H*d;ac.setTransform(d,0,0,d,0,0);
+ const u=Math.max(.72,Math.min(1.15,W/1300));crowd=[2,1,0].map(k=>{const gap=(37-k*3)*u,row=[];for(let x=-gap*(k%2?.5:0);x<W+gap;x+=gap)row.push({x:x+(Math.random()-.5)*gap*.3,p:Math.random()*6.3,q:Math.random(),f:7+Math.random()*4,h:(Math.random()-.5)*7*u});return{k,u,row,c:['#eba900','#f3b508','#f9c216'][k],y:(52+k*36)*u,r:(11.5-k*1.200)*u}});
+ for(let i=0;i<FLAGS;i++){const o=crowd[i*2%3],x=-4+i/(FLAGS-1)*(W-Math.min(28*u,W/FLAGS*.6)*1.6-34*u);let b=null;for(const m of o.row)if(!m.flag&&(!b||Math.abs(m.x-x)<Math.abs(b.x-x)))b=m;b.flag=i%3===2?2:1}}
+function arena(dt,ms){
+ if(aw!==W||ah!==H)seat();
+ const t=calm?0:ms/1000,fl=H-FL,c=ac,big=Math.max(0,Math.min(1,Y/maxY));cheer=Math.max(0,cheer-dt);
+ ex+=(Math.max(.1,big*.8,cheer>0?1:0)-ex)*Math.min(1,dt*5);
+ c.clearRect(0,0,W,H);
+ /* spotlights */
+ [.1,.36,.64,.9].forEach((x,i)=>{const a=(i<2?1:-1)*(.24-.16*big)+Math.sin(t*.55+i*1.7)*.2,bx=W*x+Math.tan(a)*fl,w=Math.max(70,W*.085);c.fillStyle=`rgba(255,255,255,${.13+.15*ex})`;c.beginPath();c.moveTo(W*x-9,0);c.lineTo(W*x+9,0);c.lineTo(bx+w,fl);c.lineTo(bx-w,fl);c.fill()});
+ /* crowd, back row first */
+ for(const {u,row,c:col,y,r:hr} of crowd){c.fillStyle=c.strokeStyle=col;c.lineWidth=hr*.62;c.lineCap='round';c.beginPath();const arms=new Path2D();
+  for(const m of row){const hop=calm?0:Math.abs(Math.sin(t*m.f*.5+m.p))*ex*ex*20*u,x=m.x+(calm?0:Math.sin(t*1.3+m.p)*2.500),hy=fl-y-m.h-hop;
+   c.moveTo(x+hr,hy);c.arc(x,hy,hr,0,7);c.moveTo(x-hr*1.500,fl);c.lineTo(x-hr*1.500,hy+hr*2.300);c.quadraticCurveTo(x-hr*1.400,hy+hr*1.200,x,hy+hr*1.200);c.quadraticCurveTo(x+hr*1.400,hy+hr*1.200,x+hr*1.500,hy+hr*2.300);c.lineTo(x+hr*1.500,fl);
+   const up=Math.max(0,Math.min(1,(ex-.25-m.q*.45)*4));if(up>0)for(const d of[-1,1]){const wv2=calm?0:Math.sin(t*m.f+m.p)*hr*.4;arms.moveTo(x+d*hr*1.250,hy+hr*1.900);arms.lineTo(x+d*hr*1.700+wv2*up,hy+hr*(1.900-3.700*up))}}
+  c.fill();c.stroke(arms);
+  for(const m of row)if(m.flag){const hop=calm?0:Math.abs(Math.sin(t*m.f*.5+m.p))*ex*ex*20*u,fh=Math.min(28*u,W/FLAGS*.6),x=m.x+hr*1.300+(calm?0:Math.sin(t*1.3+m.p)*2.500+Math.sin(t*3+m.p)*5*ex*u),y0=fl-y-m.h-hop+hr*1.600,top=y0-hr*2.400-fh-ex*24*u;
+   c.strokeStyle='#7a5200';c.lineWidth=2.500*u;c.beginPath();c.moveTo(x-2*u,y0);c.lineTo(x,top-3*u);c.stroke();wave(c,cloth[m.flag-1],x,top,fh,t+m.p)}}
+ /* camera flashes: few, small and soft */
+ if(!calm&&crowd.length&&big>.5&&flash.length<3&&Math.random()<dt*2.200){const o=crowd[Math.random()*3|0],m=o.row[Math.random()*o.row.length|0];flash.push({x:m.x,y:fl-o.y+4,l:1})}
+ flash=flash.filter(f=>(f.l-=dt*2.500)>0);for(const f of flash){const q=Math.sin(f.l*Math.PI)*13;c.fillStyle='#ffffffdd';c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,v=i%2?q*.25:q;c.lineTo(f.x+Math.cos(a)*v,f.y+Math.sin(a)*v)}c.fill()}
+ /* barrier */
+ c.fillStyle='#d99a00';c.fillRect(0,fl-20,W,20);c.fillStyle='#c98b00';c.fillRect(0,fl-20,W,4);
+ /* landing dust */
+ if(boom>0){if(!calm)for(const x of[x0-85*mm,x1+85*mm])for(let i=0;i<9;i++){const d=i%2?1:-1;dust.push({x:x+d*50*mm,y:fl-3,vx:d*(40+Math.random()*170)*boom,vy:-Math.random()*60*boom,r:4+Math.random()*6,l:1})}boom=0}
+ dust=dust.filter(p=>(p.l-=dt*1.600)>0);for(const p of dust){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-2*dt;p.r+=22*dt;c.fillStyle=`rgba(255,255,255,${p.l*.55})`;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+ /* confetti after a good lift */
+ bits=bits.filter(p=>p.y<fl&&p.l>0);for(const p of bits){p.vy+=420*dt;p.vx*=1-.9*dt;if(p.vy>150)p.vy=150;p.x+=(p.vx+Math.sin(t*4+p.a)*28)*dt;p.y+=p.vy*dt;p.l-=dt*.2;c.save();c.translate(p.x,p.y);c.rotate(p.a+t*p.s);c.scale(1,Math.cos(t*p.s*1.700+p.a));c.fillStyle=p.c;c.fillRect(-p.w/2,-3,p.w,6);if(p.c==='#ffe95c'){c.strokeStyle='#8a5a00';c.lineWidth=1;c.strokeRect(-p.w/2,-3,p.w,6)}c.restore()}
+}
+function goodLift(){good=1;cheer=3;if(calm)return;for(const d of[-1,1])for(let i=0;i<55;i++)bits.push({x:d<0?-5:W+5,y:H*.55+Math.random()*40,vx:-d*(120+Math.random()*W*.95),vy:-180-Math.random()*430,a:Math.random()*6.3,s:2+Math.random()*5,w:7+Math.random()*6,l:1,c:i%2?'#ffe95c':d<0?'#d3122f':'#1d3fd8'})}
 const lift=()=>{if(held!==null)return;held=maxY;auto=true;hold=0};
 $('lift').onclick=e=>{hero.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});lift()};
 let g0=null;
@@ -316,8 +357,36 @@ const gait=p=>{p-=Math.floor(p);const n=KF.length;let i=n-1;for(let k=0;k<n;k++)
  return[1,2,3].map(j=>{const m1=(C[j]-A[j])/(C[0]-A[0])*h,m2=(D[j]-B[j])/(D[0]-B[0])*h,t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*B[j]+(t3-2*t2+t)*m1+(3*t2-2*t3)*C[j]+(t3-t2)*m2})};
 const GY=330,X0=600,rad=Math.PI/180,pt=(p,a,l)=>[p[0]+Math.sin(a*rad)*l,p[1]+Math.cos(a*rad)*l],ln=(...p)=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 let ph=.62,sp=.12,road=0,sel=-1,sweep=!still,sT=0,want=.12;
-const tr=$('track');tr.innerHTML=`<g id="far" fill="#f2b400"></g><rect x="-1800" y="${GY}" width="4800" height="50" fill="#111214"/><path id="dash" stroke="#ffcf24" stroke-width="5" stroke-dasharray="70 50" d="M-1800 ${GY+28}H3000"/><path id="wind" stroke="#111214" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse id="rsh" cy="${GY+4}" fill="#000" opacity=".35" ry="5"/><g id="man" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>`;
-$('far').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(k=>`<g transform="translate(${k*600} 0)"><path d="M0 ${GY}V292H600V${GY}zM196 292V96h14V292zM390 292V96h14V292z"/><path d="M203 104 30 292M203 134 80 292M203 164 130 292M203 104 300 200M203 134 300 240M397 104 570 292M397 134 520 292M397 164 470 292M397 104 300 200M397 134 300 240" stroke="#f2b400" stroke-width="4"/></g>`).join('');
+const tr=$('track');tr.innerHTML=`<g id="far"></g><rect x="-1800" y="${GY}" width="4800" height="50" fill="#111214"/><path id="dash" stroke="#ffcf24" stroke-width="5" stroke-dasharray="70 50" d="M-1800 ${GY+28}H3000"/><path id="wind" stroke="#111214" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse id="rsh" cy="${GY+4}" fill="#000" opacity=".35" ry="5"/><g id="man" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>`;
+/* ---------- Scenery behind the runner: China, Netherlands, Sweden, 1200 units each, looping ---------- */
+const scenery=()=>{
+ const A='#f2b400',B='#dd9c00',Y='#ffcf24',K='#111214',f1=v=>v.toFixed(1),R=(x,y,w,h,c)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"/>`,P=(d,c)=>`<path d="${d}" fill="${c}"/>`,S=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ const sign=(x,t)=>{const w=t.length*12.5+30;return R(x-3,240,6,92,K)+`<rect x="${x-w/2}" y="222" width="${w}" height="38" rx="5" fill="${K}"/><text x="${x}" y="248" font-size="22" font-weight="700" fill="${Y}" text-anchor="middle">${t}</text>`};
+ /* China: skyline, Great Wall, pagoda */
+ const hill=x=>{const u=(x-240)/700;return 300-Math.sin(Math.PI*u)*(105+34*Math.sin(u*13))};let ridge='M240 330',wall='',top='';
+ for(let x=240;x<=940;x+=10)ridge+=`L${x} ${f1(hill(x))}`;
+ for(let x=300;x<=880;x+=10){wall+=(wall?'L':'M')+x+' '+f1(hill(x)-6);if(x%20===0)top+=R(x-5,hill(x)-24,10,10,B)}
+ const tower=x=>{const y=hill(x);let o=R(x-19,y-50,38,58,B);for(const d of[-19,-5,9])o+=R(x+d,y-59,10,10,B);return o+R(x-9,y-36,6,11,Y)+R(x+4,y-36,6,11,Y)};
+ let pag='';for(let i=0;i<6;i++){const y=330-i*36,w=74-i*8;pag+=R(1050-w/2,y-36,w,36,B)+P(`M${1050-w/2-20} ${y-35}Q${1050-w/2-4} ${y-37} ${1050-w/2+6} ${y-48}H${1050+w/2-6}Q${1050+w/2+4} ${y-37} ${1050+w/2+20} ${y-35}Q1050 ${y-29} ${1050-w/2-20} ${y-35}z`,B)+(i<5?R(1044,y-24,12,16,Y):'')}
+ pag+=R(1047,84,6,34,B);
+ const cn=R(20,190,44,140,A)+R(70,232,36,98,A)+R(176,170,40,160,A)+P('M176 171 196 140 216 171z',A)+R(222,226,34,104,A)
+  +S('M112 330 136 236M172 330 148 236',B,7)+R(136,120,12,190,B)+`<circle cx="142" cy="232" r="25" fill="${B}"/><circle cx="142" cy="150" r="16" fill="${B}"/><circle cx="142" cy="112" r="7" fill="${B}"/>`+R(140,66,4,46,B)
+  +P(ridge+'L940 330z',A)+S(wall,B,20)+top+[380,560,710,830].map(tower).join('')+pag+sign(470,'China');
+ /* Netherlands: canal houses, windmills, tulips */
+ const house=(x,w,h,g,c)=>{const y=330-h,m=x+w/2;let o=R(x,y,w,h,c);
+  o+=g===0?R(x+8,y-14,w-16,15,c)+R(x+17,y-28,w-34,15,c)+R(m-7,y-40,14,13,c):g===1?P(`M${x} ${y+1}Q${x+14} ${y-6} ${x+15} ${y-32}Q${m} ${y-52} ${x+w-15} ${y-32}Q${x+w-14} ${y-6} ${x+w} ${y+1}z`,c):P(`M${x} ${y+1}L${m} ${y-40}L${x+w} ${y+1}z`,c);
+  for(let q=y+10;q<285;q+=32)for(const d of[.2,.62])o+=R(x+w*d,q,w*.19,19,Y);return o+R(m-7,300,14,30,Y)};
+ const mill=(x,k)=>`<g transform="translate(${x} 330) scale(${k})">`+P('M-34 0-21-118H21L34 0z',B)+P('M-25-116Q0-160 25-116z',B)+R(-46,-52,92,6,B)+R(-7,-26,14,26,Y)+R(-6,-92,12,14,Y)+`<g transform="translate(0 -128)"><g class="sail">`+[0,90,180,270].map(a=>`<g transform="rotate(${a})">${S('M0 0V-104',K,4)+S('M2-26H20V-102H2M2-45H20M2-64H20M2-83H20M11-26V-102',K,2)}</g>`).join('')+'</g></g></g>';
+ let tul='';for(let x=560;x<1190;x+=22){const h=16+(x*7%9);tul+=S(`M${x} 330V${330-h}`,B,3)+P(`M${x-7} ${320-h}l3.5 5 3.5-6 3.5 6 3.5-5V${330-h}Q${x} ${340-h} ${x-7} ${330-h}z`,'#ff5533')}
+ const nlx=[[130,62,150,0],[192,54,176,1],[246,66,136,2],[312,56,164,0],[368,62,146,1],[430,56,170,2]].map((h,i)=>house(...h,i%2?B:A)).join('')+mill(700,1)+mill(900,.78)+mill(1070,1.08)+tul+sign(60,'Netherlands');
+ /* Sweden: bridge, pines, cottages */
+ const pine=(x,h)=>R(x-4,330-h*.3,8,h*.3,B)+[0,1,2].map(i=>P(`M${x} ${f1(330-h+i*h*.2)}l${f1(h*(.15+i*.05))} ${f1(h*.34)}h${f1(-h*(.3+i*.1))}z`,B)).join('');
+ const cot=(x,w)=>P(`M${x-9} 272 ${x+w/2} 226 ${x+w+9} 272z`,K)+R(x+w*.7,228,12,28,K)+R(x,271,w,59,'#c43a1e')+R(x,271,5,59,'#fff')+R(x+w-5,271,5,59,'#fff')+R(x+w/2-9,292,18,38,'#fff')+[.14,.7].map(d=>R(x+w*d,286,17,20,'#fff')+S(`M${x+w*d+8.5} 286v20M${x+w*d} 296h17`,'#c43a1e',2)).join('');
+ const se=P('M0 330V292H600V330zM196 292V96h14V292zM390 292V96h14V292z',A)+S('M203 104 30 292M203 134 80 292M203 164 130 292M203 104 300 200M203 134 300 240M397 104 570 292M397 134 520 292M397 164 470 292M397 104 300 200M397 134 300 240',A,4)
+  +[[640,130],[690,176],[742,142],[900,150],[948,190],[1000,150],[1130,170],[1175,128]].map(p=>pine(...p)).join('')+cot(785,92)+cot(1035,78)
+  +R(886,150,4,180,'#fff')+R(890,152,50,30,'#1d3fd8')+R(904,152,7,30,Y)+R(890,163.5,50,7,Y)+sign(300,'Sweden');
+ return R(0,308,3600,22,A)+`<g>${cn}</g><g transform="translate(1200 0)">${nlx}</g><g transform="translate(2400 0)">${se}</g>`};
+$('far').innerHTML=`<g id="land">${scenery()}</g><use href="#land" x="3600"/><use href="#land" x="7200"/>`;
 function runner(){
  const k=.82+.32*sp,lean=5+9*sp,leg=p=>{const[a,b,c]=gait(p);return[a*k,b*(.85+.2*sp),c]};
  const TH=74,SH=72,build=(hip,[a,b,c])=>{const kn=pt(hip,a,TH),an=pt(kn,a-b,SH),to=pt(an,a-b+88-c,27);return[kn,an,to]};
@@ -328,7 +397,7 @@ function runner(){
  const L1=(q,s,c)=>`<path d="${ln(hip,q[0],q[1])}" stroke="${s}" stroke-width="21"/><path d="${ln(q[1],q[2])}" stroke="${c}" stroke-width="17"/>`;
  $('man').innerHTML=`<path d="${arm(sw)}" stroke="${sk2}" stroke-width="15"/>${L1(f,sk2,'#a3260f')}${short(f,'#0b0b0c')}<path d="${ln(sh,hd)}" stroke="${sk}" stroke-width="17"/><path d="${ln(hip,sh)}" stroke="#1d3fd8" stroke-width="42"/>${L1(n,sk,'#ff5533')}${short(n,'#111214')}<circle cx="${hd[0]}" cy="${hd[1]}" r="22" fill="${sk}"/><path d="M${hd[0]-22} ${hd[1]+5}A23 23 0 0 1 ${hd[0]+19} ${hd[1]-13}Q${hd[0]+6} ${hd[1]-8} ${hd[0]-4} ${hd[1]-7}Q${hd[0]-8} ${hd[1]+8} ${hd[0]-22} ${hd[1]+5}z" fill="#111214" stroke="#111214" stroke-width="3"/><path d="${arm(-sw)}" stroke="${sk}" stroke-width="15"/>`;
  $('rsh').setAttribute('cx',X0);$('rsh').setAttribute('rx',46-Math.max(0,GY-9-low-hy)*.8);
- $('far').setAttribute('transform',`translate(${-2400-(road*.22)%600} 0)`);$('dash').setAttribute('stroke-dashoffset',road%120);
+ $('far').setAttribute('transform',`translate(${-3600-(road*.4)%3600} 0)`);$('dash').setAttribute('stroke-dashoffset',road%120);
  const ws=Math.max(0,sp-.45)*2;$('wind').setAttribute('opacity',Math.min(1,ws));$('wind').setAttribute('d',[[165,0],[215,40],[262,14],[120,30]].map(([y,o])=>`M${X0-95-o-(road*.5+y*3)%46} ${y}h${-90*ws-10}`).join(''));
 }
 $('pick').innerHTML=RUN.map(r=>`<button><b>${r[2]}</b>${r[0]}</button>`).join('');
@@ -343,7 +412,7 @@ new IntersectionObserver(e=>heroOn=e[0].isIntersecting).observe(hero);
 new IntersectionObserver(e=>runOn=e[0].isIntersecting).observe(tr);
 setS(.12);runner();
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;if(document.hidden)return;
- if(heroOn&&L.length){acc+=dt;while(acc>=1/480){phys(SLOW/480);acc-=1/480}pose();read(t)}
+ if(heroOn&&L.length){acc+=dt;while(acc>=1/480){phys(SLOW/480);acc-=1/480}arena(dt,t);pose();read(t)}
  if(runOn&&!still){if(sweep){sT+=dt;if(sT>4){sT=0;setS([.37,.63,.95,.12][sel])}}
   sp+=(want-sp)*Math.min(1,dt*2.5);ph=(ph+dt*(1.05+.95*sp))%1;road+=dt*(190+820*sp);runner()}}
 const start=()=>{lay(!still);requestAnimationFrame(t=>{last=t;tick(t)})};
