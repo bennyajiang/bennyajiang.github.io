@@ -90,10 +90,11 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 .strip ul{margin:14px 0 0;padding-left:18px;font-size:16px;line-height:1.45}.strip li{margin-bottom:6px}
 .merits{margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:3px solid #fff}.merits .two{gap:24px clamp(32px,5vw,80px);margin-top:12px}.merits b{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.01em}.merits p{margin:8px 0 0}
 .ask{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:clamp(28px,4vw,48px)}.ask .btn{background:#fff;color:var(--blue);border-color:#fff}.ask .btn:focus-visible{outline-color:#fff}.ask p{margin:0;font-size:16px}
-@media(max-width:760px){.lane i{font-size:0}.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
+.flip{display:none;margin:8px 0 0;font-weight:700}@media(max-width:600px) and (orientation:portrait){.flip{display:block}}
+@media(max-width:900px){.lane i{font-size:11px;padding-left:5px}}@media(max-width:600px){.lane i{font-size:0}}@media(max-width:760px){.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="in">
-<div class="head"><div><h2>Check out my CV </h2><p style="margin:0">Every role and degree since 2018. Drag across the timeline to move through the years.</p></div>
+<div class="head"><div><h2>Check out my CV </h2><p style="margin:0">Selected roles and degrees since 2018. Drag across the timeline to move through the years.</p><p class="flip">On the phone? Flip it!</p></div>
 <div class="acts" style="margin:0"><button id="play">Play from 2018</button></div></div>
 <div class="when"><div class="num" id="when"></div><p id="busy"></p></div>
 <div class="gantt" id="gantt"></div>
@@ -178,6 +179,8 @@ for(const b of $('pb').children)b.setAttribute('aria-pressed',+b.dataset.kg===t)
 $('load').oninput=load;for(const b of $('pb').children)b.onclick=()=>{$('load').value=b.dataset.kg;load()};load();
 
 /* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points] ---------- */
+/* today as a decimal year: the timeline stops here and moves forward by itself */
+const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan, Sandvik Utbildnings AB',['Four years of coursework in three','15 weeks of workplace training at Alleima, Sandvik and Cibes Lift','Upper secondary vocational diploma in automation technology']],
 ['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['4 different rotations at different departments to gain industrial experience']],
@@ -190,13 +193,13 @@ const CV=[
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Took part in decisions on courses and curriculum'],1],
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Worked with the PR committee on the visibility of Lunds Nation'],4],
 ['Work',2024.42,2025.66,'June 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Redesigned a production flow and cut delivery lead time by 5 working days','Implemented an ABC and AHP based inventory model','Built an EOQ decision tool in Excel','Order coordination, planning and purchasing in SAP and Infor M3']],
-['Work',2025.67,2027,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
+['Work',2025.67,TODAY,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions independently','Instructed laboratory exercises','Supported grading of hand-ins'],1],
 ['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
-['Education',2026.59,2027,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
+['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Sandvik Engineering','TA','Scania','Delft'];
-const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=2026.98,pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${l==='Education'?'d':'t'}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${c[7]>=3?57:c[7]===1?30:3}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
@@ -206,6 +209,7 @@ let now=T1,pick0=-1,playing=0;
 const live=(c,t)=>c[1]===c[2]?Math.abs(t-c[1])<.17:t>=c[1]&&t<=c[2];
 /* ---------- EDIT HERE: the line next to the date ---------- */
 const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg=k('Education')>1,job=k('Work')>1,m=Math.floor(t*12+.02),at=(y,mo)=>y*12+mo-1;
+ if(m>=at(2027,1))return'Master\'s thesis in progress...';
  if(CV.some(c=>c[7]===2&&live(c,t)))return'Enjoying Erasmus exchange and learning';
  if(deg&&job)return'Double degree AND double internship!';
  if(deg)return'Double degree';
