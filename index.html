@@ -213,9 +213,9 @@ const CV=[
 ['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
 /* short names on the bars, same order as CV */
-const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Carnevalist','Scania','Delft'];
+const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Carnevalist','Scania','Erasmus, TU Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l==='Leadership'?'Leadership and extra&shy;curriculars':l}</span><div class="lane ${{Education:'d',Work:'t',Leadership:'v'}[l]}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${[3,30,3,57,57,84,111][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));${c[7]===2?'z-index:1;box-shadow:-2px 0 0 var(--blue),2px 0 0 var(--blue)':''}">${c[7]===3||c[7]===6?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l==='Leadership'?'Leadership and extra&shy;curriculars':l}</span><div class="lane ${{Education:'t',Work:'t',Leadership:'v'}[l]}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${[3,30,57,57,57,84,111][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
@@ -238,7 +238,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===3?' out':CV[i][7]===6?' out small':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':'')});
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
 const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='Play from 2018'};
