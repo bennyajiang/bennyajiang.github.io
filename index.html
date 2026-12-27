@@ -41,40 +41,35 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 
 @media(min-width:900px) and (min-height:640px){
 
-#home{justify-content:flex-start}#home #top{flex:1 1 auto;height:auto;min-height:clamp(290px,40vh,340px)}#home .intro{padding-block:clamp(20px,3.5vh,44px)}
 #running #track{flex:1 1 250px;height:auto;min-height:220px;max-height:560px}}
 </style>
-<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">CV</a><a href="#training">Lifting</a><a href="#running">Running</a><a href="#contact">Contact</a></nav></header>
+<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">Work</a><a href="#training">Personal</a><a href="#contact">Contact</a></nav></header>
 
 <style>
-#top{position:relative;height:clamp(400px,60vh,560px);overflow:hidden;background:var(--yel);color:#111214;cursor:pointer}
+#stage{position:relative;height:clamp(340px,60vh,560px);overflow:hidden;background:var(--yel);color:#111214;cursor:pointer}
+@media(max-width:760px){#stage{height:340px}}
 #floor{position:absolute;inset:auto 0 0;height:56px;background:#111214}
 #arena{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #rig{position:absolute;inset:0;width:100%;height:100%}
-h1{position:absolute;inset:0;margin:0;font-weight:700;line-height:1;pointer-events:none;user-select:none}
-h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:transform;white-space:pre}
 #grab{position:absolute;left:0;right:0;height:90px;touch-action:none;cursor:grab}#grab:active{cursor:grabbing}
-.intro{padding-block:clamp(28px,4vw,52px)}
+.pinned{height:270vh;height:270svh;background:var(--yel);color:#111214}.stick{position:sticky;top:53px;height:calc(100vh - 53px);height:calc(100svh - 53px);min-height:440px;overflow:hidden}
+#g3,#g3s{position:absolute;inset:0;width:100%;height:100%}#g3s{opacity:.42;filter:blur(20px);transform:translate(38px,46px)}
+.words{position:absolute;z-index:1;left:max(5vw,16px,calc(50vw - 620px));bottom:clamp(28px,8vh,88px);width:min(430px,calc(100% - 32px));text-wrap:pretty}.caps{display:grid;align-items:end}.cap{grid-area:1/1;will-change:opacity,transform}.cap+.cap{opacity:0}
+.words h1{font-size:clamp(64px,9.4vw,148px);line-height:.88;letter-spacing:-.045em;margin:0 0 18px -.04em}.words .lead{margin:0;font-size:clamp(20px,1.8vw,25px)}.words .acts{margin-top:26px}.words .btn.fill{background:#111214;color:#fff;border-color:#111214}
+.flat.pinned{height:auto}.flat .stick{position:relative;top:0;height:auto;min-height:calc(100svh - 53px);display:flex;align-items:flex-end}.flat .words{position:relative;left:0;bottom:0;margin:55vh max(5vw,16px) 40px}.flat .caps{display:block}.flat .cap{opacity:1!important;margin-bottom:14px}
+.flatgears{position:absolute;right:3vw;top:8vh;width:min(94vw,720px)}
+@media(min-width:900px){.flat .words{margin-top:0}}@media(min-width:900px){.words{width:min(430px,33vw)}}@media(max-width:899px){#g3s{transform:translate(16px,20px);filter:blur(12px)}.words{bottom:28px}.words h1{font-size:clamp(60px,19vw,110px)}}
 .lead{font-size:clamp(21px,2.4vw,28px);line-height:1.3;font-weight:500;max-width:30em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:15px;color:var(--mute)}.reads b{display:block;color:var(--ink);font-size:clamp(20px,2.1vw,27px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.energy{display:flex;height:14px;margin-top:16px;background:var(--line);border-radius:2px;overflow:hidden}.energy i{display:block;width:0}#ep{background:var(--blue)}#ek{background:var(--red)}
-.key{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;margin:6px 0 0}.key i{display:inline-block;width:11px;height:11px;margin-right:6px}.key output{font-variant-numeric:tabular-nums}
-@media(max-width:480px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <main>
-<div class="part" id="home"><section id="top" aria-label="Intro"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><h1 id="name" aria-label="Benny Jiang"></h1><div id="grab"></div></section>
-<section class="band intro"><div class="in two">
-<div><p class="lead">Process engineer at Sandvik in Svedala. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p>
-<p style="color:var(--mute);margin-top:14px">Hard-working engineer who sets high goals. I combine computational mechanics with a parallel degree in business administration, so I look at both how things work and what they cost.</p>
-<div class="acts"><a class="btn fill" href="#work">See my CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">LinkedIn</a></div></div>
-<div><p class="lead">There is 115 kg on that bar, my best clean and jerk so far.</p>
-<div class="acts" style="margin:0 0 20px"><button id="lift">Lift the bar</button></div>
-<div class="reads"><div><b id="rh"></b>Height</div><div><b id="rv"></b>Speed</div><div><b id="rf"></b>Force on bar</div><div><b id="rp"></b>Peak landing</div></div>
-<div class="energy" aria-hidden="true"><i id="ep"></i><i id="ek"></i></div><p class="key"><span><i style="background:var(--blue)"></i>Potential energy <output id="jp"></output></span><span><i style="background:var(--red)"></i>Kinetic energy <output id="jk"></output></span></p>
-<p style="color:var(--mute);font-size:15px;margin-top:14px">The bar seems stiff, can you calculate the Young's modulus?</p></div>
-</div></section></div>
+<section id="top" class="pinned" aria-label="Start"><div class="stick"><canvas id="g3s" aria-hidden="true"></canvas><canvas id="g3" aria-hidden="true"></canvas>
+<div class="words"><div class="caps">
+<div class="cap"><h1>Benny<br>Jiang</h1><p class="lead"><b>Mechanical Engineer</b><br>Stressing and straining, never yielding</p></div>
+<div class="cap"><p class="lead">Process engineer at Sandvik. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p></div>
+<div class="cap"><p class="lead">Alongside that, a B.Sc. in business administration. Driven by curiosity, delivered through hard work.</p></div></div>
+<div class="acts"><a class="btn fill" href="#work">See my CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section>
 
 <style>
 #work{background:var(--blue);color:#fff}
@@ -115,7 +110,6 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 <div class="gantt" id="gantt"></div>
 <div class="strip" id="strip" tabindex="0" role="region" aria-label="CV entries"></div>
 <div class="merits"><h3>Merits</h3><div class="two">
-<div><b>Silver, Swedish Junior Championships</b><p>Olympic weightlifting, 2020. 191 kg total at 61 kg bodyweight, and qualified for the Swedish national team.</p></div>
 <div><b>Best First Year Student</b><p>Mechanical Engineering, Lund University, 2023. Awarded for both academic and social commitment.</p></div>
 </div></div>
 <a class="press" href="https://www.lu.se/studera/artikel/man-behover-inte-ha-alla-svar-fran-borjan-det-viktigaste-ar-viljan-att-lara-sig" target="_blank" rel="noopener">
@@ -125,27 +119,20 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 </div></section>
 
 <style>
-#training{--acc:#111214;background:var(--red);color:#111214}
-#training .two{align-items:start;margin-top:28px}
-#bar{display:block;width:100%;height:auto;margin:16px 0 8px}
-.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#training{--acc:var(--yel);background:#111214;color:#fff}
+#training .two{align-items:start;margin-top:28px}#training .band{padding-block:clamp(20px,2.4vw,32px) clamp(36px,5vw,72px)}#training .top3{background:var(--yel);color:#111214;padding-block:clamp(28px,3.4vw,44px) clamp(18px,2vw,26px)}.top3 h2{margin-bottom:8px}.top3 p{margin:0}.loadline{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:clamp(20px,2.4vw,32px)}.loadline p{margin:0;flex:1 1 260px}#lift{background:var(--red);color:#111214;border-color:var(--red);font-weight:700}.set{flex:1 1 260px}.loadline .num{min-width:3.6em}
+.pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .pb button{display:block;text-align:left;padding:14px 16px;line-height:1.3;border-width:2px;font-weight:500}
-.pb button:last-child:nth-child(odd){grid-column:span 2}
-.pb button b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em}
-.pb button[aria-pressed=true]{background:#111214;color:#fff;border-color:#111214}.pb small{display:block}
-.podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:#111214;color:#fff;padding:20px 24px;border-radius:4px;margin-top:12px}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
+@media(max-width:760px){.pb{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.pb button{grid-column:span 2;padding:10px!important}.pb button:nth-child(n+4){grid-column:span 3}}
+.pb button b{display:block;font-size:clamp(23px,3vw,38px);line-height:1.05;letter-spacing:-.02em}
+.pb button{border-color:#4a4d55;transition:border-color .2s}.pb button:hover{border-color:#fff}.pb button small{color:#adb0b8}.pb button[aria-pressed=true]{background:var(--yel);color:#111214;border-color:var(--yel)}.pb button[aria-pressed=true] small{color:#111214}.pb small{display:block}
+.podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:#24262b;color:#fff;padding:20px 24px;border-radius:4px;margin-top:clamp(24px,3vw,40px)}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
 </style>
-<section class="band part" id="training"><div class="in">
-<h2>Lifting things.</h2>
-<p>Pick a personal best to load it, or set the weight yourself.</p>
-<div class="two">
-<div><div class="num"><output id="kg"></output> kg</div>
-<svg id="bar" viewBox="0 0 560 322" role="img" aria-labelledby="plates"></svg>
-<label for="load">Total weight, 20 kg bar</label><input id="load" type="range" min="20" max="200" step="1" value="160"><p id="plates" style="margin:0"></p><p id="sum"></p></div>
-<div><div class="pb" id="pb"></div>
-<div class="podium"><b>Silver, Swedish Junior Championships 2020</b><p>85 kg snatch, 106 kg clean and jerk, 191 kg total at 61 kg bodyweight. Qualified for the Swedish national team.</p></div></div>
-</div>
-</div></section>
+<section id="training"><div class="band top3"><div class="in"><h2>Buckling my body</h2><p>Pick a personal best or set your own weight, then lift it. Maybe we can also calculate the Young's modulus.</p></div></div>
+<div id="stage"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><div id="grab"></div></div>
+<div class="band"><div class="in"><div class="pb" id="pb"></div>
+<div class="loadline"><div class="num"><output id="kg"></output> kg</div><div class="set"><label for="load">Set the weight</label><input id="load" type="range" min="40" max="200" step="1" value="115"></div><button id="lift">Lift the bar</button></div>
+<div class="podium"><b>Silver, Swedish Championships 2020</b><p>85 kg snatch, 106 kg clean and jerk, 191 kg total at 61 kg bodyweight. Qualified for the Swedish national team.</p></div></div></div></section>
 
 <style>
 #running{--acc:#111214;background:var(--yel);color:#111214;overflow:hidden}
@@ -171,59 +158,57 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 
 <style>
 footer{background:#111214;color:#fff;border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}#contact{min-height:60vh;position:relative;overflow:hidden}#contact .in{position:relative;z-index:1;flex-direction:column;align-items:flex-start}#contact .acts .btn:last-child{background:#111214}
-#gears{position:absolute;right:max(16px,2.5vw);top:50%;width:clamp(400px,50vw,860px);transform:translateY(-50%)}
-@media(max-width:1180px){#contact{justify-content:flex-start}#contact .in{margin-block:0}#gears{position:static;transform:none;width:100%;max-width:640px;margin:36px auto 0;order:2}}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}#contact{min-height:60vh;position:relative;overflow:hidden}#robot{overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#robot #bot-rl,#robot #bot-rf,#robot #bot-rg{pointer-events:none}#robot:focus-visible{outline:3px solid #fff;outline-offset:6px}#contact .in{pointer-events:none}#contact .in>*{pointer-events:auto}#contact .in{position:relative;z-index:1;flex-direction:column;align-items:flex-start}#contact .acts .btn:last-child{background:#111214}
+#robot{position:absolute;right:max(16px,2.5vw);top:50%;width:clamp(400px,50vw,860px);transform:translateY(-50%)}
+@media(max-width:1180px){#contact{justify-content:flex-start}#contact .in{margin-block:0}#robot{position:static;transform:none;width:100%;max-width:640px;margin:36px auto 0;order:2}}
 </style>
-<footer class="band part" id="contact"><svg id="gears" viewBox="-272 -130 516 294" aria-hidden="true"></svg><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
+<footer class="band part" id="contact"><svg id="robot" viewBox="-304 -352 608 358" role="button" tabindex="0" aria-label="Robot arm. Press to make it move the gear."></svg><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
 
+<script>/* earcut 2.2.4, (c) 2016 Mapbox, ISC licence */
+!function(e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).earcut=e()}(function(){return function r(x,i,u){function f(n,e){if(!i[n]){if(!x[n]){var t="function"==typeof require&&require;if(!e&&t)return t(n,!0);if(o)return o(n,!0);throw(e=new Error("Cannot find module '"+n+"'")).code="MODULE_NOT_FOUND",e}t=i[n]={exports:{}},x[n][0].call(t.exports,function(e){return f(x[n][1][e]||e)},t,t.exports,r,x,i,u)}return i[n].exports}for(var o="function"==typeof require&&require,e=0;e<u.length;e++)f(u[e]);return f}({1:[function(e,n,t){"use strict";function r(e,n,t){t=t||2;var r,x,i,u,f,o=n&&n.length,v=o?n[0]*t:e.length,p=s(e,0,v,t,!0),y=[];if(p&&p.next!==p.prev){if(o&&(p=function(e,n,t,r){var x,i,u,f,o=[];for(x=0,i=n.length;x<i;x++)f=n[x]*r,u=x<i-1?n[x+1]*r:e.length,(f=s(e,f,u,r,!1))===f.next&&(f.steiner=!0),o.push(function(e){var n=e,t=e;for(;(n.x<t.x||n.x===t.x&&n.y<t.y)&&(t=n),n=n.next,n!==e;);return t}(f));for(o.sort(c),x=0;x<o.length;x++)t=function(e,n){var t=function(e,n){var t,r=n,x=e.x,i=e.y,u=-1/0;do{if(i<=r.y&&i>=r.next.y&&r.next.y!==r.y){var f=r.x+(i-r.y)*(r.next.x-r.x)/(r.next.y-r.y);if(f<=x&&u<f&&(u=f,t=r.x<r.next.x?r:r.next,f===x))return t}}while(r=r.next,r!==n);if(!t)return null;var o,v=t,p=t.x,y=t.y,a=1/0;r=t;for(;x>=r.x&&r.x>=p&&x!==r.x&&D(i<y?x:u,i,p,y,i<y?u:x,i,r.x,r.y)&&(o=Math.abs(i-r.y)/(x-r.x),_(r,e)&&(o<a||o===a&&(r.x>t.x||r.x===t.x&&function(e,n){return E(e.prev,e,n.prev)<0&&E(n.next,e,e.next)<0}(t,r)))&&(t=r,a=o)),r=r.next,r!==v;);return t}(e,n);if(!t)return n;n=j(t,e);return q(n,n.next),q(t,t.next)}(o[x],t);return t}(e,n,p,t)),e.length>80*t){for(var a=r=e[0],l=x=e[1],h=t;h<v;h+=t)(i=e[h])<a&&(a=i),(u=e[h+1])<l&&(l=u),r<i&&(r=i),x<u&&(x=u);f=0!==(f=Math.max(r-a,x-l))?32767/f:0}O(p,y,t,a,l,f,0)}return y}function s(e,n,t,r,x){var i,u;if(x===0<d(e,n,t,r))for(i=n;i<t;i+=r)u=f(i,e[i],e[i+1],u);else for(i=t-r;n<=i;i-=r)u=f(i,e[i],e[i+1],u);return u&&N(u,u.next)&&(C(u),u=u.next),u}function q(e,n){if(!e)return e;n=n||e;var t,r=e;do{if(t=!1,r.steiner||!N(r,r.next)&&0!==E(r.prev,r,r.next))r=r.next;else{if(C(r),(r=n=r.prev)===r.next)break;t=!0}}while(t||r!==n);return n}function O(e,n,t,r,x,i,u){if(e){if(!u&&i){for(var f=e,o=r,v=x,p=i,y=f;0===y.z&&(y.z=k(y.x,y.y,o,v,p)),y.prevZ=y.prev,y.nextZ=y.next,(y=y.next)!==f;);y.prevZ.nextZ=null,y.prevZ=null;var a,l,h,s,c,d,Z,g,w=y,M=1;do{for(l=w,c=w=null,d=0;l;){for(d++,h=l,a=Z=0;a<M&&(Z++,h=h.nextZ);a++);for(g=M;0<Z||0<g&&h;)0!==Z&&(0===g||!h||l.z<=h.z)?(l=(s=l).nextZ,Z--):(h=(s=h).nextZ,g--),c?c.nextZ=s:w=s,s.prevZ=c,c=s;l=h}}while(c.nextZ=null,M*=2,1<d)}for(var b,m,z=e;e.prev!==e.next;)if(b=e.prev,m=e.next,i?function(e,n,t,r){var x=e.prev,i=e,u=e.next;if(0<=E(x,i,u))return;var f=x.x,o=i.x,v=u.x,p=x.y,y=i.y,a=u.y,l=f<o?f<v?f:v:o<v?o:v,h=p<y?p<a?p:a:y<a?y:a,s=o<f?v<f?f:v:v<o?o:v,c=y<p?a<p?p:a:a<y?y:a,d=k(l,h,n,t,r),Z=k(s,c,n,t,r),g=e.prevZ,w=e.nextZ;for(;g&&g.z>=d&&w&&w.z<=Z;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;if(g=g.prevZ,w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}for(;g&&g.z>=d;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;g=g.prevZ}for(;w&&w.z<=Z;){if(w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}return 1}(e,r,x,i):function(e){var n=e.prev,t=e,e=e.next;if(0<=E(n,t,e))return;var r=n.x,x=t.x,i=e.x,u=n.y,f=t.y,o=e.y,v=r<x?r<i?r:i:x<i?x:i,p=u<f?u<o?u:o:f<o?f:o,y=x<r?i<r?r:i:i<x?x:i,a=f<u?o<u?u:o:o<f?f:o,l=e.next;for(;l!==n;){if(l.x>=v&&l.x<=y&&l.y>=p&&l.y<=a&&D(r,u,x,f,i,o,l.x,l.y)&&0<=E(l.prev,l,l.next))return;l=l.next}return 1}(e))n.push(b.i/t|0),n.push(e.i/t|0),n.push(m.i/t|0),C(e),e=m.next,z=m.next;else if((e=m)===z){u?1===u?O(e=function(e,n,t){var r=e;do{var x=r.prev,i=r.next.next}while(!N(x,i)&&U(x,r,r.next,i)&&_(x,i)&&_(i,x)&&(n.push(x.i/t|0),n.push(r.i/t|0),n.push(i.i/t|0),C(r),C(r.next),r=e=i),r=r.next,r!==e);return q(r)}(q(e),n,t),n,t,r,x,i,2):2===u&&function(e,n,t,r,x,i){var u=e;do{for(var f,o=u.next.next;o!==u.prev;){if(u.i!==o.i&&function(e,n){return e.next.i!==n.i&&e.prev.i!==n.i&&!function(e,n){var t=e;do{if(t.i!==e.i&&t.next.i!==e.i&&t.i!==n.i&&t.next.i!==n.i&&U(t,t.next,e,n))return 1}while(t=t.next,t!==e);return}(e,n)&&(_(e,n)&&_(n,e)&&function(e,n){var t=e,r=!1,x=(e.x+n.x)/2,i=(e.y+n.y)/2;for(;t.y>i!=t.next.y>i&&t.next.y!==t.y&&x<(t.next.x-t.x)*(i-t.y)/(t.next.y-t.y)+t.x&&(r=!r),t=t.next,t!==e;);return r}(e,n)&&(E(e.prev,e,n.prev)||E(e,n.prev,n))||N(e,n)&&0<E(e.prev,e,e.next)&&0<E(n.prev,n,n.next))}(u,o))return f=j(u,o),u=q(u,u.next),f=q(f,f.next),O(u,n,t,r,x,i,0),O(f,n,t,r,x,i,0);o=o.next}}while(u=u.next,u!==e)}(e,n,t,r,x,i):O(q(e),n,t,r,x,i,1);break}}}function c(e,n){return e.x-n.x}function k(e,n,t,r,x){return(e=1431655765&((e=858993459&((e=252645135&((e=16711935&((e=(e-t)*x|0)|e<<8))|e<<4))|e<<2))|e<<1))|(n=1431655765&((n=858993459&((n=252645135&((n=16711935&((n=(n-r)*x|0)|n<<8))|n<<4))|n<<2))|n<<1))<<1}function D(e,n,t,r,x,i,u,f){return(e-u)*(i-f)<=(x-u)*(n-f)&&(t-u)*(n-f)<=(e-u)*(r-f)&&(x-u)*(r-f)<=(t-u)*(i-f)}function E(e,n,t){return(n.y-e.y)*(t.x-n.x)-(n.x-e.x)*(t.y-n.y)}function N(e,n){return e.x===n.x&&e.y===n.y}function U(e,n,t,r){var x=v(E(e,n,t)),i=v(E(e,n,r)),u=v(E(t,r,e)),f=v(E(t,r,n));return x!==i&&u!==f||(0===x&&o(e,t,n)||(0===i&&o(e,r,n)||(0===u&&o(t,e,r)||!(0!==f||!o(t,n,r)))))}function o(e,n,t){return n.x<=Math.max(e.x,t.x)&&n.x>=Math.min(e.x,t.x)&&n.y<=Math.max(e.y,t.y)&&n.y>=Math.min(e.y,t.y)}function v(e){return 0<e?1:e<0?-1:0}function _(e,n){return E(e.prev,e,e.next)<0?0<=E(e,n,e.next)&&0<=E(e,e.prev,n):E(e,n,e.prev)<0||E(e,e.next,n)<0}function j(e,n){var t=new u(e.i,e.x,e.y),r=new u(n.i,n.x,n.y),x=e.next,i=n.prev;return(e.next=n).prev=e,(t.next=x).prev=t,(r.next=t).prev=r,(i.next=r).prev=i,r}function f(e,n,t,r){e=new u(e,n,t);return r?(e.next=r.next,(e.prev=r).next.prev=e,r.next=e):(e.prev=e).next=e,e}function C(e){e.next.prev=e.prev,e.prev.next=e.next,e.prevZ&&(e.prevZ.nextZ=e.nextZ),e.nextZ&&(e.nextZ.prevZ=e.prevZ)}function u(e,n,t){this.i=e,this.x=n,this.y=t,this.prev=null,this.next=null,this.z=0,this.prevZ=null,this.nextZ=null,this.steiner=!1}function d(e,n,t,r){for(var x=0,i=n,u=t-r;i<t;i+=r)x+=(e[u]-e[i])*(e[i+1]+e[u+1]),u=i;return x}n.exports=r,(n.exports.default=r).deviation=function(e,n,t,r){var x=n&&n.length,i=x?n[0]*t:e.length,u=Math.abs(d(e,0,i,t));if(x)for(var f=0,o=n.length;f<o;f++){var v=n[f]*t,p=f<o-1?n[f+1]*t:e.length;u-=Math.abs(d(e,v,p,t))}for(var y=0,f=0;f<r.length;f+=3){var a=r[f]*t,l=r[f+1]*t,h=r[f+2]*t;y+=Math.abs((e[a]-e[h])*(e[1+l]-e[1+a])-(e[a]-e[l])*(e[1+h]-e[1+a]))}return 0===u&&0===y?0:Math.abs((y-u)/u)},r.flatten=function(e){for(var n=e[0][0].length,t={vertices:[],holes:[],dimensions:n},r=0,x=0;x<e.length;x++){for(var i=0;i<e[x].length;i++)for(var u=0;u<n;u++)t.vertices.push(e[x][i][u]);0<x&&(r+=e[x-1].length,t.holes.push(r))}return t}},{}]},{},[1])(1)});</script>
 <script>
 {
 const $=i=>document.getElementById(i);
 
 /* ---------- EDIT HERE: lifting bests [lift, kg, reps, when] ---------- */
-const PB=[['Snatch',90,'','March 2021'],['Clean and jerk',115,'','May 2021'],['Back squat',160,'','March 2021'],['Bench press',101,'','March 2021'],['Deadlift',150,'','August 2025']];
+const PB=[['Snatch',90,'','March 2021'],['Clean and jerk',115,'','May 2021'],['Back squat',160,'','March 2021'],['Bench press',101,'','March 2021'],['Deadlift',160,'','July 2020']];
 $('pb').innerHTML=PB.map(([n,v,x,d])=>`<button data-kg="${v}"><b>${v} kg${x}</b>${n}<small>${d}</small></button>`).join('');
 /* ---------- EDIT HERE: running bests, slowest first [distance, km, time, when] ---------- */
 const RUN=[['Marathon',42.195,'3:49:34','April 2026'],['Half marathon',21.0975,'1:50:57','April 2026'],['10 km',10,'44:06','March 2026'],['5 km',5,'19:51','April 2026']];
 
-/* ---------- Barbell loader ---------- */
-const PL=[[25,'#c8102e',200,30],[20,'#1746c8',200,26],[15,'#ffd21f',200,22],[10,'#128a3e',200,18],[5,'#fff',118,16],[2.5,'#c8102e',104,13],[2,'#1746c8',94,12],[1.5,'#ffd21f',86,11],[1,'#128a3e',78,10],[.5,'#fff',68,9]];
-const load=()=>{const t=+$('load').value;let r=(t-20)/2,x=150,s='',n=[];
-for(const [w,c,h,b] of PL){let k=0;while(r>=w-1e-9){r-=w;k++;s+=`<rect x="${x}" y="${115-h/2}" width="${b}" height="${h}" rx="4" fill="${c}" stroke="#111214" stroke-width="2"/>`;x+=b+2}if(k)n.push(k>1?`${k} × ${w}`:w)}
-const P=(t-20)/2*9.81,B=98.1,F=P+B,nf=v=>Math.round(v).toLocaleString('en').replace(',',' '),mid=(150+x)/2;
-$('kg').textContent=t;$('plates').textContent=n.length?`Each side: ${n.join(' + ')} kg`:'Empty bar';
-$('sum').textContent=`Held still, each hand carries ${nf(P)} N of plates + ${nf(B)} N of bar = ${nf(F)} N.`;
-const ar=(x,y,l,c)=>{const d=Math.sign(l),h=Math.min(15,Math.abs(l)*.6);return `<path d="M${x} ${y}V${y+l-d*h}" stroke="${c}" stroke-width="7"/><path d="M${x-11} ${y+l-d*h}h22L${x} ${y+l}z" fill="${c}"/>`},tx=(x,y,v,a='start')=>`<text x="${x}" y="${y}" font-size="19" font-weight="700" fill="#111214" text-anchor="${a}">${v}</text>`,k=.095;
-$('bar').innerHTML=`<rect x="0" y="110" width="136" height="10" fill="#111214"/><rect x="134" y="98" width="14" height="34" rx="2" fill="#111214"/><rect x="148" y="105" width="400" height="20" rx="3" fill="#e9e6e1" stroke="#111214" stroke-width="2"/>${s}${P?ar(mid,222,18+P*k,'#111214')+tx(mid+18,240+P*k*.6,nf(P)+' N plates'):''}${ar(500,128,18+B*k,'#111214')+tx(500,176,nf(B)+' N bar','middle')}${ar(58,130+18+F*k,-18-F*k,'#fff')+tx(58,172+F*k,nf(F)+' N','middle')}`;
-for(const b of $('pb').children)b.setAttribute('aria-pressed',+b.dataset.kg===t)};
-$('load').oninput=load;for(const b of $('pb').children)b.onclick=()=>{$('load').value=b.dataset.kg;load()};load();
+/* ---------- Loading the bar on the podium: [kg, colour, diameter mm, width mm] ---------- */
+const PL=[[25,'#c8102e',450,64],[20,'#1746c8',450,54],[15,'#ffd21f',450,42],[10,'#128a3e',450,34],[5,'#fff',230,26],[2.5,'#c8102e',210,19],[2,'#1746c8',190,19],[1.5,'#ffd21f',175,18],[1,'#128a3e',160,15],[.5,'#fff',135,13]];
+let KG=115,PLATES=[],reload=()=>{};
+const load=(kg,hop,btn)=>{KG=kg;let r=(KG-20)/2;PLATES=[];
+for(const [w,c,h,b] of PL)while(r>=w-1e-9){r-=w;PLATES.push([h,b,c])}
+$('kg').textContent=KG;$('load').value=KG;for(const b of $('pb').children)b.setAttribute('aria-pressed',btn?b===btn:+b.dataset.kg===KG);reload(hop)};
+for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load').oninput=e=>load(+e.target.value);$('load').onchange=e=>load(+e.target.value,true);load(KG);
 
 /* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points] ---------- */
 /* today as a decimal year: the timeline stops here and moves forward by itself */
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 const CV=[
-['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan, Sandvik Utbildnings AB',['Four years of coursework in three','15 weeks of workplace training at Alleima, Sandvik and Cibes Lift','Upper secondary vocational diploma in automation technology']],
-['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['4 different rotations at different departments to gain industrial experience']],
-['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks with 40+ workers','Wrote and rolled out a department-wide quality control procedure','Production planning in Monitor ERP']],
-['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Responsible for 8 soldiers','At times acting platoon commander for up to 40','Endurance and survival training in sub-arctic climate']],
-['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','Constitutive modelling, continuum mechanics, finite element method','Class representative for three years']],
-['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering, Lund University',['Participated in course development and evaluation'],5],
-['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Introduction committee, Mechanical Engineering Guild',['Four-week introduction for about 200 new students and 100 mentors','Contributed to project revenue of more than 2.0 MSEK','Budget, finances and new partnerships']],
-['Education',2024,2027.45,'Jan 2024 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Taken in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
-['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild',['Led a council of 30+ members','Supported inclusion of international students and women, including the HerTechFuture project']],
-['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Took part in decisions on courses and curriculum'],1],
-['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Worked with the PR committee on the visibility of Lunds Nation'],4],
-['Work',2024.42,2025.66,'June 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Redesigned a production flow and cut delivery lead time by 5 working days','Implemented an ABC and AHP based inventory model','Built an EOQ decision tool in Excel','Order coordination, planning and purchasing in SAP and Infor M3']],
-['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ students to the Mechanical Engineering program'],6],
-['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Elected to represent 1,000+ students','Organised the election to the Representative Council, the student union\'s highest decision-making body']],
-['Work',2025.67,TODAY,'Sept 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant to production technology and foundry teams','SolidWorks models and new production solutions','Technical documentation for quality and customer departments']],
-['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions independently','Instructed laboratory exercises','Supported grading of hand-ins'],1],
-['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnevalist','Lundakarnevalen',['Helper in the music department'],6],
-['Work',2026.42,2026.575,'Jun 2026 – July 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of quality defects in top-coat painting','Found no-cost improvements with substantial savings'],3],
-['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Exchange semester','TU Delft, Mechanical Engineering',['Computational fluid dynamics in Ansys CFX and ICEM CFD','Machine learning, robotics, innovation'],2]];
+['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
+['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Four rotations in different departments','CNC, welding and assembly','Hands-on production experience']],
+['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks, 40+ workers','Introduced a new quality control procedure','Production planning in Monitor ERP']],
+['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Led a squad of 8 soldiers','Acting platoon commander for up to 40 at times']],
+['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','FEM, continuum mechanics and material modelling']],
+['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering, Lund University',['Represented my class for three years','Course development and evaluation'],5],
+['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Introduction committee, Mechanical Engineering Guild',['Four-week introduction for 200 new students','Responsible for budget and finances','Secured new company partnerships']],
+['Education',2024,2027.45,'Jan 2024 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Studied in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
+['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild',['Led a council of 30+ members','Helped develop the mechanical engineering program','Led inclusion initiatives for women and international students']],
+['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Decisions on courses and curriculum','Participated in national mechanical engineering program forums'],1],
+['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Foreman in the PR committee','Worked on the visibility of Lunds Nation'],4],
+['Work',2024.42,2025.66,'Jun 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Project in lead time reduction','Built inventory management tools','Planning and purchasing in SAP and Infor M3']],
+['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ new students','Helped them settle in at LTH'],6],
+['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Represented the Mechanical Engineering Guild','Helped organise the student union elections']],
+['Work',2025.67,TODAY,'Sep 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant','New solutions for production and foundry','3D modelling in SolidWorks']],
+['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions','Instructed lab exercises','Helped grade hand-ins'],1],
+['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],6],
+['Work',2026.42,2026.575,'Jun 2026 – Jul 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of paint defects','Found cost savings without investment','Gave recommendations to management'],3],
+['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Erasmus exchange','TU Delft, Mechanical Engineering',['Computational fluid dynamics (Ansys CFX, ICEM CFD)','Machine learning','Robotics'],2]];
 /* short names on the bars, same order as CV */
-const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Carnevalist','Scania','Erasmus, TU Delft'];
+const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Lundakarnevalen','Scania','Erasmus, TU Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l==='Leadership'?'Leadership and extra&shy;curriculars':l}</span><div class="lane ${{Education:'t',Work:'t',Leadership:'v'}[l]}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${pc(c[1])}%;top:${[3,30,57,57,57,84,111][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
@@ -262,8 +247,8 @@ gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 const gro=new ResizeObserver(()=>setT(now,pick0));gro.observe(gantt);setT(T1);
 
-/* ---------- Gear train: 26, 16 and 20 teeth. Speeds follow the tooth numbers; stress is highest where teeth touch ---------- */
-{const svg=$('gears'),m=8.5,D=Math.PI/180,Z=[26,16,20],rr=Z.map(z=>z*m/2),AB=60,BC=112,
+/* ---------- Flat gears, only used when a browser cannot show 3D: 26, 16 and 20 teeth. Speeds follow the tooth numbers; stress is highest where teeth touch ---------- */
+const flatGears=svg=>{const m=8.5,D=Math.PI/180,Z=[26,16,20],rr=Z.map(z=>z*m/2),AB=60,BC=112,
  dir=(p,a,q)=>[p[0]+Math.sin(a*D)*q,p[1]-Math.cos(a*D)*q],A=[-150,42],B=dir(A,AB,rr[0]+rr[1]),C=dir(B,BC,rr[1]+rr[2]),O=[A,B,C],
  pts=(n,ro,ri)=>{const o=[];for(let k=0;k<n;k++)for(const [u,q] of[[-.31,ri],[-.14,ro],[.14,ro],[.31,ri]]){const t=(k+u)*2*Math.PI/n;o.push((Math.sin(t)*q).toFixed(2)+' '+(-Math.cos(t)*q).toFixed(2))}return'M'+o.join('L')+'z'},
  hole=(x,y,h)=>`M${(x-h).toFixed(2)} ${y.toFixed(2)}a${h} ${h} 0 1 0 ${2*h} 0a${h} ${h} 0 1 0 ${-2*h} 0z`,
@@ -274,35 +259,142 @@ const gro=new ResizeObserver(()=>setT(now,pick0));gro.observe(gantt);setT(T1);
  const el=[0,1,2].map(k=>svg.querySelectorAll('.g'+k)),turn=th=>el.forEach((l,k)=>{const a=R0[k]+(k===1?-1:1)*th*Z[0]/Z[k];l.forEach(e=>e.setAttribute('transform',`translate(${O[k][0]} ${O[k][1]}) rotate(${a%360})`))});
  let on=false,idle=0,cur=0,lt=0;turn(0);
  if(!calm){const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;idle+=dt*7;cur+=(scrollY-cur)*Math.min(1,dt*7);turn(cur*.12+idle)};
-  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();cur=scrollY-60;requestAnimationFrame(loop)}else if(!v)on=false}).observe(svg)}}
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();cur=scrollY-60;requestAnimationFrame(loop)}else if(!v)on=false}).observe(svg)}};
+/* ---------- Contact: a robot arm. Click it and it grabs the gear, spins round, sets it down on the other side and waves ---------- */
+{const svg=$('robot'),NS='http://www.w3.org/2000/svg',SH=96,L1=150,L2=142,TL=64,PX=212,PH=58,GR=25,D=Math.PI/180;
+const tooth=(z,ra,rf)=>{const o=[];for(let k=0;k<z;k++)for(const [u,q] of[[-.31,rf],[-.15,ra],[.15,ra],[.31,rf]]){const t=(k+u)*2*Math.PI/z;o.push((Math.sin(t)*q).toFixed(1)+' '+(-Math.cos(t)*q).toFixed(1))}return'M'+o.join('L')+'z'};
+svg.innerHTML=`<defs><linearGradient id="bot-rb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffdb55"/><stop offset="1" stop-color="#f0b000"/></linearGradient></defs>
+<path d="M-300 0H300" stroke="#4a4d55" stroke-width="3"/>
+${[-1,1].map(s=>`<g transform="translate(${s*PX} 0)"><path d="M-34 0-28 ${-PH+8}H28L34 0z" fill="#34373e"/><rect x="-42" y="${-PH}" width="84" height="10" rx="3" fill="#565a63"/></g>`).join('')}
+<g id="bot-rarm"><path d="M-62 0-50-26H50L62 0z" fill="#34373e"/><rect x="-44" y="-40" width="88" height="16" rx="4" fill="#565a63"/><path id="bot-rt" fill="url(#bot-rb)"/><g id="bot-rl"></g></g>
+<g id="bot-rg"><path d="${tooth(14,GR,GR-6.5)}M-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0z" fill="#d5d9e0" fill-rule="evenodd"/><circle r="13" fill="none" stroke="#8d93a0" stroke-width="2"/></g><g id="bot-rf"></g>
+<path id="bot-hit" fill="none" stroke="#000" stroke-opacity="0" stroke-width="64" stroke-linejoin="round" stroke-linecap="round" pointer-events="stroke"/>`;
+/* state: r,z = grip point in the arm's own plane, a = turn of the base, o = gripper opening */
+const HOME={r:150,z:178,a:0,o:34},st={...HOME,g:0};let side=1,held=false,busy=false,queue=[],seg=null,on=false,lt=0,clock=0,rest=0,seen=0;
+const gear=()=>held?[st.r*Math.cos(st.a*D),st.z]:[side*PX,PH+GR];
+const body=(a,b,ra,rb,f)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);let q='';if(l>1){const nx=-dy/l,ny=dx/l;q=`<path d="M${a[0]+nx*ra} ${a[1]+ny*ra}L${b[0]+nx*rb} ${b[1]+ny*rb}L${b[0]-nx*rb} ${b[1]-ny*rb}L${a[0]-nx*ra} ${a[1]-ny*ra}z" fill="${f}"/>`}return q+`<circle cx="${a[0]}" cy="${a[1]}" r="${ra}" fill="${f}"/><circle cx="${b[0]}" cy="${b[1]}" r="${rb}" fill="${f}"/>`};
+const joint=(p,q)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${q}" fill="#24262b"/><circle cx="${p[0]}" cy="${p[1]}" r="${q*.62}" fill="#8d93a0"/><circle cx="${p[0]}" cy="${p[1]}" r="${q*.26}" fill="#24262b"/>`;
+const draw=()=>{const sway=calm||busy?0:Math.sin(clock*1.3)*3,r=st.r,z=st.z+sway,c=Math.cos(st.a*D),wx=r,wz=z+TL,dx=wx,dz=wz-SH,d=Math.max(20,Math.min(L1+L2-2,Math.hypot(dx,dz))),
+ base=Math.atan2(dz,dx),A=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d)))),t=base+A,E=[Math.cos(t)*L1,SH+Math.sin(t)*L1],
+ P=(x,y)=>[+(x*c).toFixed(1),+(-y).toFixed(1)],s=P(0,SH),e=P(...E),w=P(wx,wz),g=P(wx,z);
+ $('bot-rt').setAttribute('d',`M-34-40-26 ${-SH}H26L34-40z`);
+ $('bot-rl').innerHTML=body(s,e,25,18,'url(#bot-rb)')+body(e,w,19,13,'#ffcf24')+joint(s,17)+joint(e,13)+joint(w,9);
+ const x=w[0],y=w[1],o=st.o,ty=y+20;
+ $('bot-rf').innerHTML=`<rect x="${x-9}" y="${y+7}" width="18" height="16" fill="#8d93a0"/><rect x="${x-40}" y="${ty}" width="80" height="13" rx="3" fill="#565a63"/>${[-1,1].map(k=>`<path d="M${x+k*(o+9)} ${ty+10}V${ty+30}L${x+k*o} ${ty+40}V${ty+58}h${-k*0}h${k*7}V${ty+42}L${x+k*(o+17)} ${ty+32}V${ty+10}z" fill="#d5d9e0"/>`).join('')}`;
+ $('bot-hit').setAttribute('d',`M0-20L${s}L${e}L${w}L${x} ${y+50}`);
+ const q=gear(),gz=held?q[1]+sway:q[1];$('bot-rg').setAttribute('transform',`translate(${q[0].toFixed(1)} ${(-gz).toFixed(1)}) rotate(${(st.g%360).toFixed(1)})`)};
+const next=()=>{if(!queue.length){seg=null;busy=false;return}const [to,time,done]=queue.shift();seg={from:{...st},to,time,t:0,done}};
+const step=dt=>{if(!seg)return;seg.t+=dt;const k=calm?1:Math.min(1,seg.t/seg.time),u=k*k*k*(k*(6*k-15)+10);for(const n in seg.to)st[n]=seg.from[n]+(seg.to[n]-seg.from[n])*u;if(k>=1){const f=seg.done;f&&f();next()}};
+const run=list=>{queue=list;busy=true;next();if(calm){while(seg)step(1);draw()}};
+/* the show: grab, lift high, one and a half turns with the arm stretched out, set down, then a wave */
+const show=()=>{if(busy)return;const a0=side>0?0:180,dir=side>0?1:-1,end=180-a0,gz=PH+GR,O=GR+9,C=GR-1;rest=end;
+ run([[{r:104,z:236,a:a0,o:O+8},.34],[{r:PX,z:gz+64},.34],[{z:gz},.26],[{o:C},.14,()=>held=true],
+  [{r:92,z:272},.46],[{r:222,z:150,a:a0+dir*200,g:st.g+dir*420},.62],[{r:96,z:262,a:a0+dir*370,g:st.g+dir*760},.55],[{r:PX,z:gz+96,a:a0+dir*540,g:st.g+dir*1080},.66],
+  [{z:gz},.34],[{o:O+8},.14,()=>{held=false;side=-side;st.a=end;st.g=0}],
+  [{r:84,z:282,o:34},.42],...[0,1,2].flatMap(()=>[[{r:206,z:224,o:8},.26],[{r:70,z:284,o:36},.26]]),[{r:HOME.r,z:HOME.z,o:HOME.o},.45]])};
+svg.addEventListener('click',show);
+svg.addEventListener('mousedown',e=>e.preventDefault());
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
+/* while nothing else happens, the scroll position unfolds the arm: low and turned away at first, fully raised at the end of the page */
+const shown=()=>{const b=svg.closest('footer').getBoundingClientRect();return Math.max(0,Math.min(1,((innerHeight-b.top)/b.height-.42)/.56))};
+const follow=dt=>{const p=seen,q=p,t={r:92+(HOME.r-92)*q+Math.sin(p*Math.PI)*46,z:66+(HOME.z-66)*q,a:rest?180-62*(1-q):62*(1-q),o:16+18*q},k=Math.min(1,dt*9);for(const n in t)st[n]+=(t[n]-st[n])*k};
+draw();if(!calm){const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;clock+=dt;seen+=(shown()-seen)*Math.min(1,dt*7);if(!busy)follow(dt);step(dt);draw()};
+ new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(svg)}}
+/* ---------- Start: three meshing steel gears in 3D (plain WebGL). They tilt and turn with the scroll, then show their stress ---------- */
+{const pin=$('top'),cv=$('g3'),shc=$('g3s'),caps=[...pin.querySelectorAll('.cap')];
+const m=8.5,Z=[28,18,22],D=Math.PI/180,AB=62,BC=115,rp=Z.map(z=>z*m/2),W=[27,33,27];
+const at=(p,a,q)=>[p[0]+Math.sin(a*D)*q,p[1]+Math.cos(a*D)*q];
+let O=[[0,0]];O[1]=at(O[0],AB,rp[0]+rp[1]);O[2]=at(O[1],BC,rp[1]+rp[2]);
+const K1=at(O[0],AB,rp[0]),K2=at(O[1],BC,rp[1]);
+{const lo=[1e9,1e9],hi=[-1e9,-1e9];O.forEach((o,k)=>[0,1].forEach(j=>{lo[j]=Math.min(lo[j],o[j]-rp[k]-m);hi[j]=Math.max(hi[j],o[j]+rp[k]+m)}));for(const p of[...O,K1,K2])for(const j of[0,1])p[j]-=(lo[j]+hi[j])/2}
+const mod=v=>v-Math.floor(v),b0=AB+180+180/Z[1],fr=mod((BC-b0)*Z[1]/360),R0=[AB,b0,BC+180-(.5-fr)*360/Z[2]];
+/* involute teeth, 20 degree pressure angle */
+const outline=z=>{const r=z*m/2,rb=r*Math.cos(20*D),ra=r+m*.95,rf=r-m*1.2,inv=q=>{const a=Math.acos(Math.min(1,rb/q));return Math.tan(a)-a},half=q=>Math.PI/2/z*.955+inv(r)-inv(Math.max(q,rb)),o=[];
+ const q0=Math.max(rb,rf),N=6;
+ for(let k=0;k<z;k++){const c=k*2*Math.PI/z,add=(a,q)=>o.push([Math.sin(c+a)*q,Math.cos(c+a)*q]),wide=half(q0),pitch=Math.PI/z;
+  add(-pitch+(pitch-wide)*.35,rf);add(-wide-(pitch-wide)*.12,rf+m*.05);if(q0>rf+m*.2)add(-wide*1.01,rf+m*.28);
+  for(let i=0;i<=N;i++){const q=q0+(ra-q0)*i/N;add(-half(q),q)}
+  for(let i=N;i>=0;i--){const q=q0+(ra-q0)*i/N;add(half(q),q)}
+  if(q0>rf+m*.2)add(wide*1.01,rf+m*.28);add(wide+(pitch-wide)*.12,rf+m*.05)}
+ return o},circle=(r,n=72,x=0,y=0)=>Array.from({length:n},(_,i)=>[x+Math.sin(i*2*Math.PI/n)*r,y+Math.cos(i*2*Math.PI/n)*r]);
+const build=(k)=>{const v=[],push=(x,y,z,a,b,c,s)=>v.push(x,y,z,a,b,c,s),r=rp[k],w=W[k]/2,ww=w*.36,out=outline(Z[k]),rim=r-m*3.3,hub=r*.34,bore=r*.17;
+ const face=(pts,holes,z,ao)=>{const f=[],h=[];for(const p of pts)f.push(...p);for(const H of holes){h.push(f.length/2);for(const p of H)f.push(...p)}const t=earcut(f,h);for(const sg of[1,-1])for(const i of t)push(f[i*2],f[i*2+1],z*sg,0,0,sg,ao)};
+ /* side walls; dir 1 = facing away from the centre of the contour */
+ const wall=(P,z0,z1,dir,ao,Q=P,tilt=0)=>{const n=P.length,N=P.map((p,i)=>{const q=P[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1;return[-dy/l*dir,dx/l*dir]}),
+  vn=(i,s)=>{const a=N[s],b=N[i===s?(s-1+n)%n:(s+1)%n];if(a[0]*b[0]+a[1]*b[1]>.75){const x=a[0]+b[0],y=a[1]+b[1],l=Math.hypot(x,y);return[x/l,y/l]}return a};
+  for(let i=0;i<n;i++){const j=(i+1)%n,a=vn(i,i),b=vn(j,i),c=Math.cos(tilt),t=Math.sin(tilt)*Math.sign(z1-z0||1),q=[[P[i],z0,a],[P[j],z0,b],[Q[j],z1,b],[P[i],z0,a],[Q[j],z1,b],[Q[i],z1,a]];for(const [p,z,e] of q)push(p[0],p[1],z,e[0]*c,e[1]*c,t,ao)}};
+ const inset=(P,c,dir)=>P.map((p,i)=>{const n=P.length,a=P[(i-1+n)%n],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[p[0]+dy/l*c*dir,p[1]-dx/l*c*dir]});
+ const ring=(P,H,z,c,ao)=>{const p2=inset(P,c,1),h2=inset(H,c,-1);face(p2,[h2],z,ao);for(const s of[1,-1]){wall(P,s*(z-c),s*z,1,ao,p2,.8);wall(H,s*(z-c),s*z,-1,ao,h2,.8)}wall(P,-(z-c),z-c,1,ao)};
+ ring(out,circle(rim),w,.9,1);for(const s of[1,-1])wall(circle(rim),s*ww,s*(w-.9),-1,.62);
+ const nh=k===1?5:6,hr=(rim-hub)*.5,ho=Array.from({length:nh},(_,i)=>circle(hr*(k===1?.62:.72),36,...at([0,0],i*360/nh,(rim+hub)/2)));
+ face(circle(rim),[circle(hub),...ho],ww,.7);for(const h of ho)wall(h,-ww,ww,-1,.55);
+ const wh=w*1.18;ring(circle(hub),circle(bore),wh,1.4,1);for(const s of[1,-1])wall(circle(hub),s*ww,s*(wh-1.4),1,.7);
+ /* shaft */
+ const L=w*2.1,sh=circle(bore*.97,48),s2=circle(bore*.97-3,48);face(s2,[circle(bore*.3,24)],L,1);face(circle(bore*.3,24),[],L-6,.4);for(const s of[1,-1]){wall(sh,s*(L-3),s*L,1,1,s2,.8);wall(circle(bore*.3,24),s*(L-6),s*L,-1,.5)}wall(sh,-(L-3),L-3,1,.95);
+ return new Float32Array(v)};
+const VS=`attribute vec3 p,n;attribute float a;uniform vec2 c;uniform float t;uniform mat3 R;uniform vec4 S;uniform vec2 B;varying vec3 N,V;varying vec2 q,l;varying float o,fz;
+void main(){float s=sin(t),k=cos(t);mat2 T=mat2(k,-s,s,k);l=T*p.xy;q=l+c;vec3 w=R*vec3(q,p.z);N=R*vec3(T*n.xy,n.z);fz=abs(n.z);o=a;float h=1.-w.z/1150.;V=vec3(-w.xy,1150.-w.z);gl_Position=vec4(w.x*S.x*2./B.x+S.z*h,w.y*S.x*2./B.y+S.w*h,-w.z*.0016,h);}`;
+const FS=`precision highp float;uniform mat3 R;uniform vec4 C;uniform float u;varying vec3 N,V;varying vec2 q,l;varying float o,fz;
+float env(vec3 r){float y=r.y*.5+.5;float b=mix(.10,.62,smoothstep(.12,.95,y));b+=1.05*smoothstep(.72,.93,dot(r,normalize(vec3(-.62,.62,.48))));b+=.5*smoothstep(.80,.96,dot(r,normalize(vec3(.75,.25,.6))));b+=.35*smoothstep(.2,.0,abs(r.y+.12))*smoothstep(.1,.7,abs(r.x));b+=.16*smoothstep(.6,1.,r.z);return b;}
+vec3 jet(float s){s=clamp(s,0.,1.);vec3 a=vec3(.10,.24,.86),b=vec3(.08,.74,.90),c=vec3(.28,.80,.24),d=vec3(1.,.87,.0),e=vec3(1.,.45,.0),f=vec3(.88,.05,.08);return s<.2?mix(a,b,s*5.):s<.42?mix(b,c,(s-.2)/.22):s<.62?mix(c,d,(s-.42)/.2):s<.8?mix(d,e,(s-.62)/.18):mix(e,f,(s-.8)/.2);}
+void main(){vec3 n=normalize(N),v=normalize(V);float rr=length(l);vec3 rd=R*vec3(l/max(rr,1.),0.);float col=0.;
+if(fz>.95){float g=.05*sin(rr*2.1)+.04*sin(rr*5.3+1.);for(int i=0;i<4;i++){float k=(float(i)-1.5)*.26+g;col+=env(reflect(-v,normalize(n+rd*k)))*.25;}}else col=env(reflect(-v,n));
+float f=pow(1.-max(dot(n,v),0.),4.);col=(col*.92+f*.35)*o;
+vec3 st=vec3(.93,.95,1.)*col;st=pow(st,vec3(.86));
+float d1=distance(q,C.xy),d2=distance(q,C.zw);float s=max(exp(-d1*d1/900.),.92*exp(-d2*d2/760.));s=max(s,.62*exp(-d1/62.));s=max(s,.58*exp(-d2/56.));s+=.05*(1.-o);
+float L=.42+.62*max(dot(n,normalize(vec3(-.4,.6,.75))),0.);vec3 fe=jet(s)*L*mix(.72,1.,o)+vec3(.16)*smoothstep(.75,1.35,col);
+gl_FragColor=vec4(mix(st,fe,u),1.);}`;
+let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})}catch(e){}
+let ok=false,draw=()=>{};
+if(gl){try{
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);gl.useProgram(pr);
+ const U=n=>gl.getUniformLocation(pr,n),u={c:U('c'),t:U('t'),R:U('R'),S:U('S'),B:U('B'),C:U('C'),u:U('u')},A=['p','n','a'].map(n=>gl.getAttribLocation(pr,n));A.forEach(a=>gl.enableVertexAttribArray(a));
+ const bufs=[0,1,2].map(k=>{const d=build(k),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return[b,d.length/7]});
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);const c2=shc.getContext('2d');
+ draw=(s)=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2,Math.sqrt(5e6/Math.max(1,w*h)));if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);shc.width=Math.max(1,Math.round(w/8));shc.height=Math.max(1,Math.round(h/8))}
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const [cx,sx,cy,sy,cz,sz]=[Math.cos(s.rx),Math.sin(s.rx),Math.cos(s.ry),Math.sin(s.ry),Math.cos(s.rz),Math.sin(s.rz)];
+  /* R = Rx * Ry * Rz, column-major */
+  const r=[cy*cz,sx*sy*cz+cx*sz,-cx*sy*cz+sx*sz,-cy*sz,-sx*sy*sz+cx*cz,cx*sy*sz+sx*cz,sy,-sx*cy,cx*cy];
+  gl.uniformMatrix3fv(u.R,false,r);gl.uniform4f(u.S,s.k,0,s.x,s.y);gl.uniform2f(u.B,w,h);gl.uniform4f(u.C,K1[0],K1[1],K2[0],K2[1]);gl.uniform1f(u.u,s.fem);
+  bufs.forEach(([b,n],i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(A[0],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(A[1],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(A[2],1,gl.FLOAT,false,28,24);gl.uniform2f(u.c,O[i][0],O[i][1]);gl.uniform1f(u.t,(R0[i]+(i===1?-1:1)*s.th*Z[0]/Z[i])%360*D);gl.drawArrays(gl.TRIANGLES,0,n)});
+  c2.globalCompositeOperation='copy';c2.drawImage(cv,0,0,shc.width,shc.height);c2.globalCompositeOperation='source-in';c2.fillStyle='#5a3c00';c2.fillRect(0,0,shc.width,shc.height)};
+ ok=true}catch(e){console.warn('3D gears:',e)}}
+const mix=(a,b,t)=>a+(b-a)*t,ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const pose=(p,th)=>{const w=cv.clientWidth,h=cv.clientHeight,wide=w>=900,a=ease(p/.52),b=ease((p-.5)/.5),fit=wide?Math.min(w*.50/480,h*.74/300):Math.min(w*.86/480,h*.46/300);
+ return{rx:mix(mix(0,-58,a),-30,b)*D,ry:mix(mix(0,24,a),-38,b)*D,rz:mix(mix(0,-16,a),6,b)*D,k:fit*mix(mix(1,1.08,a),1.04,b),x:wide?mix(mix(.38,.36,a),.42,b):0,y:wide?mix(mix(.04,.08,a),.1,b):.34,fem:ease((p-.62)/.26),th}};
+const say=p=>caps.forEach((c,i)=>{const n=caps.length,l=i/n,r=(i+1)/n,f=.055,o=Math.min(i?ease((p-l+f)/(2*f)):1,i<n-1?1-ease((p-r+f)/(2*f)):1);c.style.opacity=o;c.style.visibility=o<.01?'hidden':'';c.style.transform=`translateY(${(1-o)*(p<(l+r)/2?18:-18)}px)`});
+if(!ok){const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.setAttribute('viewBox','-272 -130 516 294');c.setAttribute('class','flatgears');c.setAttribute('aria-hidden','true');cv.replaceWith(c);shc.remove();flatGears(c)}
+if(!ok||calm){pin.classList.add('flat');if(ok){const one=()=>draw(pose(.42,8));one();addEventListener('resize',one)}}
+else{const prog=()=>{const r=pin.getBoundingClientRect(),run=pin.offsetHeight-innerHeight+53;return Math.max(0,Math.min(1,(53-r.top)/Math.max(1,run)))};
+ let on=false,cur=prog(),lt=0,spin=0,lastP=cur;
+ const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;const goal=prog();cur+=(goal-cur)*Math.min(1,dt*6);if(Math.abs(goal-cur)<.0002)cur=goal;spin+=dt*9+(cur-lastP)*150;lastP=cur;say(cur);draw(pose(cur,spin))};
+ say(cur);draw(pose(cur,0));new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(pin)}
+}
 /* mark the current part in the menu */
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='home'?'top':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
-document.querySelectorAll('.part').forEach(p=>spy.observe(p));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'training':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+document.querySelectorAll('#top,#work,#training,#running,#contact').forEach(p=>spy.observe(p));
 const still=calm;
-/* ---------- Hero: a barbell that drops, bounces and whips, with the name standing on it ---------- */
-const hero=$('top'),rig=$('rig'),nm=$('name'),grab=$('grab'),FL=56,MASS=115,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
-let W,H,mm,x0,x1,R,fs,L=[],Y=0,V=0,w=0,wv=0,held=null,maxY=100,twoRow=false,heroOn=true;
-const ctx=document.createElement('canvas').getContext('2d');
+/* ---------- Hero: a barbell that drops, bounces and whips ---------- */
+const hero=$('stage'),rig=$('rig'),grab=$('grab'),FL=56,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
+let W,H,mm,x0,x1,R,ready=false,Y=0,V=0,w=0,wv=0,held=null,maxY=100,twoRow=false,heroOn=true;
 function lay(drop){
- W=hero.clientWidth;H=hero.clientHeight;twoRow=W<760;mm=twoRow?W*.8/1310:Math.min(W/2150,(H-FL)*.52/450);
+ W=hero.clientWidth;H=hero.clientHeight;twoRow=W<760;mm=twoRow?W*.71/1310:Math.min(W/2150,(H-FL)*.52/450);
  PX=mm*1000;G=g*PX;const inner=1310*mm;x0=(W-inner)/2;x1=x0+inner;R=225*mm;
- const fam=getComputedStyle(document.body).fontFamily;ctx.font=`700 100px ${fam}`;ctx.fontKerning='none';
- const rows=twoRow?['Benny','Jiang']:['Benny Jiang'],wide=Math.max(...rows.map(t=>[...t].reduce((a,c)=>a+ctx.measureText(c).width,0)));
- fs=Math.min(inner*.92/wide*100,(H-FL-R)*(twoRow?.36:.62));
- const m=ctx.measureText('B'),asc=((100-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent)/100*fs;
- maxY=Math.max(50,Math.min(H-FL-2*R-28,H-FL-R-fs*(twoRow?1.75:.78)-50));
- nm.style.fontSize=fs+'px';nm.style.fontKerning='none';nm.innerHTML='';L=[];
- rows.forEach((t,r)=>{const lw=[...t].reduce((a,c)=>a+ctx.measureText(c).width,0)*fs/100;let x=W/2-lw/2;[...t].forEach((c,i)=>{const cw=ctx.measureText(c).width*fs/100;
-  if(c!==' '){const e=document.createElement('span');e.textContent=c;e.setAttribute('aria-hidden','true');nm.append(e);
-   const lvl=rows.length-1-r,u=(x+cw/2-W/2)/(inner/2);L.push({e,x,asc,u,i,lvl,h:drop?maxY+40+Math.random()*160+i*14:lvl*fs*.92,v:0,a:0,o:0})}x+=cw})});
- L.sort((a,b)=>a.lvl-b.lvl);if(drop){Y=maxY;V=0}
- const P=[[450,64,'#c8102e'],[450,54,'#1746c8'],[210,19,'#c8102e']];
- const side=d=>{let x=d<0?x0:x1,o='';const box=(t,h,c)=>{const b=t*mm,l=d<0?x-b:x;o+=`<rect x="${l}" y="${-h*mm/2}" width="${b}" height="${h*mm}" rx="${Math.min(6,b*.2)}" fill="${c}" stroke="#111214" stroke-width="2"/>`;x+=d*(b+1)};
-  o+=`<rect x="${d<0?x0-415*mm:x1}" y="${-25*mm}" width="${415*mm}" height="${50*mm}" rx="3" fill="#dcdde0" stroke="#111214" stroke-width="2"/>`;box(30,90,'#dcdde0');for(const [h,t,c] of P)box(t,h,c);box(45,80,'#111214');return o};
- rig.setAttribute('viewBox',`0 0 ${W} ${H}`);
- rig.innerHTML=`<ellipse id="sh1" fill="#00000055"/><ellipse id="sh2" fill="#00000055"/><path id="shaft" fill="none" stroke-linecap="butt"/><path id="shine" fill="none" stroke="#fff"/><g id="ends">${side(-1)}${side(1)}</g><g id="fx" font-weight="700" stroke-linejoin="round"></g>`;
+ maxY=Math.max(50,H-FL-2*R-28);
+ ready=true;if(drop){Y=maxY;V=0}
+ drawRig();
  pose();
 }
+function drawRig(){
+ const side=d=>{let x=d<0?x0:x1,o='';const box=(t,h,c)=>{const b=t*mm,l=d<0?x-b:x;o+=`<rect x="${l}" y="${-h*mm/2}" width="${b}" height="${h*mm}" rx="${Math.min(6,b*.2)}" fill="${c}" stroke="#111214" stroke-width="2"/>`;x+=d*(b+1)};
+  o+=`<rect x="${d<0?x0-415*mm:x1}" y="${-25*mm}" width="${415*mm}" height="${50*mm}" rx="3" fill="#dcdde0" stroke="#111214" stroke-width="2"/>`;box(30,90,'#dcdde0');for(const [h,t,c] of PLATES)box(t,h,c);box(45,80,'#111214');return o};
+ rig.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ rig.innerHTML=`<ellipse id="sh1" fill="#00000055"/><ellipse id="sh2" fill="#00000055"/><path id="shaft" fill="none" stroke-linecap="butt"/><path id="shine" fill="none" stroke="#fff"/><g id="ends">${side(-1)}${side(1)}</g><g id="fx" font-weight="700" stroke-linejoin="round"></g>`;
+}
+/* a new weight: change the plates, and let the bar give a small hop */
+reload=hop=>{if(!ready)return;drawRig();peak=0;if(hop&&!calm&&held===null&&Y<2)V=Math.sqrt(2*G*.05*PX);pose()};
 function pose(){
  const y=H-FL-R-Math.max(Y,-3),t=Math.max(7,30*mm),d=`M${x0} ${y}Q${W/2} ${y-2*w} ${x1} ${y}`;
  $('shaft').setAttribute('d',d);$('shaft').setAttribute('stroke','#6e7178');$('shaft').setAttribute('stroke-width',t);
@@ -310,11 +402,10 @@ function pose(){
  $('ends').setAttribute('transform',`translate(0 ${y})`);grab.style.top=y-45+'px';
  const k=1-Math.min(.7,Y/500);[['sh1',x0-85*mm],['sh2',x1+85*mm]].forEach(([i,x])=>{const e=$(i);e.setAttribute('cx',x);e.setAttribute('cy',H-FL+5);e.setAttribute('rx',95*mm*k);e.setAttribute('ry',5*k)});
  forces(y);
- for(const l of L)l.e.style.transform=`translate(${l.x}px,${y-t/2+Math.max(Y,-3)-l.h-l.asc+1}px) rotate(${l.a}deg)`;
 }
 const nf0=v=>v>=9950?(v/1000).toFixed(0)+' kN':Math.round(v/10)*10+' N';
 function forces(y){
- const small=twoRow,sw=small?5:8,hw=small?9:14,fz=small?13:18,W2=MASS*g/2,k=R*.6/W2;
+ const small=twoRow,sw=small?5:8,hw=small?9:14,fz=small?13:18,W2=KG*g/2,k=R*.7/(100*g);
  const ar=(x,y0,l,c,o)=>{const d=Math.sign(l),h=Math.min(hw*1.2,Math.abs(l)*.7),p=`M${x-sw/2} ${y0}V${y0+l-d*h}H${x-hw}L${x} ${y0+l}L${x+hw} ${y0+l-d*h}H${x+sw/2}V${y0}z`;return `<path d="${p}" fill="${c}" stroke="${o}" stroke-width="2"/>`};
  const tx=(x,y,v,a,c)=>`<text x="${x}" y="${y}" font-size="${fz}" text-anchor="${a}" fill="${c}">${v}</text>`;
  let o='';const fl=H-FL,ink='#111214';
@@ -324,34 +415,21 @@ function forces(y){
   if(Fh>40){const l=Math.min(Fh/2*k,R*1.25),hx=W/2+d*(x1-x0)*.15;o+=ar(hx,y+12+l,-l,'#1d3fd8',ink)+tx(hx,y+12+l+fz+2,small?nf0(Fh/2):`F = ${nf0(Fh/2)}`,'middle','#1d3fd8')}}
  $('fx').innerHTML=o;
 }
-let rd=0,auto=false,landing=false;
-function read(t){if(t-rd<60)return;rd=t;const h=Math.max(0,Y/PX),v=Math.abs(V)/PX<.02?0:V/PX,ep=MASS*g*h,ek=.5*MASS*v*v,mx=MASS*g*maxY/PX*1.02;
- $('rh').textContent=h.toFixed(2)+' m';$('rv').textContent=Math.abs(v).toFixed(1)+' m/s';$('rf').textContent=nf0(Ff+Fh);$('rp').textContent=peak?nf0(peak):'–';
- $('ep').style.width=Math.min(100,ep/mx*100)+'%';$('ek').style.width=Math.min(100,ek/mx*100)+'%';$('jp').textContent=Math.round(ep)+' J';$('jk').textContent=Math.round(ek)+' J'}
+let auto=false,landing=false;
 function phys(dt){
  let a=-G,hand=0,floor=0;
  if(held!==null){if(Y<maxY*.3)good=0;else if(!good&&Y>maxY*.93)goodLift();hand=Math.max(0,Math.min(1.7*G,G+60*(held-Y)-14*V));a+=hand;if(auto&&held-Y<maxY*.04){hold+=dt;if(hold>.3){held=null;auto=false}}peak=0}
  if(Y<0){floor=Math.max(0,-OMG*OMG*Y-2*ZETA*OMG*V);a+=floor}
  if(Y>6)air=true;else if(air&&Y<0){air=false;landing=true;if(V<-PX*.8)boom=Math.min(1,-V/PX/3)}
- V+=a*dt;Y+=V*dt;Fh=MASS*hand/PX;const N=MASS*floor/PX;Ff=N>Ff?N:Ff+(N-Ff)*Math.min(1,dt*30);
+ V+=a*dt;Y+=V*dt;Fh=KG*hand/PX;const N=KG*floor/PX;Ff=N>Ff?N:Ff+(N-Ff)*Math.min(1,dt*30);
  if(landing){peak=Math.max(peak,N);if(V>0)landing=false}
- wv+=(-560*w-7*wv+.3*(hand-floor))*dt;w+=wv*dt;const lim=70*mm+8;if(Math.abs(w)>lim){w=Math.sign(w)*lim;wv*=-.2}
- for(const l of L){l.v-=G*dt;l.h+=l.v*dt;let s,sv;
-  if(l.lvl){const b=L.find(q=>!q.lvl&&q.i===l.i);s=b.h+fs*.92;sv=b.v}else{const f=1-l.u*l.u;s=Y+w*f;sv=V+wv*f}
-  if(l.h<=s){const rel=sv-l.v;l.h=s;if(rel>0){l.v=Math.min(Math.sqrt(2*G*fs*.42),sv+(rel>120?rel*.16:0));if(rel>260)l.o+=(Math.random()-.5)*rel*.2}l.o+=(-260*l.a-22*l.o)*dt}else l.o+=(-30*l.a-1*l.o)*dt;
-  l.a+=l.o*dt;if(Math.abs(l.a)>24){l.a=Math.sign(l.a)*24;l.o*=-.3}}
+ wv+=(-560*w-7*wv+.3*KG/115*(hand-floor))*dt;w+=wv*dt;const lim=70*mm+8;if(Math.abs(w)>lim){w=Math.sign(w)*lim;wv*=-.2}
 }
-/* ---------- Arena behind the bar: spotlights, crowd with flags, confetti ---------- */
+/* ---------- Arena behind the bar: spotlights, crowd, confetti ---------- */
 const ar0=$('arena'),ac=ar0.getContext('2d');let crowd=[],bits=[],dust=[],ex=.1,good=0,boom=0,cheer=0,flash=[],aw=0,ah=0;
-/* flags drawn once, then waved in slices: 15 in total, every third is Chinese */
-const FLAGS=15,cloth=[[96,60,(c)=>{c.fillStyle='#006aa7';c.fillRect(0,0,96,60);c.fillStyle='#fecc02';c.fillRect(30,0,12,60);c.fillRect(0,24,96,12)}],
- [90,60,(c)=>{c.fillStyle='#de2910';c.fillRect(0,0,90,60);c.fillStyle='#ffde00';const st=(x,y,q,a)=>{c.beginPath();for(let i=0;i<10;i++){const v=i%2?q*.382:q,b=a+i*Math.PI/5;c.lineTo(x+Math.cos(b)*v,y+Math.sin(b)*v)}c.fill()};
-  st(15,15,9,-Math.PI/2);for(const [x,y] of[[30,6],[36,12],[36,21],[30,27]])st(x,y,3,Math.atan2(15-y,15-x))}]].map(([w,h,f])=>{const e=document.createElement('canvas');e.width=w;e.height=h;f(e.getContext('2d'));return e});
-function wave(c,img,x,y,fh,t){const n=12,fw=fh*img.width/img.height,sw=img.width/n;for(let i=0;i<n;i++){const k=i/n;c.drawImage(img,i*sw,0,sw,img.height,x+k*fw,y+Math.sin(t*6-k*5)*fh*.13*k,fw/n+.6,fh)}}
 function seat(){
  const d=Math.min(2,devicePixelRatio||1);aw=W;ah=H;ar0.width=W*d;ar0.height=H*d;ac.setTransform(d,0,0,d,0,0);
- const u=Math.max(.72,Math.min(1.15,W/1300));crowd=[2,1,0].map(k=>{const gap=(37-k*3)*u,row=[];for(let x=-gap*(k%2?.5:0);x<W+gap;x+=gap)row.push({x:x+(Math.random()-.5)*gap*.3,p:Math.random()*6.3,q:Math.random(),f:7+Math.random()*4,h:(Math.random()-.5)*7*u});return{k,u,row,c:['#eba900','#f3b508','#f9c216'][k],y:(52+k*36)*u,r:(11.5-k*1.200)*u}});
- for(let i=0;i<FLAGS;i++){const o=crowd[i*2%3],x=-4+i/(FLAGS-1)*(W-Math.min(28*u,W/FLAGS*.6)*1.6-34*u);let b=null;for(const m of o.row)if(!m.flag&&(!b||Math.abs(m.x-x)<Math.abs(b.x-x)))b=m;if(b)b.flag=i%3===2?2:1}}
+ const u=Math.max(.72,Math.min(1.15,W/1300));crowd=[2,1,0].map(k=>{const gap=(37-k*3)*u,row=[];for(let x=-gap*(k%2?.5:0);x<W+gap;x+=gap)row.push({x:x+(Math.random()-.5)*gap*.3,p:Math.random()*6.3,q:Math.random(),f:7+Math.random()*4,h:(Math.random()-.5)*7*u});return{k,u,row,c:['#eba900','#f3b508','#f9c216'][k],y:(52+k*36)*u,r:(11.5-k*1.200)*u}});}
 function arena(dt,ms){
  if(aw!==W||ah!==H)seat();
  const t=calm?0:ms/1000,fl=H-FL,c=ac,big=Math.max(0,Math.min(1,Y/maxY));cheer=Math.max(0,cheer-dt);
@@ -364,9 +442,7 @@ function arena(dt,ms){
   for(const m of row){const hop=calm?0:Math.abs(Math.sin(t*m.f*.5+m.p))*ex*ex*20*u,x=m.x+(calm?0:Math.sin(t*1.3+m.p)*2.500),hy=fl-y-m.h-hop;
    c.moveTo(x+hr,hy);c.arc(x,hy,hr,0,7);c.moveTo(x-hr*1.500,fl);c.lineTo(x-hr*1.500,hy+hr*2.300);c.quadraticCurveTo(x-hr*1.400,hy+hr*1.200,x,hy+hr*1.200);c.quadraticCurveTo(x+hr*1.400,hy+hr*1.200,x+hr*1.500,hy+hr*2.300);c.lineTo(x+hr*1.500,fl);
    const up=Math.max(0,Math.min(1,(ex-.25-m.q*.45)*4));if(up>0)for(const d of[-1,1]){const wv2=calm?0:Math.sin(t*m.f+m.p)*hr*.4;arms.moveTo(x+d*hr*1.250,hy+hr*1.900);arms.lineTo(x+d*hr*1.700+wv2*up,hy+hr*(1.900-3.700*up))}}
-  c.fill();c.stroke(arms);
-  for(const m of row)if(m.flag){const hop=calm?0:Math.abs(Math.sin(t*m.f*.5+m.p))*ex*ex*20*u,fh=Math.min(28*u,W/FLAGS*.6),x=m.x+hr*1.300+(calm?0:Math.sin(t*1.3+m.p)*2.500+Math.sin(t*3+m.p)*5*ex*u),y0=fl-y-m.h-hop+hr*1.600,top=y0-hr*2.400-fh-ex*24*u;
-   c.strokeStyle='#7a5200';c.lineWidth=2.500*u;c.beginPath();c.moveTo(x-2*u,y0);c.lineTo(x,top-3*u);c.stroke();wave(c,cloth[m.flag-1],x,top,fh,t+m.p)}}
+  c.fill();c.stroke(arms)}
  /* camera flashes: few, small and soft */
  if(!calm&&crowd.length&&big>.5&&flash.length<3&&Math.random()<dt*2.200){const o=crowd[Math.random()*3|0],m=o.row[Math.random()*o.row.length|0];flash.push({x:m.x,y:fl-o.y+4,l:1})}
  flash=flash.filter(f=>(f.l-=dt*2.500)>0);for(const f of flash){const q=Math.sin(f.l*Math.PI)*13;c.fillStyle='#ffffffdd';c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,v=i%2?q*.25:q;c.lineTo(f.x+Math.cos(a)*v,f.y+Math.sin(a)*v)}c.fill()}
@@ -399,7 +475,6 @@ const tr=$('track');tr.innerHTML=`<g id="far"></g><rect x="-1800" y="${GY}" widt
 /* ---------- Scenery behind the runner: China, Netherlands (1200 units each), Sweden with Lund (1800), looping ---------- */
 const scenery=()=>{
  const A='#f2b400',B='#dd9c00',Y='#ffcf24',K='#111214',f1=v=>v.toFixed(1),R=(x,y,w,h,c)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"/>`,P=(d,c)=>`<path d="${d}" fill="${c}"/>`,S=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
- const sign=(x,t)=>{const w=t.length*12.5+30;return R(x-3,240,6,92,K)+`<rect x="${x-w/2}" y="222" width="${w}" height="38" rx="5" fill="${K}"/><text x="${x}" y="248" font-size="22" font-weight="700" fill="${Y}" text-anchor="middle">${t}</text>`};
  /* China: skyline, Great Wall, pagoda */
  const hill=x=>{const u=(x-240)/700;return 300-Math.sin(Math.PI*u)*(105+34*Math.sin(u*13))};let ridge='M240 330',wall='',top='';
  for(let x=240;x<=940;x+=10)ridge+=`L${x} ${f1(hill(x))}`;
@@ -409,14 +484,14 @@ const scenery=()=>{
  pag+=R(1047,84,6,34,B);
  const cn=R(20,190,44,140,A)+R(70,232,36,98,A)+R(176,170,40,160,A)+P('M176 171 196 140 216 171z',A)+R(222,226,34,104,A)
   +S('M112 330 136 236M172 330 148 236',B,7)+R(136,120,12,190,B)+`<circle cx="142" cy="232" r="25" fill="${B}"/><circle cx="142" cy="150" r="16" fill="${B}"/><circle cx="142" cy="112" r="7" fill="${B}"/>`+R(140,66,4,46,B)
-  +P(ridge+'L940 330z',A)+S(wall,B,20)+top+[380,560,710,830].map(tower).join('')+pag+sign(470,'China');
+  +P(ridge+'L940 330z',A)+S(wall,B,20)+top+[380,560,710,830].map(tower).join('')+pag;
  /* Netherlands: canal houses, windmills, tulips */
  const house=(x,w,h,g,c)=>{const y=330-h,m=x+w/2;let o=R(x,y,w,h,c);
   o+=g===0?R(x+8,y-14,w-16,15,c)+R(x+17,y-28,w-34,15,c)+R(m-7,y-40,14,13,c):g===1?P(`M${x} ${y+1}Q${x+14} ${y-6} ${x+15} ${y-32}Q${m} ${y-52} ${x+w-15} ${y-32}Q${x+w-14} ${y-6} ${x+w} ${y+1}z`,c):P(`M${x} ${y+1}L${m} ${y-40}L${x+w} ${y+1}z`,c);
   for(let q=y+10;q<285;q+=32)for(const d of[.2,.62])o+=R(x+w*d,q,w*.19,19,Y);return o+R(m-7,300,14,30,Y)};
  const mill=(x,k)=>`<g transform="translate(${x} 330) scale(${k})">`+P('M-34 0-21-118H21L34 0z',B)+P('M-25-116Q0-160 25-116z',B)+R(-46,-52,92,6,B)+R(-7,-26,14,26,Y)+R(-6,-92,12,14,Y)+`<g transform="translate(0 -128)"><g class="sail">`+[0,90,180,270].map(a=>`<g transform="rotate(${a})">${S('M0 0V-104',K,4)+S('M2-26H20V-102H2M2-45H20M2-64H20M2-83H20M11-26V-102',K,2)}</g>`).join('')+'</g></g></g>';
  let tul='';for(let x=560;x<1190;x+=22){const h=16+(x*7%9);tul+=S(`M${x} 330V${330-h}`,B,3)+P(`M${x-7} ${320-h}l3.5 5 3.5-6 3.5 6 3.5-5V${330-h}Q${x} ${340-h} ${x-7} ${330-h}z`,'#ff5533')}
- const nlx=[[130,62,150,0],[192,54,176,1],[246,66,136,2],[312,56,164,0],[368,62,146,1],[430,56,170,2]].map((h,i)=>house(...h,i%2?B:A)).join('')+mill(700,1)+mill(900,.78)+mill(1070,1.08)+tul+sign(60,'Netherlands');
+ const nlx=[[130,62,150,0],[192,54,176,1],[246,66,136,2],[312,56,164,0],[368,62,146,1],[430,56,170,2]].map((h,i)=>house(...h,i%2?B:A)).join('')+mill(700,1)+mill(900,.78)+mill(1070,1.08)+tul;
  /* Sweden: bridge, pines, cottages */
  const pine=(x,h)=>R(x-4,330-h*.3,8,h*.3,B)+[0,1,2].map(i=>P(`M${x} ${f1(330-h+i*h*.2)}l${f1(h*(.15+i*.05))} ${f1(h*.34)}h${f1(-h*(.3+i*.1))}z`,B)).join('');
  const cot=(x,w)=>P(`M${x-9} 272 ${x+w/2} 226 ${x+w+9} 272z`,K)+R(x+w*.7,228,12,28,K)+R(x,271,w,59,'#c43a1e')+R(x,271,5,59,'#fff')+R(x+w-5,271,5,59,'#fff')+R(x+w/2-9,292,18,38,'#fff')+[.14,.7].map(d=>R(x+w*d,286,17,20,'#fff')+S(`M${x+w*d+8.5} 286v20M${x+w*d} 296h17`,'#c43a1e',2)).join('');
@@ -434,7 +509,7 @@ const scenery=()=>{
  const lund=dom(1235)+lib(1455);
  const se=P('M0 330V292H600V330zM196 292V96h14V292zM390 292V96h14V292z',A)+S('M203 104 30 292M203 134 80 292M203 164 130 292M203 104 300 200M203 134 300 240M397 104 570 292M397 134 520 292M397 164 470 292M397 104 300 200M397 134 300 240',A,4)
   +[[640,130],[690,176],[742,142],[900,150],[948,190],[1000,150],[1130,170],[1175,128]].map(p=>pine(...p)).join('')+cot(785,92)+cot(1035,78)
-  +R(886,150,4,180,'#fff')+R(890,152,50,30,'#1d3fd8')+R(904,152,7,30,Y)+R(890,163.5,50,7,Y)+sign(300,'Sweden')+lund;
+  +R(886,150,4,180,'#fff')+R(890,152,50,30,'#1d3fd8')+R(904,152,7,30,Y)+R(890,163.5,50,7,Y)+lund;
  return R(0,308,4200,22,A)+`<g>${cn}</g><g transform="translate(1200 0)">${nlx}</g><g transform="translate(2400 0)">${se}</g>`};
 $('far').innerHTML=`<g id="land">${scenery()}</g><use href="#land" x="4200"/><use href="#land" x="8400"/>`;
 function runner(){
@@ -462,7 +537,7 @@ new IntersectionObserver(e=>heroOn=e[0].isIntersecting).observe(hero);
 new IntersectionObserver(e=>runOn=e[0].isIntersecting).observe(tr);
 setS(.12);runner();
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;if(document.hidden)return;
- if(heroOn&&L.length){acc+=dt;while(acc>=1/480){phys(SLOW/480);acc-=1/480}arena(dt,t);pose();read(t)}
+ if(heroOn&&ready){acc+=dt;while(acc>=1/480){phys(SLOW/480);acc-=1/480}arena(dt,t);pose()}
  if(runOn&&!still){if(sweep){sT+=dt;if(sT>4){sT=0;setS([.37,.63,.95,.12][sel])}}
   sp+=(want-sp)*Math.min(1,dt*2.5);ph=(ph+dt*(1.05+.95*sp))%1;road+=dt*(190+820*sp);runner()}}
 const start=()=>{lay(!still);requestAnimationFrame(t=>{last=t;tick(t)})};
