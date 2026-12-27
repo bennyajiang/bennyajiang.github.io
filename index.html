@@ -36,10 +36,10 @@ header nav{display:flex;gap:clamp(12px,3vw,32px);align-items:center;min-height:5
 header a{text-decoration:none;padding:12px 0}header a:hover{text-decoration:underline}header a:first-child{margin-right:auto;font-weight:700}
 @media(max-width:480px){header nav{font-size:15px}header a:first-child span{display:none}}
 header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}header a:first-child[aria-current]{text-decoration:none}
-/* the five parts: each fills the screen, and scrolling settles on them on larger screens */
+/* the five parts: each fills the screen */
 .part{min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);display:flex;flex-direction:column;justify-content:center}.part.band{padding-block:clamp(36px,5vh,72px)}.part>.in{width:100%}
 .dots{display:none}
-@media(min-width:900px) and (min-height:640px){html{scroll-snap-type:y proximity}.part{scroll-snap-align:start}
+@media(min-width:900px) and (min-height:640px){
 .dots{position:fixed;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:grid;background:#111214;border:1px solid #ffffff55;border-radius:20px;padding:6px 0}
 .dots a{position:relative;display:grid;place-items:center;width:28px;height:28px}.dots a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #fff}.dots a[aria-current]::before{background:#fff;width:13px;height:13px}
 .dots a:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:14px}
@@ -122,6 +122,9 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 <div><b>Silver, Swedish Junior Championships</b><p>Olympic weightlifting, 2020. 191 kg total at 61 kg bodyweight, and qualified for the Swedish national team.</p></div>
 <div><b>Best First Year Student</b><p>Mechanical Engineering, Lund University, 2023. Awarded for both academic and social commitment.</p></div>
 </div></div>
+<a class="press" href="https://www.lu.se/studera/artikel/man-behover-inte-ha-alla-svar-fran-borjan-det-viktigaste-ar-viljan-att-lara-sig" target="_blank" rel="noopener">
+<img src="https://www.lu.se/sites/www.lu.se/files/styles/lu_education_article_desktop_and_tablet/public/esu/7db35618d039db0e433b994b51ff0c1b12db61ca_tamas_benny_maskinteknik_lth_student.jpg.webp?h=827069f2&amp;itok=629_a2oK" alt="Benny Jiang outside a brick building covered in ivy" width="800" height="600" loading="lazy" onerror="this.remove()">
+<span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a>
 <div class="ask"><a class="btn" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><p>Opens an email to benny.a.jiang@gmail.com</p></div>
 </div></section>
 
@@ -172,11 +175,9 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 
 <style>
 footer{background:#111214;color:#fff;border-top:1px solid var(--line)}
-footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,5vw,80px);align-items:center}footer h2{margin:0}footer .acts{grid-column:1;grid-row:2;align-self:start}footer .press{grid-column:2;grid-row:1/3;margin:0}@media(max-width:900px){footer .in{grid-template-columns:minmax(0,1fr)}footer .press,footer .acts{grid-column:1;grid-row:auto}}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}#contact{min-height:60vh}
 </style>
-<footer class="band part" id="contact"><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div><a class="press" href="https://www.lu.se/studera/artikel/man-behover-inte-ha-alla-svar-fran-borjan-det-viktigaste-ar-viljan-att-lara-sig" target="_blank" rel="noopener">
-<img src="https://www.lu.se/sites/www.lu.se/files/styles/lu_education_article_desktop_and_tablet/public/esu/7db35618d039db0e433b994b51ff0c1b12db61ca_tamas_benny_maskinteknik_lth_student.jpg.webp?h=827069f2&amp;itok=629_a2oK" alt="Benny Jiang outside a brick building covered in ivy" width="800" height="600" loading="lazy" onerror="this.remove()">
-<span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a></div></footer>
+<footer class="band part" id="contact"><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
 
 <script>
 {
