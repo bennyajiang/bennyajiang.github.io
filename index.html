@@ -13,7 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#111214,#f6f5f2);--mute:light-dark(#55575e,#adb0b8);--line:light-dark(#d9d9dc,#34363c);--blue:#1d3fd8;--red:#ff5533;--yel:#ffcf24}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:53px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
@@ -35,8 +35,20 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 header nav{display:flex;gap:clamp(12px,3vw,32px);align-items:center;min-height:52px;padding:0 max(5vw,16px);font-weight:500}
 header a{text-decoration:none;padding:12px 0}header a:hover{text-decoration:underline}header a:first-child{margin-right:auto;font-weight:700}
 @media(max-width:480px){header nav{font-size:15px}header a:first-child span{display:none}}
+header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}header a:first-child[aria-current]{text-decoration:none}
+/* the five parts: each fills the screen, and scrolling settles on them on larger screens */
+.part{min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);display:flex;flex-direction:column;justify-content:center}.part.band{padding-block:clamp(36px,5vh,72px)}.part>.in{width:100%}
+.dots{display:none}
+@media(min-width:900px) and (min-height:640px){html{scroll-snap-type:y proximity}.part{scroll-snap-align:start}
+.dots{position:fixed;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:grid;background:#111214;border:1px solid #ffffff55;border-radius:20px;padding:6px 0}
+.dots a{position:relative;display:grid;place-items:center;width:28px;height:28px}.dots a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #fff}.dots a[aria-current]::before{background:#fff;width:13px;height:13px}
+.dots a:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:14px}
+.dots span{position:absolute;right:36px;background:#111214;color:#fff;font-size:15px;font-weight:500;padding:4px 10px;border-radius:4px;opacity:0;pointer-events:none;white-space:nowrap}.dots a:hover span,.dots a:focus-visible span{opacity:1}
+#home{justify-content:flex-start}#home #top{flex:1 1 auto;height:auto;min-height:clamp(290px,40vh,340px)}#home .intro{padding-block:clamp(20px,3.5vh,44px)}
+#running #track{flex:1 1 250px;height:auto;min-height:220px;max-height:560px}}
 </style>
-<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">Work</a><a href="#training">Training</a><a href="#contact">Contact</a></nav></header>
+<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">CV</a><a href="#training">Lifting</a><a href="#running">Running</a><a href="#contact">Contact</a></nav></header>
+<nav class="dots" aria-label="Parts of the page"><a href="#top"><span>Start</span></a><a href="#work"><span>CV</span></a><a href="#training"><span>Lifting</span></a><a href="#running"><span>Running</span></a><a href="#contact"><span>Contact</span></a></nav>
 
 <style>
 #top{position:relative;height:clamp(400px,60vh,560px);overflow:hidden;background:var(--yel);color:#111214;cursor:pointer}
@@ -56,7 +68,7 @@ h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:tran
 .fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <main>
-<section id="top" aria-label="Intro"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><h1 id="name" aria-label="Benny Jiang"></h1><div id="grab"></div></section>
+<div class="part" id="home"><section id="top" aria-label="Intro"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><h1 id="name" aria-label="Benny Jiang"></h1><div id="grab"></div></section>
 <section class="band intro"><div class="in two">
 <div><p class="lead">Process engineer at Sandvik in Svedala. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p>
 <p style="color:var(--mute);margin-top:14px">Hard-working engineer who sets high goals. I combine computational mechanics with a parallel degree in business administration, so I look at both how things work and what they cost.</p>
@@ -66,7 +78,7 @@ h1 span{position:absolute;left:0;top:0;transform-origin:50% 80%;will-change:tran
 <div class="reads"><div><b id="rh"></b>Height</div><div><b id="rv"></b>Speed</div><div><b id="rf"></b>Force on bar</div><div><b id="rp"></b>Peak landing</div></div>
 <div class="energy" aria-hidden="true"><i id="ep"></i><i id="ek"></i></div><p class="key"><span><i style="background:var(--blue)"></i>Potential energy <output id="jp"></output></span><span><i style="background:var(--red)"></i>Kinetic energy <output id="jk"></output></span></p>
 <p style="color:var(--mute);font-size:15px;margin-top:14px">The bar seems stiff, can you calculate the Young's modulus?</p></div>
-</div></section>
+</div></section></div>
 
 <style>
 #work{background:var(--blue);color:#fff}
@@ -100,7 +112,7 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 .flip{display:none;margin:8px 0 0;font-weight:700}@media(max-width:600px) and (orientation:portrait){.flip{display:block}}
 @media(max-width:900px){.lane i{font-size:11px;padding-left:5px}}@media(max-width:600px){.lane i{font-size:0}.lane i.small span{display:none}.gantt{font-size:14px}}@media(max-width:760px){.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
 </style>
-<section class="band" id="work"><div class="in">
+<section class="band part" id="work"><div class="in">
 <div class="head"><div><h2>Check out my CV </h2><p style="margin:0">Selected roles and degrees since 2018. Drag across the timeline to move through the years.</p><p class="flip">On the phone? Flip it!</p></div>
 <div class="acts" style="margin:0"><button id="play">Play from 2018</button></div></div>
 <div class="when"><div class="num" id="when"></div><p id="busy"></p></div>
@@ -110,9 +122,6 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 <div><b>Silver, Swedish Junior Championships</b><p>Olympic weightlifting, 2020. 191 kg total at 61 kg bodyweight, and qualified for the Swedish national team.</p></div>
 <div><b>Best First Year Student</b><p>Mechanical Engineering, Lund University, 2023. Awarded for both academic and social commitment.</p></div>
 </div></div>
-<a class="press" href="https://www.lu.se/studera/artikel/man-behover-inte-ha-alla-svar-fran-borjan-det-viktigaste-ar-viljan-att-lara-sig" target="_blank" rel="noopener">
-<img src="https://www.lu.se/sites/www.lu.se/files/styles/lu_education_article_desktop_and_tablet/public/esu/7db35618d039db0e433b994b51ff0c1b12db61ca_tamas_benny_maskinteknik_lth_student.jpg.webp?h=827069f2&amp;itok=629_a2oK" alt="Benny Jiang outside a brick building covered in ivy" width="800" height="600" loading="lazy" onerror="this.remove()">
-<span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a>
 <div class="ask"><a class="btn" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><p>Opens an email to benny.a.jiang@gmail.com</p></div>
 </div></section>
 
@@ -125,18 +134,18 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 .pb button:last-child:nth-child(odd){grid-column:span 2}
 .pb button b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em}
 .pb button[aria-pressed=true]{background:#111214;color:#fff;border-color:#111214}.pb small{display:block}
-.podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:#111214;color:#fff;padding:20px 24px;border-radius:4px;margin-top:clamp(28px,4vw,48px)}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
+.podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:#111214;color:#fff;padding:20px 24px;border-radius:4px;margin-top:12px}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
 </style>
-<section class="band" id="training"><div class="in">
+<section class="band part" id="training"><div class="in">
 <h2>Lifting things.</h2>
 <p>Pick a personal best to load it, or set the weight yourself.</p>
 <div class="two">
 <div><div class="num"><output id="kg"></output> kg</div>
 <svg id="bar" viewBox="0 0 560 322" role="img" aria-labelledby="plates"></svg>
 <label for="load">Total weight, 20 kg bar</label><input id="load" type="range" min="20" max="200" step="1" value="160"><p id="plates" style="margin:0"></p><p id="sum"></p></div>
-<div class="pb" id="pb"></div>
+<div><div class="pb" id="pb"></div>
+<div class="podium"><b>Silver, Swedish Junior Championships 2020</b><p>85 kg snatch, 106 kg clean and jerk, 191 kg total at 61 kg bodyweight. Qualified for the Swedish national team.</p></div></div>
 </div>
-<div class="podium"><b>Silver, Swedish Junior Championships 2020</b><p>85 kg snatch, 106 kg clean and jerk, 191 kg total at 61 kg bodyweight. Qualified for the Swedish national team.</p></div>
 </div></section>
 
 <style>
@@ -152,7 +161,7 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 @media(min-width:601px){.runhead{flex-wrap:nowrap}.runhead>div:first-child{flex:1}.now2{flex:none;min-width:calc(3.7*clamp(52px,8vw,104px))}}
 @media(max-width:600px){.now2{text-align:left}.pick button{font-size:14px}}
 </style>
-<section class="band" id="running" style="padding-inline:0"><div style="padding-inline:max(5vw,16px)"><div class="in runhead">
+<section class="band part" id="running" style="padding-inline:0"><div style="padding-inline:max(5vw,16px)"><div class="in runhead">
 <div><h2>Running away from my problems</h2><p style="margin:0">Speed up the runner and the distance gets shorter.</p></div>
 <div class="now2" aria-live="polite"><div class="num" id="rt"></div><p id="rd"></p></div></div></div>
 <svg id="track" aria-hidden="true" preserveAspectRatio="xMidYMax meet" viewBox="400 0 400 380"></svg>
@@ -163,9 +172,11 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 
 <style>
 footer{background:#111214;color:#fff;border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,5vw,80px);align-items:center}footer h2{margin:0}footer .acts{grid-column:1;grid-row:2;align-self:start}footer .press{grid-column:2;grid-row:1/3;margin:0}@media(max-width:900px){footer .in{grid-template-columns:minmax(0,1fr)}footer .press,footer .acts{grid-column:1;grid-row:auto}}
 </style>
-<footer class="band" id="contact"><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
+<footer class="band part" id="contact"><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div><a class="press" href="https://www.lu.se/studera/artikel/man-behover-inte-ha-alla-svar-fran-borjan-det-viktigaste-ar-viljan-att-lara-sig" target="_blank" rel="noopener">
+<img src="https://www.lu.se/sites/www.lu.se/files/styles/lu_education_article_desktop_and_tablet/public/esu/7db35618d039db0e433b994b51ff0c1b12db61ca_tamas_benny_maskinteknik_lth_student.jpg.webp?h=827069f2&amp;itok=629_a2oK" alt="Benny Jiang outside a brick building covered in ivy" width="800" height="600" loading="lazy" onerror="this.remove()">
+<span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a></div></footer>
 
 <script>
 {
@@ -252,6 +263,9 @@ gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 const gro=new ResizeObserver(()=>setT(now,pick0));gro.observe(gantt);setT(T1);
 
+/* mark the current part in both menus */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='home'?'top':e.target.id;document.querySelectorAll('header a,.dots a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+document.querySelectorAll('.part').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips, with the name standing on it ---------- */
 const hero=$('top'),rig=$('rig'),nm=$('name'),grab=$('grab'),FL=56,MASS=115,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
