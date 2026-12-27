@@ -38,17 +38,13 @@ header a{text-decoration:none;padding:12px 0}header a:hover{text-decoration:unde
 header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}header a:first-child[aria-current]{text-decoration:none}
 /* the five parts: each fills the screen */
 .part{min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);display:flex;flex-direction:column;justify-content:center}.part.band{padding-block:clamp(36px,5vh,72px)}.part>.in{width:100%}
-.dots{display:none}
+
 @media(min-width:900px) and (min-height:640px){
-.dots{position:fixed;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:grid;background:#111214;border:1px solid #ffffff55;border-radius:20px;padding:6px 0}
-.dots a{position:relative;display:grid;place-items:center;width:28px;height:28px}.dots a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #fff}.dots a[aria-current]::before{background:#fff;width:13px;height:13px}
-.dots a:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:14px}
-.dots span{position:absolute;right:36px;background:#111214;color:#fff;font-size:15px;font-weight:500;padding:4px 10px;border-radius:4px;opacity:0;pointer-events:none;white-space:nowrap}.dots a:hover span,.dots a:focus-visible span{opacity:1}
+
 #home{justify-content:flex-start}#home #top{flex:1 1 auto;height:auto;min-height:clamp(290px,40vh,340px)}#home .intro{padding-block:clamp(20px,3.5vh,44px)}
 #running #track{flex:1 1 250px;height:auto;min-height:220px;max-height:560px}}
 </style>
 <header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">CV</a><a href="#training">Lifting</a><a href="#running">Running</a><a href="#contact">Contact</a></nav></header>
-<nav class="dots" aria-label="Parts of the page"><a href="#top"><span>Start</span></a><a href="#work"><span>CV</span></a><a href="#training"><span>Lifting</span></a><a href="#running"><span>Running</span></a><a href="#contact"><span>Contact</span></a></nav>
 
 <style>
 #top{position:relative;height:clamp(400px,60vh,560px);overflow:hidden;background:var(--yel);color:#111214;cursor:pointer}
@@ -175,9 +171,11 @@ background:linear-gradient(90deg,#ffffff52 var(--p),#ffffff2b var(--p))}
 
 <style>
 footer{background:#111214;color:#fff;border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}#contact{min-height:60vh}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}footer h2{margin:0}#contact{min-height:60vh;position:relative;overflow:hidden}#contact .in{position:relative;z-index:1;flex-direction:column;align-items:flex-start}#contact .acts .btn:last-child{background:#111214}
+#gears{position:absolute;right:max(16px,2.5vw);top:50%;width:clamp(400px,50vw,860px);transform:translateY(-50%)}
+@media(max-width:1180px){#contact{justify-content:flex-start}#contact .in{margin-block:0}#gears{position:static;transform:none;width:100%;max-width:640px;margin:36px auto 0;order:2}}
 </style>
-<footer class="band part" id="contact"><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
+<footer class="band part" id="contact"><svg id="gears" viewBox="-272 -130 516 294" aria-hidden="true"></svg><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#fff;color:#111214;border-color:#fff" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
 
 <script>
 {
@@ -264,8 +262,21 @@ gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 const gro=new ResizeObserver(()=>setT(now,pick0));gro.observe(gantt);setT(T1);
 
-/* mark the current part in both menus */
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='home'?'top':e.target.id;document.querySelectorAll('header a,.dots a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+/* ---------- Gear train: 26, 16 and 20 teeth. Speeds follow the tooth numbers; stress is highest where teeth touch ---------- */
+{const svg=$('gears'),m=8.5,D=Math.PI/180,Z=[26,16,20],rr=Z.map(z=>z*m/2),AB=60,BC=112,
+ dir=(p,a,q)=>[p[0]+Math.sin(a*D)*q,p[1]-Math.cos(a*D)*q],A=[-150,42],B=dir(A,AB,rr[0]+rr[1]),C=dir(B,BC,rr[1]+rr[2]),O=[A,B,C],
+ pts=(n,ro,ri)=>{const o=[];for(let k=0;k<n;k++)for(const [u,q] of[[-.31,ri],[-.14,ro],[.14,ro],[.31,ri]]){const t=(k+u)*2*Math.PI/n;o.push((Math.sin(t)*q).toFixed(2)+' '+(-Math.cos(t)*q).toFixed(2))}return'M'+o.join('L')+'z'},
+ hole=(x,y,h)=>`M${(x-h).toFixed(2)} ${y.toFixed(2)}a${h} ${h} 0 1 0 ${2*h} 0a${h} ${h} 0 1 0 ${-2*h} 0z`,
+ shape=(z,q)=>pts(z,q+m*.92,q-m*1.2)+hole(0,0,q*.2)+[0,1,2,3,4,5].map(k=>{const [x,y]=dir([0,0],k*60,q*.55);return hole(x,y,q*.13)}).join(''),
+ mod=v=>v-Math.floor(v),b0=AB+180+180/Z[1],f=mod((BC-b0)*Z[1]/360),R0=[AB,b0,BC+180-(.5-f)*360/Z[2]],
+ each=g=>O.map((p,k)=>g(k)).join(''),hot=[[...dir(A,AB,rr[0]),58],[...dir(B,BC,rr[1]),52]];
+ svg.innerHTML=`<defs><radialGradient id="heat"><stop offset="0" stop-color="#e8121c"/><stop offset=".16" stop-color="#ff7a00"/><stop offset=".32" stop-color="#ffe100"/><stop offset=".52" stop-color="#4fd63f"/><stop offset=".74" stop-color="#17c3e6"/><stop offset="1" stop-color="#1f49e6" stop-opacity="0"/></radialGradient><clipPath id="steel">${each(k=>`<path class="g${k}" clip-rule="evenodd" d="${shape(Z[k],rr[k])}"/>`)}</clipPath></defs><g fill="#1f49e6" fill-rule="evenodd">${each(k=>`<path class="g${k}" d="${shape(Z[k],rr[k])}"/>`)}</g><g clip-path="url(#steel)">${hot.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="url(#heat)"/>`).join('')}</g>`;
+ const el=[0,1,2].map(k=>svg.querySelectorAll('.g'+k)),turn=th=>el.forEach((l,k)=>{const a=R0[k]+(k===1?-1:1)*th*Z[0]/Z[k];l.forEach(e=>e.setAttribute('transform',`translate(${O[k][0]} ${O[k][1]}) rotate(${a%360})`))});
+ let on=false,idle=0,cur=0,lt=0;turn(0);
+ if(!calm){const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;idle+=dt*7;cur+=(scrollY-cur)*Math.min(1,dt*7);turn(cur*.12+idle)};
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();cur=scrollY-60;requestAnimationFrame(loop)}else if(!v)on=false}).observe(svg)}}
+/* mark the current part in the menu */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='home'?'top':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
 document.querySelectorAll('.part').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips, with the name standing on it ---------- */
