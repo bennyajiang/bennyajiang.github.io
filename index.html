@@ -97,7 +97,7 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 .when{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-top:28px}.when p{margin:0;font-size:18px}
 #when{font-size:clamp(36px,5.4vw,60px)}
 .gantt{position:relative;display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:8px 12px;margin-top:20px;font-size:15px;align-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.lane{position:relative;height:32px;border-bottom:1px solid #171c4a33;cursor:ew-resize}.lane.d{height:58px}.lane.t{height:85px}.lane.v{height:139px}
+.lane{position:relative;height:32px;border-bottom:1px solid #171c4a33;cursor:ew-resize}.lane.d{height:58px}.lane.t{height:85px}
 .lane i{position:absolute;height:24px;border-radius:3px;overflow:hidden;white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;line-height:24px;padding-left:7px;cursor:pointer;color:#171c4a;
 background:color-mix(in srgb,var(--c) 42%,#fff)}
 .lane i.out{overflow:visible}.lane i.out span{position:absolute;right:100%;padding-right:7px;font-size:13px;color:#171c4a}.lane i.after span{right:auto;left:100%;padding:0 0 0 7px;background:#fff;z-index:3}@media(max-width:600px){.lane i.after span{padding-left:4px}}
@@ -185,8 +185,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;al
 <style>
 /* ---------- Colours of the sections, taken from the rainbow scale of the first screen ---------- */
 #work,#training,#running,#contact{color:#171c4a}
-#work{background:#c2e2ff;--edu:#7fb0ff;--job:#ffa65c;--lead:#7fe39a}#training{background:#a0efb0;--acc:#1a7a50}#running{background:#9fdcff}#contact{background:#ffb765}
+#work{background:#c2e2ff;--edu:#7fb0ff;--job:#ffa65c;--lead:#7fe39a;--also:#a78bff}
+.strip article[data-also]{background:#e4daff}#training{background:#a0efb0;--acc:#1a7a50}#running{background:#9fdcff}#contact{background:#ffb765}
 #training .top3,#stage{background:none}
+.also{display:flex;flex-wrap:wrap;gap:8px}.also button{font-size:13px;line-height:1.4;min-height:0;padding:3px 10px;border:1px solid #171c4a55;color:#4d5378}.also button:hover{border-color:#171c4a;color:#171c4a}.also button[aria-pressed=true]{background:var(--also);border-color:#171c4a;color:#171c4a}.also,.alsoname{margin-top:8px}
 .gantt{background:#fff;box-shadow:0 0 0 16px #fff;border-radius:1px;margin:32px 16px 34px}@media(max-width:760px){.gantt{box-shadow:0 0 0 10px #fff;margin-inline:8px}}
 #contact .acts .btn:last-child{background:none}
 #training .pb button[aria-pressed=true],#training #lift{background:#1a7a50;color:#fff;border-color:#1a7a50}#training .pb button:hover{border-color:#1a7a50}#training .pb button[aria-pressed=true] small{color:#fff}#training .podium{background:#fff}
@@ -213,7 +215,7 @@ for(const [w,c,h,b] of PL)while(r>=w-1e-9){r-=w;PLATES.push([h,b,c])}
 $('kg').textContent=KG;$('load').value=KG;for(const b of $('pb').children)b.setAttribute('aria-pressed',btn?b===btn:+b.dataset.kg===KG);reload(hop)};
 for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load').oninput=e=>load(+e.target.value);$('load').onchange=e=>load(+e.target.value,true);load(KG);
 
-/* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points] ---------- */
+/* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points, row]. Row 9 = no bar, only a button under "Also involved in" ---------- */
 /* today as a decimal year: the timeline stops here and moves forward by itself */
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 const CV=[
@@ -222,18 +224,18 @@ const CV=[
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks, 40+ workers','Introduced a new quality control procedure','Production planning in Monitor ERP']],
 ['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Led a squad of 8 soldiers','Acting platoon commander for up to 40 at times']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','FEM, continuum mechanics and material modelling']],
-['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering, Lund University',['Represented my class for three years','Course development and evaluation'],5],
+['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering, Lund University',['Represented my class for three years','Course development and evaluation'],9],
 ['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Introduction committee, Mechanical Engineering Guild',['Four-week introduction for 200 new students','Responsible for budget and finances','Secured new company partnerships']],
 ['Education',2024,2027.45,'Jan 2024 – Jun 2027','B.Sc. Business Administration','University of Gävle',['Studied in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
 ['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild',['Led a council of 30+ members','Helped develop the mechanical engineering program','Led inclusion initiatives for women and international students']],
 ['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Student representative, program management','Teknologkåren at LTH',['Elected to represent 1,000+ students','Decisions on courses and curriculum','Participated in national mechanical engineering program forums'],1],
-['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Foreman in the PR committee','Worked on the visibility of Lunds Nation'],4],
+['Leadership',2024,2025.98,'Jan 2024 – Dec 2025','Foreman, PR committee','Lunds Nation',['Foreman in the PR committee','Worked on the visibility of Lunds Nation'],9],
 ['Work',2024.42,2025.66,'Jun 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Project in lead time reduction','Built inventory management tools','Planning and purchasing in SAP and Infor M3']],
-['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ new students','Helped them settle in at LTH'],6],
-['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Represented the Mechanical Engineering Guild','Helped organise the student union elections']],
+['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ new students','Helped them settle in at LTH'],9],
+['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Represented the Mechanical Engineering Guild','Helped organise the student union elections'],9],
 ['Work',2025.67,TODAY,'Sep 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant','New solutions for production and foundry','3D modelling in SolidWorks']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions','Instructed lab exercises','Helped grade hand-ins'],1],
-['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],6],
+['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],9],
 ['Work',2026.42,2026.575,'Jun 2026 – Jul 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of paint defects','Found cost savings without investment','Gave recommendations to management'],7],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Erasmus exchange','TU Delft, Mechanical Engineering',['Computational fluid dynamics (Ansys CFX, ICEM CFD)','Machine learning','Robotics'],2]];
 /* short names on the bars, same order as CV */
@@ -241,10 +243,10 @@ const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ran
 /* shorter names, used when a bar is too narrow for the full one */
 const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft'];
 const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l==='Leadership'?'Leadership and extra&shy;curriculars':l}</span><div class="lane ${{Education:'t',Work:'d',Leadership:'v'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
- +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div>`;
-strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}" style="--c:var(--${{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
-const cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+ +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
+strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"${c[7]===9?' data-also':''} style="--c:var(--${c[7]===9?'also':{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+const chips=[...gantt.querySelectorAll('.also button')],cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let now=T1,pick0=-1,playing=0;
 const live=(c,t)=>c[1]===c[2]?Math.abs(t-c[1])<.17:t>=c[1]&&t<=c[2];
@@ -259,25 +261,28 @@ const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg
  if(m<=at(2022,5))return'Suffering, freezing and defending my country';
  return'Working hard, dreaming big'};
 function setT(t,sel=-1){
- now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>live(c,now)||i===sel);
+ now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>c[7]!==9&&live(c,now)||i===sel);
  const y=Math.floor(now);$('when').textContent=`${MON[Math.min(11,Math.floor((now-y)*12+.02))]} ${y}`;
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
  bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
+ chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
 const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='Play from 2018'};
 $('play').onclick=()=>{if(playing)return stop();strip.scrollLeft=0;$('play').textContent='Stop';const s0=performance.now();let shown=-1;
  const f=t=>{const k=(t-s0)/16000;if(k>=1){stop();return setT(T1)}playing=requestAnimationFrame(f);const v=T0+(T1-T0)*k,q=calm?Math.floor(v*2)/2:v;if(q!==shown){shown=q;setT(q)}};playing=requestAnimationFrame(f)};
 $('time').oninput=e=>{stop();setT(+e.target.value)};
+/* click opens the card, a second click closes it and goes back to where the timeline was */
+let back=T1;for(const b of chips)b.onclick=()=>{stop();const i=+b.dataset.i;if(pick0===i){strip.scrollLeft=0;return setT(back)}if(pick0<0||CV[pick0][7]!==9)back=now;setT((CV[i][1]+CV[i][2])/2,i);strip.scrollLeft=0;cards[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'})};
 let drag=null;const tAt=e=>{const r=lane0.getBoundingClientRect();return Y0+(e.clientX-r.left)/r.width*(Y1-Y0)};
 gantt.addEventListener('pointerdown',e=>{if(!e.target.closest('.lane,.yrs'))return;stop();const b=e.target.closest('i');drag=e.clientX;gantt.setPointerCapture(e.pointerId);
  if(b){const c=CV[+b.dataset.i];setT(Math.max(c[1],Math.min(c[2],tAt(e))),+b.dataset.i)}else setT(tAt(e));strip.scrollLeft=0});
 gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag)<4&&pick0>=0)return;setT(tAt(e))});
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 /* pick the longest name that fits, so no text is cut off */
-const pen=document.createElement('canvas').getContext('2d'),fit=()=>{const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
+const pen=document.createElement('canvas').getContext('2d'),fit=()=>{$('line').style.bottom=gantt.getBoundingClientRect().bottom-gantt.querySelector('.yrs').getBoundingClientRect().top+'px';const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
  let room=q.width-parseFloat(st.paddingLeft)-3;if(sp){room=k===7?L.right+8-q.right:q.left-Math.max(L.left,...box.filter((o,j)=>j!==i&&Math.abs(o.top-q.top)<4&&o.right<=q.left+1).map(o=>o.right+4));room-=8}
  (sp||b).textContent=[SH[n0],SS[n0]].find(n=>n&&pen.measureText(n).width<=room)||''})};
 document.fonts.ready.then(fit);const gro=new ResizeObserver(()=>{fit();setT(now,pick0)});gro.observe(gantt);setT(T1);
