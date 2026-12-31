@@ -300,7 +300,7 @@ const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B
 /* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
 const Y0=2018.4,Y1=ONGOING,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,18],[2024,48.5],[2026,72],[2027,91.5],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,ONGOING),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const years=()=>(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('');
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[7]===7?2026.49:c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${years()}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"${c[7]===9?' data-also':''} style="--c:var(--${c[7]===9?'also':{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const chips=[...gantt.querySelectorAll('.also button')],cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
@@ -323,7 +323,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(pc(now)-pc(c[1]))/(pc(c[2])-pc(c[1]))*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
  chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
@@ -344,7 +344,7 @@ const pen=document.createElement('canvas').getContext('2d'),fit=()=>{$('line').s
  (sp||b).textContent=[SH[n0],SS[n0]].find(n=>n&&pen.measureText(n).width<=room)||''})};
 document.fonts.ready.then(fit);/* switch between the wide and the narrow timeline when the window changes size */
 const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='Blykalla');CV[L.dataset.i][7]=PH?3:1;L.innerHTML=PH?'<span></span>':'';L.style.top=PH?'57px':'30px';L.parentNode.classList.toggle('t',PH);L.parentNode.classList.toggle('d',!PH);
-for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=`max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px))`}
+for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=`max(12px,calc(${pc(c[2])-pc(c[7]===7?2026.49:c[1])}% - 2px))`}
 gantt.querySelector('.yrs').innerHTML=years()};
 const gro=new ResizeObserver(()=>{relay();fit();setT(now,pick0)});gro.observe(gantt);setT(T1);
 
