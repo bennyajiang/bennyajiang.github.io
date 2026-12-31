@@ -164,6 +164,23 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <script>{const t=[...document.querySelectorAll('#tabs button')],f=document.querySelectorAll('#projects figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
 
 <style>
+#thesis{background:#ffd0c8;color:#171c4a}#thesis .proj{margin-top:20px}
+#thesis .wip{display:inline-block;background:#171c4a;color:#fff;border-radius:3px;font-size:15px;font-weight:700;padding:5px 12px;margin-bottom:16px}
+#thesis .info>small{color:#171c4a}
+#beam{display:block;width:100%;height:auto}
+</style>
+<section class="band" id="thesis"><div class="in"><h2>Feeling the heat</h2>
+<div class="proj"><div class="view"><svg id="beam" viewBox="0 0 480 240" role="img" aria-label="A beam bending back and forth as the hot side switches between top and bottom">
+<defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5e"><animate attributeName="stop-color" values="#ff6b5e;#ffe95f;#7fb0ff;#ffe95f;#ff6b5e" dur="6s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#7fb0ff"><animate attributeName="stop-color" values="#7fb0ff;#ffe95f;#ff6b5e;#ffe95f;#7fb0ff" dur="6s" repeatCount="indefinite"/></stop></linearGradient></defs>
+<path d="M20 120H460" stroke="#171c4a" stroke-opacity=".3" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z" fill="url(#heat)" stroke="#171c4a" stroke-width="4" stroke-linejoin="round"><animate attributeName="d" values="M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z;M40 100.0Q240 100.0 440 100.0L440 140.0Q240 140.0 40 140.0Z;M40 85.0Q240 145.0 440 85.0L440 125.0Q240 185.0 40 125.0Z;M40 100.0Q240 100.0 440 100.0L440 140.0Q240 140.0 40 140.0Z;M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".4 0 1 1;0 0 .6 1;.4 0 1 1;0 0 .6 1"/></path></svg>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.45;color:#4d5378">The hot side expands and the beam bends towards it. This is a simple illustration, not a result from the project.</p></div>
+<div class="info"><span class="wip">Work in progress</span><small>Master's thesis, Blykalla, Stockholm, from January 2027</small><h3>Cyclic thermal bending of a lead-cooled nuclear reactor</h3>
+<p>In my master's thesis I analyse how a lead-cooled nuclear reactor handles cyclic thermal bending, using ASME standards.</p>
+<p style="margin:0"><b>This section will be updated soon.</b></p></div></div></div></section>
+<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('beam').pauseAnimations()</script>
+
+<style>
 #personal{--acc:var(--yel);background:#171c4a;color:#fff}
 #personal .two{align-items:start;margin-top:28px}#personal .band{padding-block:clamp(20px,2.4vw,32px) clamp(36px,5vw,72px)}#personal .top3{background:var(--yel);color:#171c4a;padding-block:clamp(28px,3.4vw,44px) clamp(18px,2vw,26px)}.top3 h2{margin-bottom:8px}.top3 p{margin:0}.loadline{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:clamp(20px,2.4vw,32px)}.loadline p{margin:0;flex:1 1 260px}#lift{background:var(--coral);color:#171c4a;border-color:#171c4a;font-weight:700}.set{flex:1 1 260px}.loadline .num{min-width:3.6em}
 .pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -245,6 +262,8 @@ for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load
 /* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points, row]. Row 9 = no bar, only a button under "Also involved in" ---------- */
 /* today as a decimal year: the timeline stops here and moves forward by itself */
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
+/* phones and narrow windows: even years, and Blykalla on its own row */
+const PH=innerWidth<=960||Math.min(screen.width,screen.height)<=500;
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
 ['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Four rotations in different departments','CNC, welding and assembly','Hands-on production experience']],
@@ -265,14 +284,15 @@ const CV=[
 ['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],9],
 ['Work',2026.42,2026.575,'Jun 2026 – Jul 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of paint defects','Found cost savings without investment','Gave recommendations to management'],7],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Erasmus exchange','TU Delft, Mechanical Engineering',['Computational fluid dynamics (Ansys CFX, ICEM CFD)','Machine learning','Robotics'],2],
-['Work',2027,Math.max(TODAY,2027),'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],3]];
+['Work',2027,2027.45,'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],PH?3:1]];
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Lundakarnevalen','Scania','Erasmus, TU Delft','Blykalla'];
 /* shorter names, used when a bar is too narrow for the full one */
 const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft','Blykalla'];
-const Y0=2018.4,Y1=2027.6,T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>(y-Y0)/(Y1-Y0)*100,strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:'t',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
- +`<span></span><div class="yrs">${[2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
+/* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
+const Y0=2018.4,Y1=2027.6,SC=PH?[[Y0,0],[Y1,100]]:[[Y0,0],[2021,17],[2024,46],[2026,68],[Y1,100]],lerp=(v,a,b)=>{const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+ +`<span></span><div class="yrs">${(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"${c[7]===9?' data-also':''} style="--c:var(--${c[7]===9?'also':{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const chips=[...gantt.querySelectorAll('.also button')],cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -294,7 +314,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(now-c[1])/(c[2]-c[1])*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=c[1]===c[2]?(now>=c[1]-.17?100:0):Math.max(0,Math.min(100,(pc(now)-pc(c[1]))/(pc(c[2])-pc(c[1]))*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
  chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
@@ -304,7 +324,7 @@ $('play').onclick=()=>{if(playing)return stop();strip.scrollLeft=0;$('play').tex
 $('time').oninput=e=>{stop();setT(+e.target.value)};
 /* click opens the card, a second click closes it and goes back to where the timeline was */
 let back=T1;for(const b of chips)b.onclick=()=>{stop();const i=+b.dataset.i;if(pick0===i){strip.scrollLeft=0;return setT(back)}if(pick0<0||CV[pick0][7]!==9)back=now;setT((CV[i][1]+CV[i][2])/2,i);strip.scrollLeft=0;cards[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'})};
-let drag=null;const tAt=e=>{const r=lane0.getBoundingClientRect();return Y0+(e.clientX-r.left)/r.width*(Y1-Y0)};
+let drag=null;const tAt=e=>{const r=lane0.getBoundingClientRect();return lerp(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),1,0)};
 gantt.addEventListener('pointerdown',e=>{if(!e.target.closest('.lane,.yrs'))return;stop();const b=e.target.closest('i');drag=e.clientX;gantt.setPointerCapture(e.pointerId);
  if(b){const c=CV[+b.dataset.i];setT(Math.max(c[1],Math.min(c[2],tAt(e))),+b.dataset.i)}else setT(tAt(e));strip.scrollLeft=0});
 gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag)<4&&pick0>=0)return;setT(tAt(e))});
@@ -489,8 +509,8 @@ new ResizeObserver(()=>still?oneShot():layout()).observe(stick);document.fonts.r
 if(still)setTimeout(oneShot,300);else{let on=false,lt=0;const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-lt)/1000));lt=t;frame(dt)};
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(top)}}
 /* mark the current part in the menu */
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'personal':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
-document.querySelectorAll('#top,#professional,#projects,#personal,#running,#contact').forEach(p=>spy.observe(p));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'personal':e.target.id==='thesis'?'projects':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+document.querySelectorAll('#top,#professional,#projects,#thesis,#personal,#running,#contact').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips ---------- */
 const hero=$('stage'),rig=$('rig'),grab=$('grab'),FL=56,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
