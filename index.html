@@ -260,6 +260,8 @@ for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 /* phones and narrow windows: even years, and Blykalla on its own row */
 const small=()=>innerWidth<=960||Math.min(screen.width,screen.height)<=500;let PH=small();
+/* use ONGOING as the end of anything that says "now": the bar then runs to the right edge */
+const ONGOING=2027.6;
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
 ['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Hands-on production experience at:<ul><li>Alleima – R&amp;D, Strip, Tube</li><li>Sandvik Mining, Rock Tools</li></ul>']],
@@ -275,12 +277,12 @@ const CV=[
 ['Work',2024.42,2025.66,'Jun 2024 – Aug 2025','Production and operations','Sandvik, Svedala (seasonal)',['Project in lead time reduction','Built inventory management tools','Planning and purchasing in SAP and Infor M3']],
 ['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ new students','Helped them settle in at LTH'],9],
 ['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Represented the Mechanical Engineering Guild','Helped organise the student union elections'],9],
-['Work',2025.67,TODAY,'Sep 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant','New solutions for foundry – 3D modelling in SolidWorks','Quality documentation']],
+['Work',2025.67,ONGOING,'Sep 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant','New solutions for foundry – 3D modelling in SolidWorks','Quality documentation']],
 ['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions','Instructed lab exercises','Helped grade hand-ins'],1],
 ['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],9],
 ['Work',2026.42,2026.575,'Jun 2026 – Jul 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of paint defects','Found cost savings without investment','Gave recommendations to management'],7],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Erasmus exchange','TU Delft, Mechanical Engineering',['Computational fluid dynamics (Ansys CFX, ICEM CFD)','Machine learning','Robotics'],2],
-['Work',2027,2027.45,'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],PH?3:1]];
+['Work',2027,ONGOING,'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],PH?3:1]];
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Lundakarnevalen','Scania','Erasmus, TU Delft','Blykalla'];
 /* shorter names, used when a bar is too narrow for the full one */
