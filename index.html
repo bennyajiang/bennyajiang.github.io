@@ -145,7 +145,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <figure><div><img src="images/fem-nanotube.webp" width="609" height="569" alt="Carbon nanotube in compression"></div><figcaption>Carbon nanotube in compression. Dotted is the original shape.</figcaption></figure>
 <figure hidden><div><img src="images/fem-fan.webp" width="755" height="605" alt="Polymer fan under 1000 N"></div><figcaption>Polymer fan under 1000 N. Green is the original shape.</figcaption></figure>
 </div>
-<div class="info"><small>FHLN20 Finite Element Method for Non-linear Systems, Lund University, 2025</small><h3>Writing non-linear FEM code</h3>
+<div class="info"><small>FHLN20, Finite Element Method for Non-linear Systems, Lund University, 2025</small><h3>Writing non-linear FEM code</h3>
 <p style="margin:0">A fellow student and I wrote our own MATLAB solvers for structures that deform too much for linear theory. We used them to compress a carbon nanotube, and to bend and spin a fan.</p>
 <div class="res"><div><b>Nanotube</b><p>Past the critical load, both the load and the displacement reversed several times. Our path-following solver traced the whole way.</p></div><div><b>Fan</b><p>Our energy-conserving solver kept the total energy constant while the fan was spinning. The standard Newmark method let it vary slightly.</p></div></div></div></div></div></section>
 <script>{const r=document.getElementById('projects'),t=[...r.querySelectorAll('.tabs button')],f=r.querySelectorAll('figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
@@ -167,7 +167,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <figure data-v="0"><div><img src="images/cfd-mach.webp" width="1247" height="1494" alt="Mach number field"></div><figcaption>Mach number field. The air speeds up from Mach 0.15 at the inlet to a peak of 1.21 between the vanes.</figcaption></figure>
 <figure data-v="3" hidden><div><img src="images/cfd-mesh.webp" width="2264" height="1317" alt="The fine mesh at the leading edge"></div><figcaption>The fine mesh at the leading edge. Cells are packed against the vane to resolve the boundary layer.</figcaption></figure>
 </div>
-<div class="info"><small>AE4202 CFD for Aerospace Engineers, TU Delft, November 2026</small><h3>Transonic flow through a nozzle guide vane</h3>
+<div class="info"><small>AE4202, CFD for Aerospace Engineers, TU Delft, November 2026</small><h3>Transonic flow through a nozzle guide vane</h3>
 <p>How much do the mesh, the numerical scheme and the turbulence model change the answer? A fellow student and I ran five steady RANS simulations in Ansys CFX to find out, using structured meshes we built in ICEM CFD.</p>
 <div class="facts"><div><b>1.21</b><span>peak Mach number</span></div><div><b>&lt; 1%</b><span>change in forces with 14 times more cells</span></div><div><b>2.6%</b><span>gap in peak Mach between turbulence models</span></div></div>
 <p style="margin:0">The coarse mesh was good enough for the overall forces. The shock and the boundary layer needed the fine mesh, with ≈&nbsp;340,000 cells and y<sup>+</sup> below 1.</p></div></div></div></section>
