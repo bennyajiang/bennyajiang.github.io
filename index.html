@@ -139,8 +139,19 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a></div>
 </div></section>
 
+<style>#projects .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:22px;padding:18px 0;border-block:3px solid #171c4a}#projects .res b{display:block;font-size:20px;margin-bottom:4px}#projects .res p{margin:0;font-size:16px;line-height:1.45}@media(max-width:480px){#projects .res{grid-template-columns:minmax(0,1fr)}}#projects{background:#aef0e6;color:#171c4a}#projects .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:481px){#projects .view figure>div{height:clamp(300px,50vh,460px)}}#projects .view figcaption{min-height:0}</style>
+<section class="band" id="projects"><div class="in"><h2>Some solid simulations</h2><p style="margin:0">Two finite element projects from Lund.</p>
+<div class="proj"><div class="view"><div class="tabs"><button aria-pressed="true">Nanotube</button><button aria-pressed="false">Fan</button></div>
+<figure><div><img src="images/fem-nanotube.webp" width="609" height="569" alt="Carbon nanotube in compression"></div><figcaption>Carbon nanotube in compression. Dotted is the original shape.</figcaption></figure>
+<figure hidden><div><img src="images/fem-fan.webp" width="755" height="605" alt="Polymer fan under 1000 N"></div><figcaption>Polymer fan under 1000 N. Green is the original shape.</figcaption></figure>
+</div>
+<div class="info"><small>Finite Element Method for Non-linear Systems, Lund University, 2025–2026</small><h3>Writing our own non-linear FEM code</h3>
+<p style="margin:0">A fellow student and I wrote our own MATLAB solvers for structures that deform too much for linear theory. We used them to compress a carbon nanotube, and to bend and spin a fan.</p>
+<div class="res"><div><b>Nanotube</b><p>Past the critical load, both the load and the displacement reversed several times. Our path-following solver traced the whole way.</p></div><div><b>Fan</b><p>Our energy-conserving solver kept the total energy constant while the fan was spinning. The standard Newmark method let it vary slightly.</p></div></div></div></div></div></section>
+<script>{const r=document.getElementById('projects'),t=[...r.querySelectorAll('.tabs button')],f=r.querySelectorAll('figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
+
 <style>
-#projects{background:#d9d2ff;color:#171c4a}
+#cfd{background:#d9d2ff;color:#171c4a}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:28px}
 .view{background:#fff;border-radius:4px;padding:16px}.view figure{margin:0}.view figure[hidden]{display:none}
 .view figure>div{height:clamp(340px,66vh,720px);display:flex;align-items:center;justify-content:center}.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
@@ -148,9 +159,9 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.tabs button{justify-content:center;padding:0 4px}.tabs button[aria-pressed=true]{background:#171c4a;color:#fff;border-color:#171c4a}
 .info>small{display:block;font-size:15px;font-weight:700;color:var(--blue);margin-bottom:6px}.info h3{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.01em;margin-bottom:12px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0;padding:18px 0;border-block:3px solid #171c4a}.facts b{display:block;font-size:clamp(26px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em}.facts span{display:block;margin-top:6px;font-size:15px;line-height:1.35}
-@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}#projects sup{line-height:0}@media(max-width:480px){.view figure>div{height:auto;min-height:min(100vw,360px)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{gap:10px}.facts span{font-size:14px}}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}#cfd sup{line-height:0}@media(max-width:480px){.view figure>div{height:auto;min-height:min(100vw,360px)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{gap:10px}.facts span{font-size:14px}}
 </style>
-<section class="band part" id="projects"><div class="in"><h2>Going with the flow</h2><p style="margin:0">Switch between the results of a CFD project from my exchange at TU Delft.</p>
+<section class="band part" id="cfd"><div class="in"><h2>Going with the flow</h2><p style="margin:0">Switch between the results of a CFD project from my exchange at TU Delft.</p>
 <div class="proj"><div class="view"><div class="tabs" id="tabs"><button aria-pressed="true">Mach</button><button aria-pressed="false">Temperature</button><button aria-pressed="false">Pressure</button><button aria-pressed="false">Mesh</button></div>
 <figure data-v="0"><div><img src="images/cfd-mach.webp" width="1247" height="1494" alt="Mach number field"></div><figcaption>Mach number field. The air speeds up from Mach 0.15 at the inlet to a peak of 1.21 between the vanes.</figcaption></figure>
 <figure data-v="1" hidden><div><img src="images/cfd-temperature.webp" width="1243" height="1490" alt="Temperature field"></div><figcaption>Temperature field. The air enters at 420 K, while the vane surface is held at 300 K.</figcaption></figure>
@@ -161,7 +172,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <p>How much do the mesh, the numerical scheme and the turbulence model change the answer? A fellow student and I ran five steady RANS simulations in Ansys CFX to find out, using structured meshes we built in ICEM CFD.</p>
 <div class="facts"><div><b>1.21</b><span>peak Mach number</span></div><div><b>&lt; 1%</b><span>change in forces with 14 times more cells</span></div><div><b>2.6%</b><span>gap in peak Mach between turbulence models</span></div></div>
 <p style="margin:0">The coarse mesh was good enough for the overall forces. The shock and the boundary layer needed the fine mesh, with ≈&nbsp;340,000 cells and y<sup>+</sup> below 1.</p></div></div></div></section>
-<script>{const t=[...document.querySelectorAll('#tabs button')],f=document.querySelectorAll('#projects figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
+<script>{const t=[...document.querySelectorAll('#tabs button')],f=document.querySelectorAll('#cfd figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
 
 <style>
 #thesis{background:#ffd0c8;color:#171c4a}#thesis .proj{margin-top:20px}
@@ -512,8 +523,8 @@ new ResizeObserver(()=>still?oneShot():layout()).observe(stick);document.fonts.r
 if(still)setTimeout(oneShot,300);else{let on=false,lt=0;const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-lt)/1000));lt=t;frame(dt)};
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(top)}}
 /* mark the current part in the menu */
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'personal':e.target.id==='thesis'?'projects':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
-document.querySelectorAll('#top,#professional,#projects,#thesis,#personal,#running,#contact').forEach(p=>spy.observe(p));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'personal':['cfd','thesis'].includes(e.target.id)?'projects':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+document.querySelectorAll('#top,#professional,#projects,#cfd,#thesis,#personal,#running,#contact').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips ---------- */
 const hero=$('stage'),rig=$('rig'),grab=$('grab'),FL=56,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
