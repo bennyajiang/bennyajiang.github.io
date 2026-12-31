@@ -262,7 +262,7 @@ const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFull
 const small=()=>innerWidth<=960||Math.min(screen.width,screen.height)<=500;let PH=small();
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
-['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Four rotations in different departments','CNC, welding and assembly','Hands-on production experience']],
+['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Hands-on production experience at:<br><br>Alleima – R&amp;D, Strip, Tube<br>Sandvik Mining, Rock Tools']],
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks, 40+ workers','Introduced a new quality control procedure','Production planning in Monitor ERP']],
 ['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Led a squad of 8 soldiers','Acting platoon commander for up to 40 at times']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','FEM, continuum mechanics and material modelling']],
@@ -299,7 +299,7 @@ const live=(c,t)=>c[1]===c[2]?Math.abs(t-c[1])<.17:t>=c[1]&&t<=c[2];
 const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg=k('Education')>1,job=k('Work')>1,m=Math.floor(t*12+.02),at=(y,mo)=>y*12+mo-1;
  if(m>=at(2027,1))return'Master\'s thesis in progress...';
  if(CV.some(c=>c[7]===2&&live(c,t)))return'Enjoying Erasmus exchange and learning';
- if(deg&&job)return'Double degree AND double internship!';
+ if(deg&&job)return'Greatest lock-in of all time';
  if(deg)return'Double degree';
  if(job)return'Double internship';
  if(m<at(2021,6))return'Learning, working, training';
