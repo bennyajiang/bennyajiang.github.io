@@ -165,20 +165,16 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 
 <style>
 #thesis{background:#ffd0c8;color:#171c4a}#thesis .proj{margin-top:20px}
-#thesis .wip{display:inline-block;background:#171c4a;color:#fff;border-radius:3px;font-size:15px;font-weight:700;padding:5px 12px;margin-bottom:16px}
+
 #thesis .info>small{color:#171c4a}
-#beam{display:block;width:100%;height:auto}
+#thesis .view img{width:100%;height:auto;max-height:none;border-radius:2px}#thesis .view a{color:inherit}
 </style>
-<section class="band" id="thesis"><div class="in"><h2>Feeling the heat</h2>
-<div class="proj"><div class="view"><svg id="beam" viewBox="0 0 480 240" role="img" aria-label="A beam bending back and forth as the hot side switches between top and bottom">
-<defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5e"><animate attributeName="stop-color" values="#ff6b5e;#ffe95f;#7fb0ff;#ffe95f;#ff6b5e" dur="6s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#7fb0ff"><animate attributeName="stop-color" values="#7fb0ff;#ffe95f;#ff6b5e;#ffe95f;#7fb0ff" dur="6s" repeatCount="indefinite"/></stop></linearGradient></defs>
-<path d="M20 120H460" stroke="#171c4a" stroke-opacity=".3" stroke-width="2" stroke-dasharray="8 8"/>
-<path d="M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z" fill="url(#heat)" stroke="#171c4a" stroke-width="4" stroke-linejoin="round"><animate attributeName="d" values="M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z;M40 100.0Q240 100.0 440 100.0L440 140.0Q240 140.0 40 140.0Z;M40 85.0Q240 145.0 440 85.0L440 125.0Q240 185.0 40 125.0Z;M40 100.0Q240 100.0 440 100.0L440 140.0Q240 140.0 40 140.0Z;M40 115.0Q240 55.0 440 115.0L440 155.0Q240 95.0 40 155.0Z" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".4 0 1 1;0 0 .6 1;.4 0 1 1;0 0 .6 1"/></path></svg>
-<p style="margin:12px 0 0;font-size:16px;line-height:1.45;color:#4d5378">The hot side expands and the beam bends towards it. This is a simple illustration, not a result from the project.</p></div>
-<div class="info"><span class="wip">Work in progress</span><small>Master's thesis, Blykalla, Stockholm, from January 2027</small><h3>Cyclic thermal bending of a lead-cooled nuclear reactor</h3>
+<section class="band" id="thesis"><div class="in"><h2>Work in progress</h2>
+<div class="proj"><div class="view"><img src="https://mnd-assets.mynewsdesk.com/image/upload/c_limit,f_auto,q_auto:good,w_1600/3elm7x11rysjt6app71sqt" width="1600" height="900" loading="lazy" alt="Blykalla's SEALER reactor seen from above, a steel vessel with pumps and equipment on its lid">
+<p style="margin:12px 0 0;font-size:16px;line-height:1.45;color:#4d5378">SEALER, the lead-cooled reactor developed by Blykalla. Image: <a href="https://www.mynewsdesk.com/blykalla/images/sealer-1-dot-jpeg-3471623" target="_blank" rel="noopener">Blykalla</a></p></div>
+<div class="info"><small>Master's thesis, Blykalla, Stockholm, from January 2027</small><h3>Cyclic thermal bending of a lead-cooled nuclear reactor</h3>
 <p>In my master's thesis I analyse how a lead-cooled nuclear reactor handles cyclic thermal bending, using ASME standards.</p>
 <p style="margin:0"><b>This section will be updated soon.</b></p></div></div></div></section>
-<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('beam').pauseAnimations()</script>
 
 <style>
 #personal{--acc:var(--yel);background:#171c4a;color:#fff}
