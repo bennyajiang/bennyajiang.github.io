@@ -260,7 +260,7 @@ for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 /* phones and narrow windows: even years, and Blykalla on its own row */
 const small=()=>innerWidth<=1010||Math.min(screen.width,screen.height)<=500;let PH=small();
-/* use ONGOING as the end of anything that says "now": the bar then ends in June 2027, together with the degrees */
+/* use ONGOING as the end of anything that says "now": the bar then ends in June 2027, together with the degrees. The timeline stops here too */
 const ONGOING=2027.45;
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
@@ -288,7 +288,7 @@ const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ran
 /* shorter names, used when a bar is too narrow for the full one */
 const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft','Blykalla'];
 /* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
-const Y0=2018.4,Y1=2027.6,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,17],[2024,46],[2026,68],[2027,86.2],[2027.45,94],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,ONGOING),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Y0=2018.4,Y1=ONGOING,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,18],[2024,48.5],[2026,72],[2027,91.5],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,ONGOING),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const years=()=>(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('');
 gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${years()}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
