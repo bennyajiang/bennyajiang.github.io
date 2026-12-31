@@ -263,7 +263,7 @@ for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load
 /* today as a decimal year: the timeline stops here and moves forward by itself */
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
 /* phones and narrow windows: even years, and Blykalla on its own row */
-const PH=innerWidth<=960||Math.min(screen.width,screen.height)<=500;
+const small=()=>innerWidth<=960||Math.min(screen.width,screen.height)<=500;let PH=small();
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
 ['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Four rotations in different departments','CNC, welding and assembly','Hands-on production experience']],
@@ -290,9 +290,10 @@ const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ran
 /* shorter names, used when a bar is too narrow for the full one */
 const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft','Blykalla'];
 /* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
-const Y0=2018.4,Y1=2027.6,SC=PH?[[Y0,0],[Y1,100]]:[[Y0,0],[2021,17],[2024,46],[2026,68],[Y1,100]],lerp=(v,a,b)=>{const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Y0=2018.4,Y1=2027.6,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,17],[2024,46],[2026,68],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,2027.55),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const years=()=>(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('');
 gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
- +`<span></span><div class="yrs">${(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
+ +`<span></span><div class="yrs">${years()}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"${c[7]===9?' data-also':''} style="--c:var(--${c[7]===9?'also':{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const chips=[...gantt.querySelectorAll('.also button')],cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -333,7 +334,11 @@ for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=nu
 const pen=document.createElement('canvas').getContext('2d'),fit=()=>{$('line').style.bottom=gantt.getBoundingClientRect().bottom-gantt.querySelector('.yrs').getBoundingClientRect().top+'px';const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
  let room=q.width-parseFloat(st.paddingLeft)-3;if(sp){room=k===7?L.right+8-q.right:q.left-Math.max(L.left,...box.filter((o,j)=>j!==i&&Math.abs(o.top-q.top)<4&&o.right<=q.left+1).map(o=>o.right+4));room-=8}
  (sp||b).textContent=[SH[n0],SS[n0]].find(n=>n&&pen.measureText(n).width<=room)||''})};
-document.fonts.ready.then(fit);const gro=new ResizeObserver(()=>{fit();setT(now,pick0)});gro.observe(gantt);setT(T1);
+document.fonts.ready.then(fit);/* switch between the wide and the narrow timeline when the window changes size */
+const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='Blykalla');CV[L.dataset.i][7]=PH?3:1;L.innerHTML=PH?'<span></span>':'';L.style.top=PH?'57px':'30px';L.parentNode.classList.toggle('t',PH);L.parentNode.classList.toggle('d',!PH);
+for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=`max(12px,calc(${pc(c[2])-pc(c[1])}% - 2px))`}
+gantt.querySelector('.yrs').innerHTML=years()};
+const gro=new ResizeObserver(()=>{relay();fit();setT(now,pick0)});gro.observe(gantt);setT(T1);
 
 /* ---------- Flat gears, only used when a browser cannot show 3D: 26, 16 and 20 teeth. Speeds follow the tooth numbers; stress is highest where teeth touch ---------- */
 const flatGears=svg=>{const m=8.5,D=Math.PI/180,Z=[26,16,20],rr=Z.map(z=>z*m/2),AB=60,BC=112,
