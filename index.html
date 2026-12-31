@@ -114,7 +114,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 @keyframes pop{from{opacity:0;transform:translateY(18px)}}
 .strip article[hidden]{display:none}.strip article.sel{outline:2px solid #171c4a;outline-offset:-2px}
 .strip time{font-size:15px;font-weight:700;color:var(--blue)}.strip h3{margin:6px 0 2px}.strip p{margin:0;font-size:16px;color:#4d5378}
-.strip ul{margin:14px 0 0;padding-left:18px;font-size:16px;line-height:1.45}.strip li{margin-bottom:6px}
+.strip ul{margin:14px 0 0;padding-left:18px;font-size:16px;line-height:1.45}.strip li{margin-bottom:6px}.strip ul ul{margin-top:6px;list-style:circle}
 .merits{margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:3px solid #171c4a}.merits .two{gap:24px clamp(32px,5vw,80px);margin-top:12px}.merits b{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.01em}.merits p{margin:8px 0 0}
 .press{display:flex;margin-top:clamp(28px,4vw,48px);max-width:760px;background:#fff;color:#171c4a;border-radius:4px;overflow:hidden;text-decoration:none}.press:hover{outline:3px solid #171c4a}.press:focus-visible{outline:3px solid #171c4a}
 .press img{flex:0 0 38%;width:38%;height:auto;min-height:190px;object-fit:cover;object-position:50% 30%}.press>span{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:20px 24px;font-size:16px;line-height:1.4}.press small{font-size:15px;font-weight:700;color:var(--blue)}.press b{font-size:clamp(20px,2.2vw,26px);line-height:1.2}.press span span{color:#4d5378}.press u{margin-top:4px;font-weight:500;text-underline-offset:4px}
@@ -262,7 +262,7 @@ const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFull
 const small=()=>innerWidth<=960||Math.min(screen.width,screen.height)<=500;let PH=small();
 const CV=[
 ['Education',2018.62,2021.45,'Aug 2018 – Jun 2021','Industrial Technology Program','Göranssonska skolan (upper secondary school), Sandvik Utbildnings AB',['Four years of coursework in three years','15 weeks of workplace training','Diploma in automation technology']],
-['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Hands-on production experience at:<br><br>Alleima – R&amp;D, Strip, Tube<br>Sandvik Mining, Rock Tools']],
+['Work',2018.67,2020.99,'Sep 2018 – Dec 2020','Production worker','Sandvik and Alleima',['Hands-on production experience at:<ul><li>Alleima – R&amp;D, Strip, Tube</li><li>Sandvik Mining, Rock Tools</li></ul>']],
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks, 40+ workers','Introduced a new quality control procedure','Production planning in Monitor ERP']],
 ['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, military service',['Led a squad of 8 soldiers','Acting platoon commander for up to 40 at times']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering',['Specialisation in computational mechanics','FEM, continuum mechanics and material modelling']],
