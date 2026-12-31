@@ -146,7 +146,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <figure hidden><div><img src="images/fem-fan.webp" width="755" height="605" alt="Polymer fan under 1000 N"></div><figcaption>Polymer fan under 1000 N. Green is the original shape.</figcaption></figure>
 </div>
 <div class="info"><small>Finite Element Method for Non-linear Systems, Lund University, 2025–2026</small><h3>Writing non-linear FEM code</h3>
-<p style="margin:0">A fellow student and I wrote MATLAB solvers for structures that deform too much for linear theory. We used them to compress a carbon nanotube, and to bend and spin a fan.</p>
+<p style="margin:0">A fellow student and I wrote our own MATLAB solvers for structures that deform too much for linear theory. We used them to compress a carbon nanotube, and to bend and spin a fan.</p>
 <div class="res"><div><b>Nanotube</b><p>Past the critical load, both the load and the displacement reversed several times. Our path-following solver traced the whole way.</p></div><div><b>Fan</b><p>Our energy-conserving solver kept the total energy constant while the fan was spinning. The standard Newmark method let it vary slightly.</p></div></div></div></div></div></section>
 <script>{const r=document.getElementById('projects'),t=[...r.querySelectorAll('.tabs button')],f=r.querySelectorAll('figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
 
