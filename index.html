@@ -43,7 +43,7 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 
 #running #track{flex:1 1 250px;height:auto;min-height:220px;max-height:560px}}
 </style>
-<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#work">Professional</a><a href="#projects">Projects</a><a href="#training">Personal</a><a href="#contact">Contact</a></nav></header>
+<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#professional">Professional</a><a href="#projects">Projects</a><a href="#training">Personal</a><a href="#contact">Contact</a></nav></header>
 
 <style>
 #stage{position:relative;height:clamp(340px,60vh,560px);overflow:hidden;background:var(--yel);color:#171c4a;cursor:pointer}
@@ -87,12 +87,12 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 <div class="cap"><h1>Benny<br>Jiang</h1><p class="lead"><b>Mechanical Engineer</b><br>Stressing and straining, never yielding</p></div>
 <div class="cap"><p class="lead">Process engineer at Sandvik. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p></div>
 <div class="cap"><p class="lead">Alongside that, a B.Sc. in business administration. Driven by curiosity, delivered through hard work.</p></div></div>
-<div class="acts"><a class="btn fill" href="#work">See my CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section>
+<div class="acts"><a class="btn fill" href="#professional">See my CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section>
 
 <style>
-#work{background:var(--blue);color:#fff}
+#professional{background:var(--blue);color:#fff}
 /* one colour per category, used by the bars and the cards */
-#work{--edu:#ffd84d;--job:#ff9d8a;--lead:#7fe6bd}.LE{--c:var(--edu)}.LW{--c:var(--job)}.LL{--c:var(--lead)}
+#professional{--edu:#ffd84d;--job:#ff9d8a;--lead:#7fe6bd}.LE{--c:var(--edu)}.LW{--c:var(--job)}.LL{--c:var(--lead)}
 .head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
 .when{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-top:28px}.when p{margin:0;font-size:18px}
 #when{font-size:clamp(36px,5.4vw,60px)}
@@ -123,7 +123,8 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 .flip{display:none;margin:8px 0 0;font-weight:700}@media(max-width:600px) and (orientation:portrait){.flip{display:block}}
 @media(max-width:900px){.lane i,.lane i.out span{font-size:12px}.lane i{padding-left:5px}}@media(max-width:600px){.lane i,.lane i.out span{font-size:11px}.gantt{font-size:14px}}@media(max-width:760px){.gantt{grid-template-columns:5.4em minmax(0,1fr)}}
 </style>
-<section class="band part" id="work"><div class="in">
+<!-- keeps old links to #work working --><div id="work"></div>
+<section class="band part" id="professional"><div class="in">
 <div class="head"><div><h2>Check out my CV </h2><p style="margin:0">Selected roles and degrees since 2018. Drag across the timeline to move through the years.</p><p class="flip">On the phone? Flip it!</p></div>
 <div class="acts" style="margin:0"><button id="play">Play from 2018</button></div></div>
 <div class="when"><div class="num" id="when"></div><p id="busy"></p></div>
@@ -139,7 +140,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 </div></section>
 
 <style>
-#projects{background:#ffe95f;color:#171c4a}
+#projects{background:#d9d2ff;color:#171c4a}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:28px}
 .view{background:#fff;border-radius:4px;padding:16px}.view figure{margin:0}.view figure[hidden]{display:none}
 .view figure>div{height:clamp(340px,66vh,720px);display:flex;align-items:center;justify-content:center}.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
@@ -209,8 +210,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;al
 </style>
 <style>
 /* ---------- Colours of the sections, taken from the rainbow scale of the first screen ---------- */
-#work,#training,#running,#contact{color:#171c4a}
-#work{background:#c2e2ff;--edu:#7fb0ff;--job:#ffa65c;--lead:#7fe39a;--also:#a78bff}
+#professional,#training,#running,#contact{color:#171c4a}
+#professional{background:#c2e2ff;--edu:#7fb0ff;--job:#ffa65c;--lead:#7fe39a;--also:#a78bff}
 .strip article[data-also]{background:#e4daff}#training{background:#a0efb0;--acc:#1a7a50}#running{background:#9fdcff}#contact{background:#ffb765}
 #training .top3,#stage{background:none}
 .also{display:flex;flex-wrap:wrap;gap:8px}.also button{font-size:13px;line-height:1.4;min-height:0;padding:3px 10px;border:1px solid #171c4a55;color:#4d5378}.also button:hover{border-color:#171c4a;color:#171c4a}.also button[aria-pressed=true]{background:var(--also);border-color:#171c4a;color:#171c4a}.also,.alsoname{margin-top:8px}
@@ -487,7 +488,7 @@ if(still)setTimeout(oneShot,300);else{let on=false,lt=0;const loop=t=>{if(!on)re
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(top)}}
 /* mark the current part in the menu */
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'training':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
-document.querySelectorAll('#top,#work,#projects,#training,#running,#contact').forEach(p=>spy.observe(p));
+document.querySelectorAll('#top,#professional,#projects,#training,#running,#contact').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips ---------- */
 const hero=$('stage'),rig=$('rig'),grab=$('grab'),FL=56,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
