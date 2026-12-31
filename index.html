@@ -43,7 +43,7 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 
 #running #track{flex:1 1 250px;height:auto;min-height:220px;max-height:560px}}
 </style>
-<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#professional">Professional</a><a href="#projects">Projects</a><a href="#training">Personal</a><a href="#contact">Contact</a></nav></header>
+<header><nav aria-label="Main"><a href="#top">Benny<span> Jiang</span></a><a href="#professional">Professional</a><a href="#projects">Projects</a><a href="#personal">Personal</a><a href="#contact">Contact</a></nav></header>
 
 <style>
 #stage{position:relative;height:clamp(340px,60vh,560px);overflow:hidden;background:var(--yel);color:#171c4a;cursor:pointer}
@@ -164,8 +164,8 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <script>{const t=[...document.querySelectorAll('#tabs button')],f=document.querySelectorAll('#projects figure');t.forEach((b,i)=>b.onclick=()=>t.forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);f[k].hidden=k!==i}))}</script>
 
 <style>
-#training{--acc:var(--yel);background:#171c4a;color:#fff}
-#training .two{align-items:start;margin-top:28px}#training .band{padding-block:clamp(20px,2.4vw,32px) clamp(36px,5vw,72px)}#training .top3{background:var(--yel);color:#171c4a;padding-block:clamp(28px,3.4vw,44px) clamp(18px,2vw,26px)}.top3 h2{margin-bottom:8px}.top3 p{margin:0}.loadline{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:clamp(20px,2.4vw,32px)}.loadline p{margin:0;flex:1 1 260px}#lift{background:var(--coral);color:#171c4a;border-color:#171c4a;font-weight:700}.set{flex:1 1 260px}.loadline .num{min-width:3.6em}
+#personal{--acc:var(--yel);background:#171c4a;color:#fff}
+#personal .two{align-items:start;margin-top:28px}#personal .band{padding-block:clamp(20px,2.4vw,32px) clamp(36px,5vw,72px)}#personal .top3{background:var(--yel);color:#171c4a;padding-block:clamp(28px,3.4vw,44px) clamp(18px,2vw,26px)}.top3 h2{margin-bottom:8px}.top3 p{margin:0}.loadline{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:clamp(20px,2.4vw,32px)}.loadline p{margin:0;flex:1 1 260px}#lift{background:var(--coral);color:#171c4a;border-color:#171c4a;font-weight:700}.set{flex:1 1 260px}.loadline .num{min-width:3.6em}
 .pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .pb button{display:block;text-align:left;padding:14px 16px;line-height:1.3;border-width:2px;font-weight:500}
 @media(max-width:760px){.pb{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.pb button{grid-column:span 2;padding:10px!important}.pb button:nth-child(n+4){grid-column:span 3}}
@@ -173,7 +173,8 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 .pb button{background:#fff;border-color:#fff;transition:border-color .2s}.pb button:hover{border-color:#171c4a}.pb button small{color:#4d5378}.pb button[aria-pressed=true]{background:var(--yel);color:#171c4a;border-color:#171c4a}.pb button[aria-pressed=true] small{color:#171c4a}.pb small{display:block}
 .podium{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;background:var(--yel);color:#171c4a;padding:20px 24px;border-radius:4px;margin-top:clamp(24px,3vw,40px)}.podium p{margin:0}.podium b{font-size:24px;line-height:1.2}
 </style>
-<section id="training"><div class="band top3"><div class="in"><h2>Buckling my body</h2><p>Pick a personal best or set your own weight, then lift it. Maybe we can also calculate the Young's modulus.</p></div></div>
+<!-- keeps old links to #training working --><div id="training"></div>
+<section id="personal"><div class="band top3"><div class="in"><h2>Buckling my body</h2><p>Pick a personal best or set your own weight, then lift it. Maybe we can also calculate the Young's modulus.</p></div></div>
 <div id="stage"><canvas id="arena" aria-hidden="true"></canvas><div id="floor"></div><svg id="rig" aria-hidden="true"></svg><div id="grab"></div></div>
 <div class="band"><div class="in"><div class="pb" id="pb"></div>
 <div class="loadline"><div class="num"><output id="kg"></output> kg</div><div class="set"><label for="load">Set the weight</label><input id="load" type="range" min="40" max="200" step="1" value="115"></div><button id="lift">Lift the bar</button></div>
@@ -210,14 +211,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;al
 </style>
 <style>
 /* ---------- Colours of the sections, taken from the rainbow scale of the first screen ---------- */
-#professional,#training,#running,#contact{color:#171c4a}
+#professional,#personal,#running,#contact{color:#171c4a}
 #professional{background:#c2e2ff;--edu:#7fb0ff;--job:#ffa65c;--lead:#7fe39a;--also:#a78bff}
-.strip article[data-also]{background:#e4daff}#training{background:#a0efb0;--acc:#1a7a50}#running{background:#9fdcff}#contact{background:#ffb765}
-#training .top3,#stage{background:none}
+.strip article[data-also]{background:#e4daff}#personal{background:#a0efb0;--acc:#1a7a50}#running{background:#9fdcff}#contact{background:#ffb765}
+#personal .top3,#stage{background:none}
 .also{display:flex;flex-wrap:wrap;gap:8px}.also button{font-size:13px;line-height:1.4;min-height:0;padding:3px 10px;border:1px solid #171c4a55;color:#4d5378}.also button:hover{border-color:#171c4a;color:#171c4a}.also button[aria-pressed=true]{background:var(--also);border-color:#171c4a;color:#171c4a}.also,.alsoname{margin-top:8px}
 .gantt{background:#fff;box-shadow:0 0 0 16px #fff;border-radius:1px;margin:32px 16px 34px}@media(max-width:760px){.gantt{box-shadow:0 0 0 10px #fff;margin-inline:8px}}
 #contact .acts .btn:last-child{background:none}
-#training .pb button[aria-pressed=true],#training #lift{background:#1a7a50;color:#fff;border-color:#1a7a50}#training .pb button:hover{border-color:#1a7a50}#training .pb button[aria-pressed=true] small{color:#fff}#training .podium{background:#fff}
+#personal .pb button[aria-pressed=true],#personal #lift{background:#1a7a50;color:#fff;border-color:#1a7a50}#personal .pb button:hover{border-color:#1a7a50}#personal .pb button[aria-pressed=true] small{color:#fff}#personal .podium{background:#fff}
 </style>
 <footer class="band part" id="contact"><svg id="robot" viewBox="-304 -352 608 358" role="button" tabindex="0" aria-label="Robot arm. Press to make it move the gear."></svg><div class="in"><div><h2>Get in touch</h2><p style="margin:14px 0 0">Simulations, production optimization, or a training session.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#171c4a;color:#fff;border-color:#171c4a" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
 
@@ -487,8 +488,8 @@ new ResizeObserver(()=>still?oneShot():layout()).observe(stick);document.fonts.r
 if(still)setTimeout(oneShot,300);else{let on=false,lt=0;const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-lt)/1000));lt=t;frame(dt)};
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(top)}}
 /* mark the current part in the menu */
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'training':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
-document.querySelectorAll('#top,#professional,#projects,#training,#running,#contact').forEach(p=>spy.observe(p));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='running'?'personal':e.target.id;document.querySelectorAll('header a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-49% 0px -49% 0px'});
+document.querySelectorAll('#top,#professional,#projects,#personal,#running,#contact').forEach(p=>spy.observe(p));
 const still=calm;
 /* ---------- Hero: a barbell that drops, bounces and whips ---------- */
 const hero=$('stage'),rig=$('rig'),grab=$('grab'),FL=56,g=9.81,OMG=110,ZETA=.27,SLOW=.5;let G=5000,PX=560,Ff=0,Fh=0,peak=0,air=false,hold=0;
