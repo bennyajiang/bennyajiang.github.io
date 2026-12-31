@@ -667,7 +667,7 @@ function runner(){
 $('pick').innerHTML=RUN.map(r=>`<button><b>${r[2]}</b>${r[0]}<small>${r[3]}</small></button>`).join('');
 const picks=[...$('pick').children];
 const choose=()=>{const i=Math.min(3,want*4|0);if(i===sel)return;sel=i;const r=RUN[i],t=r[2].split(':').reduce((a,b)=>a*60+ +b,0),p=Math.round(t/r[1]);
- $('rt').textContent=r[2];$('rd').textContent=`${r[0]}, ${r[3]}. ${p/60|0}:${String(p%60).padStart(2,'0')} per km`;picks.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+ $('rt').textContent=r[2];$('rd').textContent=`${r[0]}, ${p/60|0}:${String(p%60).padStart(2,'0')} per km`;picks.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 const setS=(v,user)=>{want=v;if(user)sweep=false;$('spd').value=v*100;choose();if(still){sp=want;runner()}};
 $('spd').oninput=e=>{sweep=false;want=e.target.value/100;choose();if(still){sp=want;runner()}};
 picks.forEach((b,i)=>b.onclick=()=>setS([.12,.37,.63,.95][i],true));
