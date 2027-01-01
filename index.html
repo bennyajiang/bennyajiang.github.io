@@ -247,7 +247,10 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 .pick button[aria-pressed=true]{background:#171c4a;color:#fff;border-color:#171c4a}
 .pick small{display:block;color:#4d5378}.pick button[aria-pressed=true] small{color:#fff}
 .ends{display:flex;justify-content:space-between;font-weight:500}
-@media(min-width:601px){.runhead{flex-wrap:nowrap}.runhead>div:first-child{flex:1}.now2{flex:none;min-width:calc(3.7*clamp(calc(52*var(--u)),8vw*var(--k),calc(104*var(--u))))}}
+@media(min-width:601px){.runhead{flex-wrap:nowrap}.runhead>div:first-child{flex:1}.now2{flex:none}
+/* the time is a little taller than the heading and hangs down into the sky, so it adds no height; the section is shorter by what that saves */
+.runhead{--t:clamp(calc(52*var(--u)),6vw*var(--k),calc(76*var(--u)));align-items:start}.now2{min-width:calc(3.7*var(--t));height:0}.now2 .num{font-size:var(--t)}
+#running{min-height:calc(100vh - 98*var(--u));min-height:calc(100svh - 98*var(--u))}}
 @media(max-width:600px){.now2{text-align:left}.pick button{font-size:calc(14*var(--u))}}
 </style>
 <section class="band part" id="running" style="padding-inline:0"><div style="padding-inline:var(--side)"><div class="in runhead">
