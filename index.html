@@ -161,8 +161,10 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 
 <style>
 #cfd{background:#d9d2ff;color:#171c4a}
-#cfd .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:861px){#cfd .view{order:2}}@media(min-width:481px){#cfd .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)));align-items:start;margin-top:calc(28*var(--u))}
+#cfd .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}/* the heading and the text are one block, centred against the figure */
+@media(min-width:861px){#cfd .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)))}#cfd .proj{display:contents}#cfd .in>h2{grid-area:2/1}#cfd .in>p{grid-area:3/1}#cfd .info{grid-area:4/1;margin-top:calc(22*var(--u))}#cfd .view{grid-area:1/2/6/3;align-self:center}}
+@media(min-width:481px){#cfd .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)));align-items:center;margin-top:calc(28*var(--u))}
 .view{background:#fff;border-radius:calc(4*var(--u));padding:calc(16*var(--u))}.view figure{margin:0}.view figure[hidden]{display:none}
 .view figure>div{height:clamp(calc(340*var(--u)),66vh*var(--k),calc(720*var(--u)));display:flex;align-items:center;justify-content:center}.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
 .view figcaption{margin-top:calc(12*var(--u));font-size:calc(16*var(--u));line-height:1.45;color:#4d5378;min-height:2.9em}
@@ -296,16 +298,16 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 .strip article .go{margin-top:calc(8*var(--u));min-height:calc(34*var(--u))}
 .duo{margin-top:calc(28*var(--u));padding-top:calc(24*var(--u))}.press img{min-height:calc(150*var(--u));max-height:calc(190*var(--u))}
 /* projects */
-#projects{min-height:var(--full);display:flex;flex-direction:column;justify-content:center}#projects>.in{width:100%}
 .proj{margin-top:calc(16*var(--u))}
-#projects .view figure>div,#cfd .view figure>div{height:calc(var(--full) - 330*var(--u))}
+#projects .view figure>div{height:min(calc(350*var(--u)),calc(var(--full)*.46))}#projects .view figcaption{min-height:0}#cfd .view figure>div{height:calc(var(--full) - 270*var(--u))}
 .info p{max-width:78ch}
-/* the thesis is short, so this part is lower than the screen */
-#thesis .proj{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
+/* these two have less to show, so they are lower than the screen */
+#projects .proj,#thesis .proj{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
 /* Erasmus */
 #erasmus{min-height:var(--full);display:flex;flex-direction:column;padding-bottom:0}#erasmus>.in{width:100%;margin-block:auto}
 #erasmus .lead{max-width:none;font-size:calc(21*var(--u))}.ec{margin-top:calc(16*var(--u))}
-.pg,.ec .map{height:calc(var(--full)*.335)}.ec .inset{transform:translate(10px,72px) scale(.8)}.pg.three img:first-child{object-position:50% 78%}.pg.three img:nth-child(2){object-position:50% 25%}.pg.three{grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+/* tall enough to show the photos almost uncropped */
+.pg,.ec .map{width:100%;height:auto;aspect-ratio:1/.88}.pg.two2{grid-template-columns:1.28fr 1fr}.pg{grid-template-rows:minmax(0,1fr)}.pg.three{grid-template-rows:minmax(0,1.82fr) minmax(0,1fr)}
 .ec .tx{padding-top:calc(12*var(--u))}.ec article{padding-bottom:calc(10*var(--u))}.ec p{line-height:1.4;margin-bottom:calc(6*var(--u))}
 .scene{--h:calc(var(--full)*.18);margin-top:calc(14*var(--u))}
 /* weightlifting: the medal sits next to the slider */
@@ -316,8 +318,8 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 #personal .band:last-child .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(16*var(--u)) calc(40*var(--u));align-items:center}.pb{grid-column:1/-1}
 .loadline,.podium{margin-top:0}.loadline{flex-wrap:nowrap}.loadline .num{font-size:calc(50*var(--u))}.podium{padding:calc(14*var(--u)) calc(20*var(--u))}
 }
-@media(min-width:1000px) and (max-width:1340px) and (min-height:560px){.pg,.ec .map{height:calc(var(--full)*.325)}.scene{--h:calc(var(--full)*.155)}}
-@media(min-width:1000px) and (max-width:1220px) and (min-height:560px){.ec{grid-template-columns:repeat(3,minmax(0,1fr))}.ec article{display:block}.ec .map{aspect-ratio:auto}.pg,.ec .map{height:calc(var(--full)*.28)}.ec p{font-size:calc(15*var(--u))}}
+@media(min-width:1000px) and (max-width:1340px) and (min-height:560px){.scene{--h:calc(var(--full)*.155)}}
+@media(min-width:1000px) and (max-width:1220px) and (min-height:560px){.ec{grid-template-columns:repeat(3,minmax(0,1fr))}.ec article{display:block}.ec p{font-size:calc(15*var(--u))}}
 </style>
 <footer class="band part" id="contact"><svg id="robot" viewBox="-304 -352 608 358" role="button" tabindex="0" aria-label="Robot arm. Press to make it move the gear."></svg><div class="in"><div><h2>Get in touch</h2><p style="margin:calc(14*var(--u)) 0 0">Open to projects and jobs from summer 2027. Let's talk.</p></div><div class="acts" style="margin:0"><a class="btn" style="background:#171c4a;color:#fff;border-color:#171c4a" href="mailto:benny.a.jiang@gmail.com?subject=Request%20for%20full%20CV&amp;body=Hi%20Benny%2C%0D%0A%0D%0AI%20saw%20your%20website%20and%20would%20like%20to%20receive%20your%20full%20CV.%0D%0A%0D%0AName%3A%0D%0ACompany%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Request full CV</a><a class="btn" href="https://www.linkedin.com/in/benny-jiang-engineer" target="_blank" rel="noopener">linkedin.com/in/benny-jiang-engineer</a></div></div></footer>
 
