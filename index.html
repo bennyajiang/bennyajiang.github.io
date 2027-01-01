@@ -64,7 +64,7 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 .fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <style>
-/* first screen as a live simulation: contour field, mesh, legend, and min/max flags */
+/* first screen as a live simulation: contour field, mesh and legend */
 #top{--hi:#171c4a;background:#a5efb4;color:var(--hi)}
 #field{position:absolute;inset:0;width:100%;height:100%}
 #top .words .btn.fill{background:var(--hi);border-color:var(--hi)}
@@ -75,14 +75,11 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;t
 #legend.tall .scale{display:flex;gap:8px;margin-top:10px}#legend.tall .bar{flex-direction:column-reverse;width:24px;height:182px;margin:7px 0 0}#legend.tall .bar i+i{border-left:0;border-bottom:1px solid var(--hi)}
 #legend.tall .nums{flex-direction:column-reverse;width:auto;height:196px;margin:0;line-height:14px}
 #legend.right{left:auto;right:max(5vw,16px)}
-.flag{position:absolute;z-index:1;left:0;top:0;pointer-events:none;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;will-change:transform;transition:opacity .2s}
-.flag::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--hi);border-radius:50%}
-.flag span{position:absolute;left:9px;bottom:7px;padding:4px 7px;background:var(--hi);color:#fff;border-radius:3px}.flag.flip span{left:auto;right:9px}
 @media(max-width:899px){#legend{top:10px;font-size:13px}#legend b{font-size:15px}#legend .bar{margin-top:5px;height:12px}#legend .nums{font-size:12px}}
 </style>
 <main>
 <section id="top" class="pinned" aria-label="Start"><div class="stick"><canvas id="field" aria-hidden="true"></canvas><canvas id="g3s" aria-hidden="true"></canvas><canvas id="g3" aria-hidden="true"></canvas>
-<div id="legend" aria-hidden="true"><b></b><div class="source"></div><div class="unit"></div><div class="scale"><div class="bar"></div><div class="nums"></div></div></div><div class="flag" id="fmax" aria-hidden="true"><span></span></div><div class="flag" id="fmin" aria-hidden="true"><span></span></div>
+<div id="legend" aria-hidden="true"><b></b><div class="source"></div><div class="unit"></div><div class="scale"><div class="bar"></div><div class="nums"></div></div></div>
 <div class="words"><div class="caps">
 <div class="cap"><h1>Benny<br>Jiang</h1><p class="lead"><b>Mechanical Engineer</b><br>Stressing and straining, never yielding</p></div>
 <div class="cap"><p class="lead">Process engineer at Sandvik. M.Sc. student in computational mechanics at Lund University, with an exchange at TU Delft.</p></div>
@@ -484,19 +481,15 @@ else{const prog=()=>{const r=pin.getBoundingClientRect(),run=pin.offsetHeight-in
  const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);lt=t;const goal=prog();cur+=(goal-cur)*Math.min(1,dt*6);if(Math.abs(goal-cur)<.0002)cur=goal;spin+=dt*9+(cur-lastP)*150;lastP=cur;say(cur);draw(pose(cur,spin))};
  say(cur);draw(pose(cur,0));new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(pin)}
 }
-/* ---------- First screen: a live "simulation". EDIT HERE: quantity, source, unit, short unit, top of the scale and speed ---------- */
-{const SIM={name:'Potential energy',source:'Source: coffee and curiosity',unit:'Unit: kJ (kiloJiang)',short:'kJ',max:900,speed:.28};
+/* ---------- First screen: a live "simulation". EDIT HERE: quantity, source, unit, top of the scale and speed ---------- */
+{const SIM={name:'Potential energy',source:'Source: coffee and curiosity',unit:'Unit: kJ (kiloJiang)',max:900,speed:.28};
 /* lowest to highest, nine levels. All are light enough for the dark text */
 const colors=['#8db8ff','#86d8ff','#84ecdf','#9bf0ae','#cdf383','#ffe95f','#ffc857','#ffa65c','#ff8b80'];
 const top=document.getElementById('top'),stick=top.querySelector('.stick'),cv=document.getElementById('field'),leg=document.getElementById('legend'),words=top.querySelector('.words'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=9;
-const el=(id)=>document.getElementById(id),flags={max:el('fmax'),min:el('fmin')},pos={};
 let W=1,H=1,clock=0,press=0,mx=0,my=0,gl=null,U={},T=0,K=[-1e4,-1e4,-1e4,-1e4];const mouse={on:0,x:0,y:0};
 stick.addEventListener('pointermove',e=>{const r=stick.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;if(!mouse.on&&press<.05){mx=mouse.x;my=mouse.y}mouse.on=1});
 stick.addEventListener('pointerleave',()=>mouse.on=0);
-/* the same field in JavaScript (for the flags) and on the graphics card (for the picture); y points down, units are pixels */
-const field=(x,y)=>{const s=Math.sin,t=T,a=x/430-t*.10,b=y/430+t*.05,u=a+.62*s(1.3*b+.31*t)+.30*s(2.1*a-1.7*b+.4*t),v=b+.62*s(1.1*a-.27*t+1.7)+.30*s(1.9*a+1.4*b-.35*t);
- let f=.47+.21*s(1.9*u+.7*v+.2*t)+.15*s(2.3*v-1.1*u-.25*t+2.)+.10*s(3.1*u+2.7*v+.3*t+4.);
- const bump=(p,q,w)=>Math.exp(-((x-p)**2+(y-q)**2)/w);f+=.30*bump(K[0],K[1],15000)+.26*bump(K[2],K[3],15000)+press*.42*bump(mx,my,20000);const z=(f-.5)*2.7;return .5+.5*z/Math.sqrt(1+z*z)};
+/* the field, drawn on the graphics card; y points down, units are pixels */
 const FS=`precision highp float;uniform vec2 M;uniform vec4 K;uniform float t,s,m,H;uniform vec3 C[9],I;
 float bump(vec2 p,vec2 c,float w){vec2 d=p-c;return exp(-dot(d,d)/w);}
 float field(vec2 p){float a=p.x/430.-t*.10,b=p.y/430.+t*.05,u=a+.62*sin(1.3*b+.31*t)+.30*sin(2.1*a-1.7*b+.4*t),v=b+.62*sin(1.1*a-.27*t+1.7)+.30*sin(1.9*a+1.4*b-.35*t);
@@ -513,22 +506,14 @@ try{gl=cv.getContext('webgl',{antialias:false});const sh=(t,s)=>{const x=gl.crea
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  for(const n of['M','K','t','s','m','H','C','I'])U[n]=gl.getUniformLocation(p,n);gl.uniform3fv(U.I,rgb('#171c4a'))}catch(e){gl=null;console.warn('field:',e);leg.hidden=true}
 leg.querySelector('b').textContent=SIM.name;leg.querySelector('.source').textContent=SIM.source;leg.querySelector('.unit').textContent=SIM.unit;paint();
-const val=f=>Math.round(f*SIM.max);
 const layout=()=>{W=stick.clientWidth;H=stick.clientHeight;const free=words.getBoundingClientRect().top-stick.getBoundingClientRect().top,tall=W>=900&&free>=316;
  leg.className=(tall?'tall':'')+(free<112?' right':'');const every=tall?1:3;
  leg.querySelector('.nums').innerHTML=Array.from({length:N+1},(_,i)=>i%every?'':`<span>${Math.round(i/N*SIM.max)}</span>`).join('')};
-const put=(f,x,y,label)=>{f.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;f.classList.toggle('flip',x>W-130);f.firstChild.textContent=label};
-/* find the true highest and lowest point. Its flag is hidden while the point is behind the gears, the text or the legend */
-let wait=0;const goal={},covered=(x,y)=>{const s=stick.getBoundingClientRect(),l=x>W-130?x-125:x-6,q=x>W-130?x+6:x+125;return y<32||(window.heroGears||[]).some(g=>Math.hypot(x-g.x,y-g.y)<g.r)||[...words.querySelectorAll('h1,.lead,.btn'),leg].some(e=>{if(e.parentElement.style.visibility==='hidden')return false;const r=e.getBoundingClientRect();return q>r.left-s.left&&l<r.right-s.left&&y+6>r.top-s.top&&y-30<r.bottom-s.top})};
-const search=()=>{let a=-1,b=2,A,B;for(let y=0;y<=H;y+=24)for(let x=0;x<=W;x+=24){const f=field(x,y);if(f>a){a=f;A=[x,y]}if(f<b){b=f;B=[x,y]}}
- const climb=(p,d)=>{let v=field(...p)*d;for(let h=12;h>.7;h/=2)for(const [i,j] of[[h,0],[-h,0],[0,h],[0,-h]]){const x=Math.max(0,Math.min(W,p[0]+i)),y=Math.max(0,Math.min(H,p[1]+j)),f=field(x,y)*d;if(f>v){v=f;p=[x,y]}}return p};goal.max=climb(A,1);goal.min=climb(B,-1)};
 const frame=dt=>{clock+=dt;T=7+clock*SIM.speed+scrollY*.0008;const G=window.heroGears;
  if(G){const c=(a,b)=>{const q=a.r/(a.r+b.r);return[a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q]};K=[...c(G[0],G[1]),...c(G[1],G[2])]}
  const e=Math.min(1,dt*7);if(mouse.on){mx+=(mouse.x-mx)*e;my+=(mouse.y-my)*e}press+=(mouse.on-press)*Math.min(1,dt*3);
- if(gl){const s=Math.min(2,devicePixelRatio||1,Math.sqrt(3e6/Math.max(1,W*H))),w=Math.round(W*s),h=Math.round(H*s);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform1f(U.t,T);gl.uniform1f(U.s,s);gl.uniform1f(U.H,h/s);gl.uniform1f(U.m,press);gl.uniform2f(U.M,mx,my);gl.uniform4f(U.K,...K);gl.drawArrays(gl.TRIANGLES,0,3)}
- if((wait-=dt)<=0){wait=.12;search()}
- for(const k of['max','min']){const g=goal[k];let p=pos[k];if(!p||Math.hypot(g[0]-p[0],g[1]-p[1])>70)p=pos[k]=[...g];const v=Math.min(1,dt*10);p[0]+=(g[0]-p[0])*v;p[1]+=(g[1]-p[1])*v;flags[k].style.opacity=covered(...p)?0:1;put(flags[k],p[0],p[1],`${k==='max'?'Max':'Min'} ${val(field(...g))} ${SIM.short}`)}};
-layout();const oneShot=()=>{layout();wait=0;delete pos.max;delete pos.min;frame(0)};
+ if(gl){const s=Math.min(2,devicePixelRatio||1,Math.sqrt(3e6/Math.max(1,W*H))),w=Math.round(W*s),h=Math.round(H*s);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform1f(U.t,T);gl.uniform1f(U.s,s);gl.uniform1f(U.H,h/s);gl.uniform1f(U.m,press);gl.uniform2f(U.M,mx,my);gl.uniform4f(U.K,...K);gl.drawArrays(gl.TRIANGLES,0,3)}};
+layout();const oneShot=()=>{layout();frame(0)};
 new ResizeObserver(()=>still?oneShot():layout()).observe(stick);document.fonts.ready.then(()=>still?oneShot():layout());
 if(still)setTimeout(oneShot,300);else{let on=false,lt=0;const loop=t=>{if(!on)return;requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(t-lt)/1000));lt=t;frame(dt)};
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;lt=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(top)}}
