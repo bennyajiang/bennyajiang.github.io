@@ -293,7 +293,8 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 .when{margin-top:calc(8*var(--u))}#when{font-size:calc(42*var(--u))}
 .gantt{margin:calc(26*var(--u)) calc(16*var(--u)) calc(28*var(--u));gap:calc(4*var(--u)) calc(12*var(--u))}
 .strip{min-height:calc(262*var(--u));margin-top:0;padding-bottom:calc(8*var(--u))}
-.strip article{flex:1 0 calc(264*var(--u));max-width:calc(440*var(--u));padding:calc(12*var(--u)) calc(18*var(--u))}
+/* all cards are equally wide, five in a row, whatever their text */
+.strip article{flex:0 0 max(calc((100% - 64*var(--u))/5),calc(240*var(--u)));min-width:0;padding:calc(12*var(--u)) calc(18*var(--u))}
 .strip ul{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.35}.strip li{margin-bottom:calc(3*var(--u))}.strip p{font-size:calc(15*var(--u));line-height:1.35}.strip h3{font-size:calc(20*var(--u))}
 .strip article .go{margin-top:calc(8*var(--u));min-height:calc(34*var(--u))}
 .duo{margin-top:calc(28*var(--u));padding-top:calc(24*var(--u))}.press img{min-height:calc(150*var(--u));max-height:calc(190*var(--u))}
@@ -358,7 +359,7 @@ const CV=[
 ['Work',2021.17,2023.66,'Mar 2021 – Aug 2023','Production and operations','Cibes Lift Group, Gävle (seasonal)',['Led production for two weeks, 40+ workers','Introduced a new quality control procedure','Production planning in Monitor ERP']],
 ['Leadership',2021.42,2022.41,'Jun 2021 – May 2022','Squad leader, Arctic Ranger','Norrland Dragoon Regiment, Arvidsjaur',['Military service','Led a squad of 8 soldiers','Acting platoon commander for up to 40 soldiers at times']],
 ['Education',2022.65,2027.45,'Aug 2022 – Jun 2027','M.Sc. Mechanical Engineering','Lund University, Faculty of Engineering, Lund',['Specialisation in computational mechanics','FEM, continuum mechanics and material modelling']],
-['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Lund University, Faculty of Engineering, Lund',['Represented my class for three years','Course development and evaluation'],9],
+['Leadership',2022.65,2025.49,'Aug 2022 – Jun 2025','Class representative','Mechanical Engineering Guild, Lund',['Represented my class for three years','Course development and evaluation'],9],
 ['Leadership',2023,2023.98,'Jan 2023 – Dec 2023','Head of economics and corporate relations','Mechanical Engineering Guild, Lund',['Introduction committee','Four-week introduction for 200 new students','Responsible for budget and finances','Secured new company partnerships']],
 ['Education',2024,2027.45,'Jan 2024 – Jun 2027','B.Sc. Business Administration','University of Gävle, Gävle (remote)',['Studied in parallel with the M.Sc.','Financial management, accounting, marketing, leadership, organisation'],1],
 ['Leadership',2024,2024.98,'Jan 2024 – Dec 2024','President of the student council','Mechanical Engineering Guild, Lund',['Led a council of 20+ members','Helped develop the mechanical engineering program','Led inclusion initiatives for women and international students']],
