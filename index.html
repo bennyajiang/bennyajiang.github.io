@@ -299,7 +299,9 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 .duo{margin-top:calc(28*var(--u));padding-top:calc(24*var(--u))}.press img{min-height:calc(150*var(--u));max-height:calc(190*var(--u))}
 /* projects */
 .proj{margin-top:calc(16*var(--u))}
-#projects .view figure>div{height:min(calc(350*var(--u)),calc(var(--full)*.46))}#projects .view figcaption{min-height:0}#cfd .view figure>div{height:calc(var(--full) - 270*var(--u))}
+/* the FEM and CFD cards have the same size. The picture takes what the caption leaves */
+#projects .view,#cfd .view{height:calc(475*var(--u));display:flex;flex-direction:column}#projects .view figure:not([hidden]),#cfd .view figure:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}#projects .view figure>div,#cfd .view figure>div{flex:1;height:0;min-height:0}#projects .view figcaption,#cfd .view figcaption{min-height:0}
+#cfd{min-height:0}#cfd .in{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .info p{max-width:78ch}
 /* these two have less to show, so they are lower than the screen */
 #projects .proj,#thesis .proj{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
