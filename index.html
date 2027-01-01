@@ -162,7 +162,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <style>
 #cfd{background:#d9d2ff;color:#171c4a}
 #cfd .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}/* the heading and the text are one block, centred against the figure */
-@media(min-width:861px){#cfd .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)))}#cfd .proj{display:contents}#cfd .in>h2{grid-area:2/1}#cfd .info{grid-area:4/1;margin-top:calc(22*var(--u))}#cfd .view{grid-area:1/2/6/3;align-self:center}}
+@media(min-width:861px){#cfd .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)))}#cfd .proj{display:contents}#cfd .in>h2{grid-area:2/1}#cfd .info{grid-area:4/1;margin-top:calc(6*var(--u))}#cfd .view{grid-area:1/2/6/3;align-self:center}}
 @media(min-width:481px){#cfd .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)));align-items:center;margin-top:calc(28*var(--u))}
 .view{background:#fff;border-radius:calc(4*var(--u));padding:calc(16*var(--u))}.view figure{margin:0}.view figure[hidden]{display:none}
@@ -171,7 +171,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(8*var(--u));margin-bottom:calc(14*var(--u))}.tabs button{justify-content:center;padding:0 calc(4*var(--u))}.tabs button[aria-pressed=true]{background:#171c4a;color:#fff;border-color:#171c4a}
 .info>small{display:block;font-size:calc(15*var(--u));font-weight:700;color:var(--blue);margin-bottom:calc(6*var(--u))}.info h3{font-size:clamp(calc(24*var(--u)),2.8vw*var(--k),calc(34*var(--u)));line-height:1.12;letter-spacing:-.01em;margin-bottom:calc(12*var(--u))}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(16*var(--u));margin:calc(22*var(--u)) 0;padding:calc(18*var(--u)) 0;border-block:calc(3*var(--u)) solid #171c4a}.facts b{display:block;font-size:clamp(calc(26*var(--u)),3.2vw*var(--k),calc(42*var(--u)));line-height:1.05;letter-spacing:-.02em}.facts span{display:block;margin-top:calc(6*var(--u));font-size:calc(15*var(--u));line-height:1.35}
-@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}#cfd sup{line-height:0}@media(max-width:480px){.view figure>div{height:auto;min-height:min(80vw,calc(300*var(--u)))}.view figure img{max-width:86%}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{gap:calc(10*var(--u))}.facts span{font-size:calc(14*var(--u))}}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}#projects .proj,#cfd .proj{margin-top:calc(20*var(--u))}}#cfd sup{line-height:0}@media(max-width:480px){.view figure>div{height:auto;min-height:min(80vw,calc(300*var(--u)))}.view figure img{max-width:86%}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{gap:calc(10*var(--u))}.facts span{font-size:calc(14*var(--u))}}
 </style>
 <section class="band part" id="cfd"><div class="in"><h2>Going with the flow</h2>
 <div class="proj"><div class="view"><div class="tabs" id="tabs"><button aria-pressed="true">Mach</button><button aria-pressed="false">Mesh</button></div>
