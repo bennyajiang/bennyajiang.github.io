@@ -324,15 +324,17 @@ const mood=t=>{const k=l=>CV.filter(c=>c[0]===l&&c[7]!==2&&live(c,t)).length,deg
  if(m<at(2021,6))return'Learning, working, training';
  if(m<=at(2022,5))return'Suffering, freezing and defending my country';
  return'Working hard, dreaming big'};
+/* short jobs get a bar wider than their dates, so a bar also counts as active whenever the line stands on it */
+const under=i=>{const b=bars.find(b=>+b.dataset.i===i);if(!b)return false;const x=pc(now)/100*lane0.clientWidth,e=CV[i][7]===7?1.5:0;return x>=b.offsetLeft-e&&x<=b.offsetLeft+b.offsetWidth+e};
 function setT(t,sel=-1){
- now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>c[7]!==9&&live(c,now)||i===sel);
+ now=Math.max(T0,Math.min(T1,t));pick0=sel;const on=CV.map((c,i)=>c[7]!==9&&(live(c,now)||under(i))||i===sel);
  const y=Math.floor(now);$('when').textContent=`${MON[Math.min(11,Math.floor((now-y)*12+.02))]} ${y}`;
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
  bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');if(c[7]===4)b.querySelectorAll('b').forEach(n=>n.className=+n.dataset.i===sel?'sel':'');b.className=(i===sel?'sel':on[i]?'on':'')+([2,3,4].includes(CV[i][7])?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
  chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
- cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
+ cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:PH&&CV[i][7]===7&&under(i)?-50:-i;a.className=i===sel?'sel':''});
 }
 const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='Play from 2018'};
 $('play').onclick=()=>{if(playing)return stop();strip.scrollLeft=0;$('play').textContent='Stop';const s0=performance.now();let shown=-1;
