@@ -162,7 +162,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <style>
 #cfd{background:#d9d2ff;color:#171c4a}
 #cfd .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:861px){#cfd .view{order:2}}@media(min-width:481px){#cfd .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)));align-items:center;margin-top:calc(28*var(--u))}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)));align-items:start;margin-top:calc(28*var(--u))}
 .view{background:#fff;border-radius:calc(4*var(--u));padding:calc(16*var(--u))}.view figure{margin:0}.view figure[hidden]{display:none}
 .view figure>div{height:clamp(calc(340*var(--u)),66vh*var(--k),calc(720*var(--u)));display:flex;align-items:center;justify-content:center}.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
 .view figcaption{margin-top:calc(12*var(--u));font-size:calc(16*var(--u));line-height:1.45;color:#4d5378;min-height:2.9em}
@@ -186,7 +186,7 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 #thesis{background:#ffd0c8;color:#171c4a}#thesis .proj{margin-top:calc(20*var(--u))}
 
 #thesis .info>small{color:#171c4a}
-#thesis .view img{width:70%;max-width:calc(310*var(--u));margin:0 auto;height:auto;max-height:none;border-radius:2px}#thesis .view a{color:inherit}
+#thesis .view img{width:70%;max-width:calc(310*var(--u));margin:0 auto;height:auto;aspect-ratio:800/604;object-fit:cover;object-position:50% 61.7%;max-height:none;border-radius:2px}#thesis .view a{color:inherit}
 </style>
 <section class="band" id="thesis"><div class="in"><h2>Work in progress...</h2>
 <div class="proj"><div class="view"><img src="images/blykalla-sealer.webp" width="800" height="800" loading="lazy" alt="Blykalla's SEALER reactor, a steel vessel with rods, pumps and equipment on its lid">
@@ -293,11 +293,12 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 .strip article .go{margin-top:calc(8*var(--u));min-height:calc(34*var(--u))}
 .duo{margin-top:calc(28*var(--u));padding-top:calc(24*var(--u))}.press img{min-height:calc(150*var(--u));max-height:calc(190*var(--u))}
 /* projects */
-#projects,#thesis{min-height:var(--full);display:flex;flex-direction:column;justify-content:center}#projects>.in,#thesis>.in{width:100%}
+#projects{min-height:var(--full);display:flex;flex-direction:column;justify-content:center}#projects>.in{width:100%}
 .proj{margin-top:calc(16*var(--u))}
 #projects .view figure>div,#cfd .view figure>div{height:calc(var(--full) - 330*var(--u))}
 .info p{max-width:78ch}
-#thesis .view img{width:auto;max-width:100%;height:calc(var(--full) - 300*var(--u))}
+/* the thesis is short, so this part is lower than the screen */
+#thesis .proj{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
 /* Erasmus */
 #erasmus{min-height:var(--full);display:flex;flex-direction:column;padding-bottom:0}#erasmus>.in{width:100%;margin-block:auto}
 #erasmus .lead{max-width:none;font-size:calc(21*var(--u))}.ec{margin-top:calc(16*var(--u))}
