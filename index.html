@@ -148,7 +148,9 @@ background:color-mix(in srgb,var(--c) 42%,#fff)}
 <span><small>Interview, Lund University</small><b>“You don’t need to have all the answers from the start”</b><span>About studying mechanical engineering at LTH. In Swedish.</span><u>Read the interview</u></span></a></div>
 </div></section>
 
-<style>#projects .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20*var(--u)) calc(28*var(--u));margin-top:calc(22*var(--u));padding:calc(18*var(--u)) 0;border-block:calc(3*var(--u)) solid #171c4a}#projects .res b{display:block;font-size:calc(20*var(--u));margin-bottom:calc(4*var(--u))}#projects .res p{margin:0;font-size:calc(16*var(--u));line-height:1.45}@media(max-width:480px){#projects .res{grid-template-columns:minmax(0,1fr)}}#projects{background:#aef0e6;color:#171c4a}#projects .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:481px){#projects .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}#projects .view figcaption{min-height:0}</style>
+<style>#projects .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20*var(--u)) calc(28*var(--u));margin-top:calc(22*var(--u));padding:calc(18*var(--u)) 0;border-block:calc(3*var(--u)) solid #171c4a}#projects .res b{display:block;font-size:calc(20*var(--u));margin-bottom:calc(4*var(--u))}#projects .res p{margin:0;font-size:calc(16*var(--u));line-height:1.45}@media(max-width:480px){#projects .res{grid-template-columns:minmax(0,1fr)}}#projects{background:#aef0e6;color:#171c4a}#projects .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:481px){#projects .view figure>div{height:clamp(calc(260*var(--u)),42vh*var(--k),calc(385*var(--u)))}}#projects .view figcaption{min-height:0}
+/* FEM and thesis: the heading and the text are one block to the right, centred against the figure */
+@media(min-width:861px){#projects .in,#thesis .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(calc(28*var(--u)),4vw*var(--k),calc(64*var(--u)))}#projects .proj,#thesis .proj{display:contents}#projects .in>h2,#thesis .in>h2{grid-area:2/2}#projects .info,#thesis .info{grid-area:3/2;margin-top:calc(6*var(--u))}#projects .view,#thesis .view{grid-area:1/1/5/2;align-self:center}}</style>
 <section class="band" id="projects"><div class="in"><h2>Some solid simulations</h2>
 <div class="proj"><div class="view"><div class="tabs"><button aria-pressed="true">Nanotube</button><button aria-pressed="false">Fan</button></div>
 <figure><div><img src="images/fem-nanotube.webp" width="609" height="569" alt="Carbon nanotube in compression"></div><figcaption>Carbon nanotube in compression. Dotted is the original shape.</figcaption></figure>
@@ -305,7 +307,7 @@ h2{margin-bottom:calc(10*var(--u));font-size:calc(46*var(--u))}
 #cfd{min-height:0}#cfd .in{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .info p{max-width:78ch}
 /* these two have less to show, so they are lower than the screen */
-#projects .proj,#thesis .proj{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
+#projects .in,#thesis .in{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#thesis .view img{width:auto;max-width:100%;height:min(calc(300*var(--u)),calc(var(--full)*.45))}
 /* Erasmus */
 #erasmus{min-height:var(--full);display:flex;flex-direction:column;padding-bottom:0}#erasmus>.in{width:100%;margin-block:auto}
 #erasmus .lead{max-width:none;font-size:calc(21*var(--u))}.ec{margin-top:calc(16*var(--u))}
