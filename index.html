@@ -240,6 +240,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;al
 #personal .top3,#stage{background:none}
 .also{display:flex;flex-wrap:wrap;gap:8px}.also button{font-size:13px;line-height:1.4;min-height:0;padding:3px 10px;border:1px solid #171c4a55;color:#4d5378}.also button:hover{border-color:#171c4a;color:#171c4a}.also button[aria-pressed=true]{background:var(--also);border-color:#171c4a;color:#171c4a}.also,.alsoname{margin-top:8px}
 .gantt{background:#fff;box-shadow:0 0 0 16px #fff;border-radius:1px;margin:32px 16px 34px}@media(max-width:760px){.gantt{box-shadow:0 0 0 10px #fff;margin-inline:8px}}
+/* phones and narrow windows: every card in full, below each other or side by side, instead of a row cut off at the edge */
+.lane i b{display:inline-block}.lane i b.sel{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:1010px){.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;overflow:visible;padding-bottom:0}.strip article{padding:18px;scroll-margin:76px 0 16px}.strip ul{margin-top:10px}}
+@media(max-width:600px){.when{flex-direction:column}.when p{font-size:16px}}
 #contact .acts .btn:last-child{background:none}
 #personal .pb button[aria-pressed=true],#personal #lift{background:#1a7a50;color:#fff;border-color:#1a7a50}#personal .pb button:hover{border-color:#1a7a50}#personal .pb button[aria-pressed=true] small{color:#fff}#personal .podium{background:#fff}
 </style>
@@ -268,7 +272,7 @@ for(const b of $('pb').children)b.onclick=()=>load(+b.dataset.kg,true,b);$('load
 /* ---------- EDIT HERE: CV [lane, start, end, dates, title, place, points, row]. Row 9 = no bar, only a button under "Also involved in" ---------- */
 /* today as a decimal year: the timeline stops here and moves forward by itself */
 const TODAY=(d=>d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12)(new Date());
-/* phones and narrow windows: even years, and Blykalla on its own row */
+/* phones and narrow windows: even years, and the names of TA, Scania and Blykalla together to the left of their bars */
 const small=()=>innerWidth<=1010||Math.min(screen.width,screen.height)<=500;let PH=small();
 /* use ONGOING as the end of anything that says "now": the bar then ends in June 2027, together with the degrees. The timeline stops here too */
 const ONGOING=2027.45;
@@ -288,11 +292,11 @@ const CV=[
 ['Leadership',2024.59,2024.74,'Aug 2024 – Sep 2024','Mentor','Mechanical Engineering, Lund University',['Welcomed 20+ new students','Helped them settle in at LTH'],9],
 ['Leadership',2025.5,2026.49,'Jul 2025 – Jun 2026','Mechanical Guild representative','Council Election Board, Teknologkåren at LTH',['Represented the Mechanical Engineering Guild','Helped organise the student union elections'],9],
 ['Work',2025.67,ONGOING,'Sep 2025 – now','Process engineer','Sandvik, Svedala',['Internal engineering consultant','New solutions for foundry – 3D modelling in SolidWorks','Quality documentation']],
-['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions','Instructed lab exercises','Helped grade hand-ins'],1],
+['Work',2026,2026.49,'Jan 2026 – Jun 2026','Teaching assistant, solid mechanics','Lund University, Division of Solid Mechanics',['Led exercise sessions','Instructed lab exercises','Helped grade hand-ins'],PH?4:1],
 ['Leadership',2026.17,2026.41,'Mar 2026 – May 2026','Carnival volunteer','Lundakarnevalen',['Volunteer in the music department','Student carnival held every four years'],9],
 ['Work',2026.42,2026.575,'Jun 2026 – Jul 2026','Summer internship','Scania, Oskarshamn',['Root-cause analysis of paint defects','Found cost savings without investment','Gave recommendations to management'],7],
 ['Education',2026.59,2027.08,'Aug 2026 – Jan 2027','Erasmus exchange','TU Delft, Mechanical Engineering',['Computational fluid dynamics (Ansys CFX, ICEM CFD)','Machine learning','Robotics'],2],
-['Work',2027,ONGOING,'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],PH?3:1]];
+['Work',2027,ONGOING,'Jan 2027 – now','Master\'s thesis','Blykalla, Stockholm',['Analysing the cyclic thermal bending of a lead-cooled nuclear reactor','Using ASME standards'],1]];
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Lundakarnevalen','Scania','Erasmus, TU Delft','Blykalla'];
 /* shorter names, used when a bar is too narrow for the full one */
@@ -300,7 +304,10 @@ const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B
 /* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
 const Y0=2018.4,Y1=ONGOING,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,18],[2024,48.5],[2026,72],[2027,91.5],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,ONGOING),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const years=()=>(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('');
-gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:PH?'t':'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,57,84,111,30][c[7]||0]}px;width:max(12px,calc(${pc(c[2])-pc(c[7]===7?2026.49:c[1])}% - 2px));">${[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
+/* on phones the Scania bar stops just before Blykalla starts */
+const wide=c=>c[7]===7&&PH?`min(10px,calc(${pc(2027)-pc(2026.49)}% - 4px))`:`max(12px,calc(${pc(c[2])-pc(c[7]===7?2026.49:c[1])}% - 2px))`;
+const TRIO=()=>`<span>${['TA','Scania','Blykalla'].map(n=>`<b data-i="${SH.indexOf(n)}">${n}</b>`).join(', ')}</span>`;
+gantt.innerHTML=['Education','Work','Leadership'].map(l=>`<span>${l}</span><div class="lane ${{Education:'t',Work:'d',Leadership:'d'}[l]} L${l[0]}">${CV.map((c,i)=>c[0]!==l||c[7]===9?'':`<i data-i="${i}" title="${c[4]}, ${c[3]}" style="left:${c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%'};top:${[3,30,57,57,30,84,111,30][c[7]||0]}px;width:${wide(c)};">${c[7]===4?TRIO():[2,3,6,7].includes(c[7])?`<span>${SH[i]}</span>`:SH[i]}</i>`).join('')}</div>`).join('')
  +`<span></span><div class="yrs">${years()}</div><input id="time" type="range" min="${T0}" max="${T1}" step="0.01" aria-label="Date on the timeline"><div id="line"></div><span class="alsoname">Also involved in</span><div class="also">${CV.map((c,i)=>c[7]===9?`<button data-i="${i}" title="${c[4]}, ${c[3]}" aria-pressed="false">${SH[i]==='Lunds Nation'?'Lunds Nation PR':SH[i]}</button>`:'').join('')}</div>`;
 strip.innerHTML=CV.map((c,i)=>`<article data-i="${i}"${c[7]===9?' data-also':''} style="--c:var(--${c[7]===9?'also':{Education:'edu',Work:'job',Leadership:'lead'}[c[0]]})"><time>${c[3]}</time><h3>${c[4]}</h3><p>${c[5]}</p><ul>${c[6].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const chips=[...gantt.querySelectorAll('.also button')],cards=[...strip.children],bars=[...gantt.querySelectorAll('i')],lane0=gantt.querySelector('.lane');
@@ -323,7 +330,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');b.className=(i===sel?'sel':on[i]?'on':'')+(CV[i][7]===2||CV[i][7]===3?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');if(c[7]===4)b.querySelectorAll('b').forEach(n=>n.className=+n.dataset.i===sel?'sel':'');b.className=(i===sel?'sel':on[i]?'on':'')+([2,3,4].includes(CV[i][7])?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
  chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:-i;a.className=i===sel?'sel':''});
 }
@@ -333,18 +340,20 @@ $('play').onclick=()=>{if(playing)return stop();strip.scrollLeft=0;$('play').tex
 $('time').oninput=e=>{stop();setT(+e.target.value)};
 /* click opens the card, a second click closes it and goes back to where the timeline was */
 let back=T1;for(const b of chips)b.onclick=()=>{stop();const i=+b.dataset.i;if(pick0===i){strip.scrollLeft=0;return setT(back)}if(pick0<0||CV[pick0][7]!==9)back=now;setT((CV[i][1]+CV[i][2])/2,i);strip.scrollLeft=0;cards[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'})};
-let drag=null;const tAt=e=>{const r=lane0.getBoundingClientRect();return lerp(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),1,0)};
-gantt.addEventListener('pointerdown',e=>{if(!e.target.closest('.lane,.yrs'))return;stop();const b=e.target.closest('i');drag=e.clientX;gantt.setPointerCapture(e.pointerId);
+let drag=null,tap=-1;const tAt=e=>{const r=lane0.getBoundingClientRect();return lerp(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),1,0)};
+gantt.addEventListener('pointerdown',e=>{if(!e.target.closest('.lane,.yrs'))return;stop();const b=e.target.closest('[data-i]');drag=e.clientX;tap=b?+b.dataset.i:-1;gantt.setPointerCapture(e.pointerId);
  if(b){const c=CV[+b.dataset.i];setT(Math.max(c[1],Math.min(c[2],tAt(e))),+b.dataset.i)}else setT(tAt(e));strip.scrollLeft=0});
-gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag)<4&&pick0>=0)return;setT(tAt(e))});
+gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag)<4&&pick0>=0)return;tap=-1;setT(tAt(e))});
+/* on phones a tap on a bar also brings its card into view */
+gantt.addEventListener('pointerup',()=>{if(PH&&tap>=0)cards[tap].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});tap=-1});
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 /* pick the longest name that fits, so no text is cut off */
-const pen=document.createElement('canvas').getContext('2d'),fit=()=>{$('line').style.bottom=gantt.getBoundingClientRect().bottom-gantt.querySelector('.yrs').getBoundingClientRect().top+'px';const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
+const pen=document.createElement('canvas').getContext('2d'),fit=()=>{$('line').style.bottom=gantt.getBoundingClientRect().bottom-gantt.querySelector('.yrs').getBoundingClientRect().top+'px';const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];if(PH&&k===4)return;if(PH&&['Scania','Blykalla'].includes(SH[n0])){(sp||b).textContent='';return}pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
  let room=q.width-parseFloat(st.paddingLeft)-3;if(sp){room=k===7?L.right+8-q.right:q.left-Math.max(L.left,...box.filter((o,j)=>j!==i&&Math.abs(o.top-q.top)<4&&o.right<=q.left+1).map(o=>o.right+4));room-=8}
  (sp||b).textContent=[SH[n0],SS[n0]].find(n=>n&&pen.measureText(n).width<=room)||''})};
 document.fonts.ready.then(fit);/* switch between the wide and the narrow timeline when the window changes size */
-const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='Blykalla');CV[L.dataset.i][7]=PH?3:1;L.innerHTML=PH?'<span></span>':'';L.style.top=PH?'57px':'30px';L.parentNode.classList.toggle('t',PH);L.parentNode.classList.toggle('d',!PH);
-for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=`max(12px,calc(${pc(c[2])-pc(c[7]===7?2026.49:c[1])}% - 2px))`}
+const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='TA');CV[L.dataset.i][7]=PH?4:1;L.innerHTML=PH?TRIO():'';
+for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=wide(c)}
 gantt.querySelector('.yrs').innerHTML=years()};
 const gro=new ResizeObserver(()=>{relay();fit();setT(now,pick0)});gro.observe(gantt);setT(T1);
 
