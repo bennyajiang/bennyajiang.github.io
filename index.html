@@ -415,7 +415,7 @@ function setT(t,sel=-1){
  $('busy').textContent=mood(now);
  $('time').value=now;$('time').setAttribute('aria-valuetext',$('when').textContent);
  $('line').style.left=lane0.offsetLeft+pc(now)/100*lane0.clientWidth+'px';
- bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');if(c[7]===4)b.querySelectorAll('b').forEach(n=>n.className=+n.dataset.i===sel?'sel':'');b.className=(i===sel?'sel':on[i]?'on':'')+([2,3,4].includes(CV[i][7])?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
+ bars.forEach(b=>{const i=+b.dataset.i,c=CV[i],p=Math.max(0,Math.min(100,(pc(now)/100*lane0.clientWidth-b.offsetLeft)/b.offsetWidth*100));b.style.setProperty('--p',p+'%');b.querySelectorAll('b').forEach(n=>n.className=+n.dataset.i===sel?'sel':'');b.className=(i===sel?'sel':on[i]?'on':'')+([2,3,4].includes(CV[i][7])?' out':CV[i][7]===6?' out small':CV[i][7]===7?' out after':'')});
  chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
  cards.forEach((a,i)=>{const h=!on[i];if(a.hidden!==h)a.hidden=h;a.style.order=i===sel?-99:PH&&CV[i][7]===7&&under(i)?-50:-i;a.className=i===sel?'sel':''});
 }
@@ -433,15 +433,17 @@ gantt.addEventListener('pointermove',e=>{if(drag===null||Math.abs(e.clientX-drag
 gantt.addEventListener('pointerup',()=>{if(PH&&tap>=0)cards[tap].scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});tap=-1});
 for(const n of['pointerup','pointercancel'])gantt.addEventListener(n,()=>drag=null);
 /* pick the longest name that fits, so no text is cut off */
-/* Leadership: when a name does not fit inside its bar, the names move beside the bars and the lane gets a third row [row, side of the bar] */
-const BESIDE={'Arctic Ranger':[3,'l'],'President':[3,'r'],'Introduction':[30,'l'],'Student representative':[57,'l']};
+/* Leadership: when a name does not fit inside its bar, the names move beside the bars [row, side of the bar]. Introduction and Student rep share a line, so their names stand together to the left */
+const BESIDE={'Arctic Ranger':[3,'l'],'President':[3,'r'],'Introduction':[30,'l'],'Student representative':[30,'']};
 const pen=document.createElement('canvas').getContext('2d'),lead=()=>{const bs=bars.filter(b=>BESIDE[SH[b.dataset.i]]),st=getComputedStyle(bs[0]);pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
- const out=bs.some(b=>pen.measureText(SS[b.dataset.i]).width>b.getBoundingClientRect().width-parseFloat(st.paddingLeft)-3),lane=bs[0].parentNode;if(out===lane.classList.contains('t'))return;
- lane.classList.toggle('t',out);lane.classList.toggle('d',!out);
- for(const b of bs){const [row,side]=BESIDE[SH[b.dataset.i]];if(out)b.dataset.side=side;else delete b.dataset.side;b.innerHTML=out?'<span></span>':'';b.style.top=`calc(${out?row:CV[b.dataset.i][7]===1?30:3}*var(--u))`}},
+ const out=bs.some(b=>pen.measureText(SS[b.dataset.i]).width>b.getBoundingClientRect().width-parseFloat(st.paddingLeft)-3),lane=bs[0].parentNode;if(out===('beside'in lane.dataset))return;
+ lane.toggleAttribute('data-beside',out);
+ for(const b of bs){const [row,side]=BESIDE[SH[b.dataset.i]];if(out&&side)b.dataset.side=side;else delete b.dataset.side;b.innerHTML=out&&side?'<span></span>':'';b.style.top=`calc(${out?row:CV[b.dataset.i][7]===1?30:3}*var(--u))`}},
 fit=()=>{lead();$('line').style.bottom=gantt.getBoundingClientRect().bottom-gantt.querySelector('.yrs').getBoundingClientRect().top+'px';const L=lane0.getBoundingClientRect(),box=bars.map(b=>b.getBoundingClientRect());bars.forEach((b,i)=>{const sp=b.querySelector('span'),st=getComputedStyle(b),n0=+b.dataset.i,k=CV[n0][7],q=box[i];if(PH&&k===4)return;if(PH&&['Scania','Blykalla'].includes(SH[n0])){(sp||b).textContent='';return}pen.font=`700 ${st.fontSize} "Familjen Grotesk",system-ui,sans-serif`;
  let room=q.width-parseFloat(st.paddingLeft)-3;if(sp){room=k===7||b.dataset.side==='r'?L.right+8-q.right:q.left-Math.max(L.left,...box.filter((o,j)=>j!==i&&Math.abs(o.top-q.top)<4&&o.right<=q.left+1).map(o=>o.right+4));room-=8}
- (sp||b).textContent=[SH[n0],SS[n0]].find(n=>n&&pen.measureText(n).width<=room)||''})};
+ const pair='beside'in b.parentNode.dataset;if(pair&&SH[n0]==='Student representative')return;
+ if(pair&&SH[n0]==='Introduction'){const j=SH.indexOf('Student representative'),w=[[SH[n0],SS[j]],[SS[n0],SS[j]]];const [x,y]=w.find(n=>pen.measureText(n.join(', ')).width<=room)||w[1];sp.innerHTML=`<b data-i="${n0}">${x}</b>, <b data-i="${j}">${y}</b>`;return}
+ (sp||b).textContent=(PH&&SH[n0]==='Arctic Ranger'?[SS[n0]]:[SH[n0],SS[n0]]).find(n=>n&&pen.measureText(n).width<=room)||''})};
 document.fonts.ready.then(fit);/* switch between the wide and the narrow timeline when the window changes size */
 const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='TA');CV[L.dataset.i][7]=PH?4:1;L.innerHTML=PH?TRIO():'';
 for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=wide(c)}
