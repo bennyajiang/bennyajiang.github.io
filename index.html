@@ -383,7 +383,7 @@ const CV=[
 /* short names on the bars, same order as CV */
 const SH=['Industrial Technology','Sandvik and Alleima','Cibes Lift','Arctic Ranger','M.Sc. Lund','Class representative','Introduction','B.Sc. Gävle','President','Student representative','Lunds Nation','Sandvik Operations','Mentor','Election Board','Sandvik Engineering','TA','Lundakarnevalen','Scania','Erasmus, TU Delft','Blykalla'];
 /* shorter names, used when a bar is too narrow for the full one */
-const SS=['Industrial','Sandvik','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft','Blykalla'];
+const SS=['Industrial','Alleima','Cibes','Ranger','M.Sc.','Class rep','Intro','B.Sc.','Pres.','Student rep','Lunds N.','Sandvik','','Board','Sandvik','','Carnival','','TU Delft','Blykalla'];
 /* ---------- EDIT HERE: how much of the width each period gets [year, % from the left] ---------- */
 const Y0=2018.4,Y1=ONGOING,EVEN=[[Y0,0],[Y1,100]],WIDE=[[Y0,0],[2021,18],[2024,48.5],[2026,72],[2027,91.5],[Y1,100]],lerp=(v,a,b)=>{const SC=PH?EVEN:WIDE;const k=Math.max(1,SC.findIndex((q,j)=>j&&v<=q[a])),p=SC[k-1],n=SC[k];return p[b]+(v-p[a])/(n[a]-p[a])*(n[b]-p[b])},T0=2018.65,T1=Math.min(TODAY,ONGOING),pc=y=>lerp(Math.max(Y0,Math.min(Y1,y)),0,1),strip=$('strip'),gantt=$('gantt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const years=()=>(PH?[2019,2021,2023,2025,2027]:[2019,2020,2021,2022,2023,2024,2025,2026,2027]).map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('');
@@ -443,7 +443,7 @@ fit=()=>{lead();$('line').style.bottom=gantt.getBoundingClientRect().bottom-gant
  let room=q.width-parseFloat(st.paddingLeft)-3;if(sp){room=k===7||b.dataset.side==='r'?L.right+8-q.right:q.left-Math.max(L.left,...box.filter((o,j)=>j!==i&&Math.abs(o.top-q.top)<4&&o.right<=q.left+1).map(o=>o.right+4));room-=8}
  const pair='beside'in b.parentNode.dataset;if(pair&&SH[n0]==='Student representative')return;
  if(pair&&SH[n0]==='Introduction'){const j=SH.indexOf('Student representative'),w=[[SH[n0],SS[j]],[SS[n0],SS[j]]];const [x,y]=w.find(n=>pen.measureText(n.join(', ')).width<=room)||w[1];sp.innerHTML=`<b data-i="${n0}">${x}</b>, <b data-i="${j}">${y}</b>`;return}
- (sp||b).textContent=(PH&&SH[n0]==='Arctic Ranger'?[SS[n0]]:[SH[n0],SS[n0]]).find(n=>n&&pen.measureText(n).width<=room)||''})};
+ (sp||b).textContent=(PH&&['Arctic Ranger','Sandvik and Alleima'].includes(SH[n0])?[SS[n0]]:[SH[n0],SS[n0]]).find(n=>n&&pen.measureText(n).width<=room)||''})};
 document.fonts.ready.then(fit);/* switch between the wide and the narrow timeline when the window changes size */
 const relay=()=>{if(small()===PH)return;PH=!PH;const L=bars.find(b=>SH[b.dataset.i]==='TA');CV[L.dataset.i][7]=PH?4:1;L.innerHTML=PH?TRIO():'';
 for(const b of bars){const c=CV[b.dataset.i];b.style.left=c[7]===7?`calc(${pc(2026.49)}% + 2px)`:pc(c[1])+'%';b.style.width=wide(c)}
